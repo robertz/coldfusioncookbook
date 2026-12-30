@@ -50,6 +50,12 @@ Check the length with <code>len()</code>, and look for a letter and a number wit
 Three simple checks are easier to read than one long regular expression, and you can say what is wrong.
 </p>
 
+<h4>If you used the older code</h4>
+
+<p>
+The first version of this entry had the expression <code>^[[:alnum:]]{6,15}$</code>. It only checks that there are 6 to 15 letters or numbers. It accepts abcdefgh, which has no number, and refuses every password with a space or a special character. If you copied it, replace it.
+</p>
+
 <h4>What makes a good rule</h4>
 
 <p>

@@ -32,6 +32,17 @@ The type can be information, warning, error or fatal.
 </p>
 
 <p>
+In CFML, the log tag does the same:
+</p>
+
+<pre><code class="language-markup">&lt;cflog file="members" type="information" application="no" text="User 42 joined the site"&gt;
+</code></pre>
+
+<p>
+<code>application="no"</code> leaves out the name of the application, which is otherwise part of each line. To write to the log that the server uses for applications, use <code>log="application"</code> instead of <code>file</code>.
+</p>
+
+<p>
 Never write passwords, card numbers or session IDs to a log. If a message contains text from a visitor, remove line breaks from it first, so that nobody can fake a log entry:
 </p>
 

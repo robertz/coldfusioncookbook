@@ -41,6 +41,10 @@ Use the captcha action of the image tag. It draws distorted text, which you keep
 </code></pre>
 
 <p>
+The picture must be wide enough, or you get an error. This rule is safe on Adobe ColdFusion and Lucee: <code>fontSize</code> times the number of letters times 1.08. Five letters of size 28 need 152 pixels, and fourteen need 424.
+</p>
+
+<p>
 The letters leave out I, O, 0 and 1, because people mix them up. When the form comes back, compare the answer with the session and then clear it, so that each picture works only once.
 </p>
 

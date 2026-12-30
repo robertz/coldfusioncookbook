@@ -8,7 +8,7 @@ categories:
 permalink: entries/How-can-I-automate-cached-queries-to-update-at-an-exact-time-each-day.html
 entryid: 73
 updated: December 30, 2026
-tested: the scheduled task ran on Lucee 6.2, and the BoxLang scheduler on BoxLang 1.20. Adobe ColdFusion 2023 created and started the task, but its security rules blocked the local address of the test
+tested: the scheduled task ran on Lucee 6.2, and the BoxLang scheduler on BoxLang 1.20. Adobe ColdFusion 2023 created and started the task, but its security rules blocked the local address of the test. The cachedWithin test used a query of queries on Adobe ColdFusion and Lucee
 ---
 
 <h3>How can I automate cached queries to update at an exact time each day?</h3>
@@ -78,6 +78,12 @@ Name it in Application.bx, and it starts together with your application:
 
 <p>
 Fill the variable in <code>onApplicationStart()</code> as well. Otherwise it does not exist between a restart and the next noon.
+</p>
+
+<h4>Why not cachedWithin</h4>
+
+<p>
+The first version of this entry kept the query with <code>cachedWithin</code>. The scheduled page then ran the same query with a negative time span, <code>createTimeSpan(0, 0, 0, -1)</code>, to refresh it. In our test this worked in Lucee. In Adobe ColdFusion 2023 the query ran again, but other pages still got the old result. It also only works if the name and the SQL are exactly the same in both places. A variable in the application scope has neither problem.
 </p>
 
 <p>

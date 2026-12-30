@@ -23,6 +23,19 @@ The server cannot see it, so let the page find out. The easiest way is to show a
 </code></pre>
 
 <p>
+To send these people to another page, put this in the head of the page:
+</p>
+
+<pre><code class="language-markup">&lt;noscript&gt;
+	&lt;meta http-equiv="refresh" content="0; url=/no-script.html"&gt;
+&lt;/noscript&gt;
+</code></pre>
+
+<p>
+Only do that if the page is of no use without JavaScript. Some search engines do not run scripts, and would follow it too.
+</p>
+
+<p>
 If the server needs to know, set a cookie with JavaScript:
 </p>
 

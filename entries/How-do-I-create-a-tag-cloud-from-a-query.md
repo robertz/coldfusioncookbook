@@ -59,6 +59,34 @@ The smallest tag gets 0.8 times the normal size and the largest gets 2 times. Ch
 The <code>max(…, 1)</code> prevents a division by zero when all tags have the same count.
 </p>
 
+<h4>With CSS classes</h4>
+
+<p>
+The first version of this entry had five fixed sizes, each with its own class. That is useful if you also want a color for each step. Work out a level from 1 to 5:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfoutput query="tags"&gt;
+	&lt;cfset level = 1 + int(4 * (tags.total - lowest) / spread)&gt;
+	&lt;span class="tag-#level#"&gt;#encodeForHTML(lCase(tags.tag))#&lt;/span&gt;
+&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:output query="tags"&gt;
+	&lt;bx:set level = 1 + int( 4 * ( tags.total - lowest ) / spread )&gt;
+	&lt;span class="tag-#level#"&gt;#encodeForHTML( lCase( tags.tag ) )#&lt;/span&gt;
+&lt;/bx:output&gt;
+</code></pre>
+
+<p>
+Then give the classes from <code>.tag-1</code> to <code>.tag-5</code> a size and a color in your style sheet. <code>lCase()</code> shows the tags in lower case.
+</p>
+
+<h4>Good to know</h4>
+
 <p>
 If one tag is far more popular than the rest, all the others end up small. Use <code>log(tags.total)</code> in place of the totals to even that out.
 </p>

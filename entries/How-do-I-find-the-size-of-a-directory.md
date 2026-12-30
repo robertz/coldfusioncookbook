@@ -44,6 +44,38 @@ List the directory with everything below it, and add up the sizes of the files:
 </code></pre>
 
 <p>
+A megabyte is 1024 x 1024 bytes here, as in Windows. macOS and makers of disks count 1,000,000 bytes, as an earlier version of this entry did. A directory of 10,000,000 bytes is 9.54 MB the first way and 10.00 MB the second.
+</p>
+
+<p>
+You can also let a query of queries do the sum:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset files = directoryList(expandPath("/pdfs"), true, "query")&gt;
+&lt;cfquery name="result" dbtype="query"&gt;
+	SELECT SUM(size) AS total FROM files WHERE type = 'File'
+&lt;/cfquery&gt;
+&lt;cfoutput&gt;#val(result.total)# bytes&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	files  = directoryList( expandPath( "/pdfs" ), true, "query" );
+	result = queryExecute(
+		"SELECT SUM(size) AS total FROM files WHERE type = 'File'",
+		{},
+		{ dbtype : "query" }
+	);
+	writeOutput( "#val( result.total )# bytes" );
+&lt;/bx:script&gt;
+</code></pre>
+
+<h4>Good to know</h4>
+
+<p>
 Pass false instead of true to leave out the subdirectories.
 </p>
 
