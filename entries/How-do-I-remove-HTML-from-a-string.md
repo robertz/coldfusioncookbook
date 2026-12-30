@@ -40,6 +40,10 @@ Removed: #encodeForHTML( comment.reReplace( "&lt;[^&gt;]*&gt;", "", "all" ) )#
 </code></pre>
 
 <p>
+The first version of this entry had a function called <code>stripHTML()</code> for this. It used the same expression, so the result is the same.
+</p>
+
+<p>
 The regular expression is easy to fool with broken HTML, so the result is escaped as well.
 </p>
 
@@ -52,5 +56,5 @@ If users are allowed some formatting, do not write your own filter. Use a librar
 <ul>
 <li><b>Adobe ColdFusion:</b> <code>getSafeHTML()</code> cleans HTML with AntiSamy and is built in.</li>
 <li><b>Lucee and BoxLang:</b> <code>getSafeHTML()</code> is not in a standard install.</li>
-<li><b>Older code:</b> <code>htmlEditFormat()</code> escapes fewer characters. Use <code>encodeForHTML()</code> in new code.</li>
+<li><b>Older code:</b> <code>htmlEditFormat()</code> escapes fewer characters. Use <code>encodeForHTML()</code> in new code. <code>htmlCodeFormat()</code> does the same as <code>htmlEditFormat()</code> and puts <code>&lt;pre&gt;</code> tags around the text. BoxLang does not have it in a standard install.</li>
 </ul>

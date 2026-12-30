@@ -43,8 +43,28 @@ To send binary data as text, for example in JSON, turn it into Base64. <code>bin
 </code></pre>
 
 <p>
+<code>toBase64(imageData)</code> and <code>toBinary(encoded)</code> are shorter names for the same two steps.
+</p>
+
+<p>
 Base64 text is about a third larger than the data itself.
 </p>
+
+<h4>With tags</h4>
+
+<p>
+The file tag can do both as well. Put number signs around the variable in <code>output</code>:
+</p>
+
+<pre><code class="language-markup">&lt;cffile action="readBinary" file="#expandPath("photo.jpg")#" variable="imageData"&gt;
+&lt;cffile action="write" file="#expandPath("copy.jpg")#" output="#imageData#"&gt;
+</code></pre>
+
+<p>
+An earlier version of this entry left them out. The new file then contained the name of the variable and not the picture.
+</p>
+
+<h4>Copy or send a file</h4>
 
 <p>
 If you only want to copy a file, use <code>fileCopy()</code>. If you want to send one to the browser, use <a href="/entries/How-can-I-use-ColdFusion-to-serve-files-that-exist-outside-of-the-web-root.html">the content tag</a>. Neither loads the file into a variable.

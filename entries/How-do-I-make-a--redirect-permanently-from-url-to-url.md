@@ -36,6 +36,15 @@ The tag must run before anything is sent to the browser. Nothing after it is run
 </p>
 
 <p>
+The first version of this entry wrote the two headers itself. That gives the same answer to the browser, but the rest of the page still runs, so it needs a <code>&lt;cfabort&gt;</code>:
+</p>
+
+<pre><code class="language-markup">&lt;cfheader statusCode="301"&gt;
+&lt;cfheader name="Location" value="https://www.example.com/new-page"&gt;
+&lt;cfabort&gt;
+</code></pre>
+
+<p>
 Browsers remember a 301 for a long time. Try it first with 302, which is temporary, and change it to 301 when you are sure.
 </p>
 

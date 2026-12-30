@@ -53,12 +53,24 @@ A common way to use it is a secret value in the address. This goes in <code>onRe
 }
 </code></pre>
 
+<h4>What happens to the sessions</h4>
+
+<p>
+In our test, people kept their session variables in Adobe ColdFusion and Lucee. In BoxLang 1.20 the sessions were gone after the restart, so people who were logged in have to log in again.
+</p>
+
+<p>
+The variables that <code>onSessionStart()</code> sets are therefore not updated in CFML. If you changed that method, people get the new values with their next session.
+</p>
+
+<h4>Older ways and safety</h4>
+
 <p>
 Do not use a simple <code>?reload=true</code>. Anybody could then restart your application again and again.
 </p>
 
 <p>
-Older code calls <code>onApplicationStart()</code> itself. That is not the same. It runs the method while other requests are using the application variables, and variables you no longer set stay behind.
+Older code calls <code>onApplicationStart()</code> itself. That is not the same. It runs the method while other requests are using the application variables, and variables you no longer set stay behind. Another old way is to set the application timeout to zero for one request. You have to change the code twice for that, so <code>applicationStop()</code> is easier.
 </p>
 
 <p>

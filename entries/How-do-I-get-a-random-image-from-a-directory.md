@@ -19,7 +19,7 @@ List the images and pick a random position in the list:
 
 <h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<pre><code class="language-markup">&lt;cfset images = directoryList(expandPath("gallery"), false, "name", "*.jpg|*.png|*.webp")&gt;
+<pre><code class="language-markup">&lt;cfset images = directoryList(expandPath("gallery"), false, "name", "*.jpg|*.gif|*.png|*.webp")&gt;
 &lt;cfif arrayLen(images)&gt;
 	&lt;cfset picture = images[randRange(1, arrayLen(images))]&gt;
 	&lt;cfoutput&gt;&lt;img src="gallery/#encodeForHTML(picture)#" alt=""&gt;&lt;/cfoutput&gt;
@@ -29,13 +29,17 @@ List the images and pick a random position in the list:
 <h4>BoxLang</h4>
 
 <pre><code class="language-markup">&lt;bx:script&gt;
-	images = directoryList( expandPath( "gallery" ), false, "name", "*.jpg|*.png|*.webp" );
+	images = directoryList( expandPath( "gallery" ), false, "name", "*.jpg|*.gif|*.png|*.webp" );
 	if ( images.len() ) {
 		picture = images[ randRange( 1, images.len() ) ];
 		writeOutput( '&lt;img src="gallery/#encodeForHTML( picture )#" alt=""&gt;' );
 	}
 &lt;/bx:script&gt;
 </code></pre>
+
+<p>
+Add other extensions to the list if you use them, such as <code>*.jpeg</code>. Files with an extension that is not in the list are never picked.
+</p>
 
 <p>
 The check for an empty list matters. Without it, <code>randRange()</code> could ask for an image that does not exist.
