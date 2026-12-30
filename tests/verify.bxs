@@ -90,6 +90,29 @@ excludes( "submit/index.html", "published:" );
 
 contains( "404.html", "Page not found" );
 
+for ( xmlFile in [ "feed.xml", "sitemap.xml" ] ) {
+	try {
+		xmlParse( page( xmlFile ) );
+	} catch ( any e ) {
+		check( false, "#xmlFile# is not valid XML: #e.message#" );
+	}
+}
+feedXml = page( "feed.xml" );
+check( feedXml.listToArray( "<entry>", false, true ).len() == 11, "Feed should have 10 entries" );
+firstFeedLink = feedXml.find( "/entries/" );
+check(
+	firstFeedLink && feedXml.mid( firstFeedLink, 64 ) == "/entries/How-Do-I-Consume-SSL-Encrypted-Content-with-CFHTTP.html",
+	"Feed should start with the newest entry"
+);
+contains( "feed.xml", 'href="https://www.coldfusioncookbook.com/entries/How-Do-I-Consume-SSL-Encrypted-Content-with-CFHTTP.html"' );
+contains( "feed.xml", "<name>Raymond Camden</name>" );
+excludes( "feed.xml", "raymondcamden@gmail.com" );
+
+urlCount = page( "sitemap.xml" ).listToArray( "<loc>", false, true ).len() - 1;
+check( urlCount == 176, "Sitemap should list 176 pages, lists #urlCount#" );
+contains( "robots.txt", "Sitemap: https://www.coldfusioncookbook.com/sitemap.xml" );
+check( page( "llms.txt" ).left( 21 ) == char( 35 ) & " ColdFusion Cookbook", "llms.txt should start with the site title" );
+
 for ( failure in failures ) {
 	println( "FAIL: " & failure );
 }

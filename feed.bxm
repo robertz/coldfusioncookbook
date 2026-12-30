@@ -1,0 +1,31 @@
+<!---
+layout: none
+permalink: /feed.xml
+excludeFromCollections: true
+--->
+<bx:script>
+	entries = newestEntries( collections.post, 10 );
+</bx:script>
+<bx:output>
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title>#xmlFormat( config.site.title )#</title>
+	<subtitle>#xmlFormat( config.site.description )#</subtitle>
+	<link href="#xmlFormat( prc.absoluteUrl )#" rel="self" type="application/atom+xml"/>
+	<link href="#xmlFormat( absUrl( '/' ) )#" rel="alternate" type="text/html"/>
+	<id>#xmlFormat( absUrl( '/' ) )#</id>
+	<updated>#atomDate( entries[ 1 ].date )#</updated>
+	<author>
+		<name>#xmlFormat( config.site.author )#</name>
+	</author>
+	<bx:loop array="#entries#" item="entry">
+	<entry>
+		<title>#xmlFormat( entry.title )#</title>
+		<link href="#xmlFormat( entry.absoluteUrl )#" rel="alternate" type="text/html"/>
+		<id>#xmlFormat( entry.absoluteUrl )#</id>
+		<updated>#atomDate( entry.date )#</updated>
+		<content type="html">#xmlFormat( entry.content )#</content>
+	</entry>
+	</bx:loop>
+</feed>
+</bx:output>
