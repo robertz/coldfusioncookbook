@@ -7,36 +7,42 @@ categories:
 - Numbers
 permalink: entries/How-do-I-work-with-logarithms.html
 entryid: 38
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I work with logarithms?</h3>
 
 <p>
-The log() function returns the natural logarithm of its single numeric parameter:
+<code>log()</code> returns the natural logarithm of a number, <code>exp()</code> is its inverse, and <code>log10()</code> returns the logarithm to base 10:
 </p>
 
-<pre><code class="language-markup">&lt;cfset testVar = log(100)&gt;
-&lt;cfoutput&gt;#testVar#&lt;/cfoutput&gt;
-4.60517018599
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfoutput&gt;
+#numberFormat(log(100), "0.0000")#&lt;br&gt;
+#numberFormat(exp(log(100)), "0.0000")#&lt;br&gt;
+#log10(100)#
+&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:output&gt;
+#numberFormat( log( 100 ), "0.0000" )#&lt;br&gt;
+#numberFormat( exp( log( 100 ) ), "0.0000" )#&lt;br&gt;
+#log10( 100 )#
+&lt;/bx:output&gt;
 </code></pre>
 
 <p>
-The exp() function is the inverse of the log() function:
+Both print 4.6052, 100.0000 and 2.
 </p>
-
-<pre><code class="language-markup">&lt;cfset testVar = exp(4.60517018599 )&gt;
-&lt;cfoutput&gt;#testVar#&lt;/cfoutput&gt;
-100
-</code></pre>
 
 <p>
-The log10() function returns the logarithm of its single numeric parameter to base 10:
+For any other base, divide two natural logarithms. For example, the base 2 logarithm of 8 is <code>log(8) / log(2)</code>, which is 3.
 </p>
 
-<pre><code class="language-markup">&lt;cfset testVar = log10(100)&gt;
-&lt;cfoutput&gt;#testVar#&lt;/cfoutput&gt;
-2
-</code></pre>
-
-
-
+<p>
+The results are not always exact, so round them before you compare them with a whole number.
+</p>

@@ -7,66 +7,85 @@ categories:
 - Strings
 permalink: entries/How-do-I-create-RSS-feeds.html
 entryid: 155
+updated: December 30, 2026
+tested: XML samples on Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20, and cffeed on Lucee. The Adobe ColdFusion and BoxLang feed add-ons were checked against documentation only
 ---
 
 <h3>How do I create RSS feeds?</h3>
 
 <p>
-The &lt;cffeed&gt; tag can be used to both read and create RSS feeds. To create an RSS feed, you need two things. First you need the data that will provide the content for RSS feed. Next you need a set of properties that define the RSS feed. Let's begin by getting the data for the feed. &lt;cffeed&gt; supports generating a feed from a query or structure. Most people will want to use a query, so let's begin with that:
+An RSS feed is a small XML document, so you can write it yourself with nothing installed. Use <code>xmlFormat()</code> on every value, because an unescaped &amp; or &lt; makes the whole feed unreadable.
 </p>
 
-<pre><code class="language-markup">&lt;cfquery name=&quot;entries&quot; datasource=&quot;blogdev&quot; maxrows=&quot;10&quot;&gt;
-select   *
-from   tblblogentries
-&lt;/cfquery&gt;
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset entries = queryNew("title,link,body", "varchar,varchar,varchar", [
+	["Fish &amp; chips", "https://www.example.com/1", "A classic."],
+	["Soup", "https://www.example.com/2", "Good in winter."]
+])&gt;
+&lt;cfsavecontent variable="feed"&gt;&lt;cfoutput&gt;&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;rss version="2.0"&gt;
+	&lt;channel&gt;
+		&lt;title&gt;My feed&lt;/title&gt;
+		&lt;link&gt;https://www.example.com&lt;/link&gt;
+		&lt;description&gt;About my site&lt;/description&gt;
+		&lt;cfloop query="entries"&gt;
+		&lt;item&gt;
+			&lt;title&gt;#xmlFormat(entries.title)#&lt;/title&gt;
+			&lt;link&gt;#xmlFormat(entries.link)#&lt;/link&gt;
+			&lt;guid&gt;#xmlFormat(entries.link)#&lt;/guid&gt;
+			&lt;description&gt;#xmlFormat(entries.body)#&lt;/description&gt;
+		&lt;/item&gt;
+		&lt;/cfloop&gt;
+	&lt;/channel&gt;
+&lt;/rss&gt;&lt;/cfoutput&gt;&lt;/cfsavecontent&gt;
+&lt;cfcontent type="application/rss+xml; charset=utf-8" reset="true"&gt;&lt;cfoutput&gt;#trim(feed)#&lt;/cfoutput&gt;
 </code></pre>
 
-<p>
-Now that we have the data, we need to create a structure that define the properties for the RSS feed. The most important part of the structure is the type of RSS feed we are creating. ColdFusion supports creating two types of RSS feeds: RSS 2 and Atom 1. To create an RSS 2 feed you would do:
-</p>
+<h4>BoxLang</h4>
 
-<pre><code class="language-markup">&lt;cfset p = structNew()&gt;
-&lt;cfset p.version = &quot;rss_2.0&quot;&gt;
+<pre><code class="language-markup">&lt;bx:set entries = queryNew( "title,link,body", "varchar,varchar,varchar", [
+	[ "Fish &amp; chips", "https://www.example.com/1", "A classic." ],
+	[ "Soup", "https://www.example.com/2", "Good in winter." ]
+] )&gt;
+&lt;bx:savecontent variable="feed"&gt;&lt;bx:output&gt;&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;rss version="2.0"&gt;
+	&lt;channel&gt;
+		&lt;title&gt;My feed&lt;/title&gt;
+		&lt;link&gt;https://www.example.com&lt;/link&gt;
+		&lt;description&gt;About my site&lt;/description&gt;
+		&lt;bx:loop query="entries"&gt;
+		&lt;item&gt;
+			&lt;title&gt;#xmlFormat( entries.title )#&lt;/title&gt;
+			&lt;link&gt;#xmlFormat( entries.link )#&lt;/link&gt;
+			&lt;guid&gt;#xmlFormat( entries.link )#&lt;/guid&gt;
+			&lt;description&gt;#xmlFormat( entries.body )#&lt;/description&gt;
+		&lt;/item&gt;
+		&lt;/bx:loop&gt;
+	&lt;/channel&gt;
+&lt;/rss&gt;&lt;/bx:output&gt;&lt;/bx:savecontent&gt;
+&lt;bx:content type="application/rss+xml; charset=utf-8" reset="true"&gt;&lt;bx:output&gt;#trim( feed )#&lt;/bx:output&gt;
 </code></pre>
 
+<h4>Using the feed tag</h4>
+
 <p>
-Both RSS 2 and Atom 1 have required and optional properties you can use. For RSS 2, the minimum required properties you must use are title, link, and description. Here is a full example:
+In CFML, <code>&lt;cffeed&gt;</code> can build the XML from a query. The columnMap attribute matches your column names to the names the tag expects:
 </p>
 
-<pre><code class="language-markup">&lt;cfset p = structNew()&gt;
-&lt;cfset p.version = &quot;rss_2.0&quot;&gt;
-&lt;cfset p.title = &quot;My Feed&quot;&gt;
-&lt;cfset p.link = &quot;http://www.linktomysite.com&quot;&gt;
-&lt;cfset p.description = &quot;About my site...&quot;&gt;
+<pre><code class="language-markup">&lt;cfset feedInfo = {
+	version: "rss_2.0",
+	title: "My feed",
+	link: "https://www.example.com",
+	description: "About my site"
+}&gt;
+&lt;cfset columns = { title: "title", rsslink: "link", content: "body" }&gt;
+&lt;cffeed action="create" query="#entries#" properties="#feedInfo#" columnMap="#columns#" xmlVar="feed"&gt;
 </code></pre>
 
-<p>
-Obviously the value you use for these properties will depend on your site and the RSS feed you are creating. 
-</p>
+<h4>Engine notes</h4>
 
-<p>
-The last step is to pass both the properties and data to the &lt;cffeed&gt; tag. You can generate either a file or an XML variable. In this example we will create the XML and output it:
-</p>
-
-<pre><code class="language-markup">&lt;cffeed action=&quot;create&quot; query=&quot;#entries#&quot; xmlVar=&quot;rss&quot; properties=&quot;#p#&quot;&gt;
-&lt;cfcontent type=&quot;text/xml&quot; reset=&quot;true&quot;&gt;&lt;cfoutput&gt;#rss#&lt;/cfoutput&gt;
-</code></pre>
-
-<p>
-By default, ColdFusion looks at the query for columns with particular names. So for example, in RSS 2 the body of each item in the feed maps to a column named content. If your query columns don't match up with what RSS 2 (or Atom 1) is looking for, you can provide a set of aliases using the columnMap structure. Define a new structure where each key represents a column in RSS 2 and each value represents a column in your data. 
-</p>
-
-<pre><code class="language-markup">&lt;cfset c = structNew()&gt;
-&lt;cfset c.content = &quot;body&quot;&gt;
-&lt;cfset c.publisheddate = &quot;posted&quot;&gt;
-</code></pre>
-
-<p>
-This code tells ColdFusion to map the body column in the query to the content field in the RSS feed. It also tells ColdFusion to map the posted column to the publisheddate field. Once you have this structure you can pass it to the &lt;cffeed&gt; tag:
-</p>
-
-<pre><code class="language-markup">&lt;cffeed action=&quot;create&quot; query=&quot;#entries#&quot; xmlVar=&quot;rss&quot; properties=&quot;#p#&quot; columnMap=&quot;#c#&quot;&gt;
-</code></pre>
-
-
-
+<ul>
+<li><b>Adobe ColdFusion:</b> <code>&lt;cffeed&gt;</code> needs the feed package. If it is missing, install it with the ColdFusion package manager: <code>cfpm install feed</code>.</li>
+<li><b>BoxLang:</b> the free <a href="https://boxlang.ortusbooks.com/boxlang-framework/modularity/rss">bx-rss</a> module adds a <code>&lt;bx:feed&gt;</code> component that creates RSS and Atom feeds.</li>
+</ul>

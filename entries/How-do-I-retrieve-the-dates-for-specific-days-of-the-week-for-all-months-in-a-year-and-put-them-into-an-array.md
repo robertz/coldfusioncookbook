@@ -7,48 +7,56 @@ categories:
 - Dates/Times
 permalink: entries/How-do-I-retrieve-the-dates-for-specific-days-of-the-week-for-all-months-in-a-year-and-put-them-into-an-array.html
 entryid: 113
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I retrieve the dates for specific days of the week for all months in a year, and put them into an array?</h3>
 
 <p>
-While there is no ColdFusion specific function to return this, it is possible to build such functionality using ColdFusion's various date functions. Here is a UDF (user-defined function) as well as an example:
+Step through the year one day at a time and keep the dates that fall on the days you want. Days of the week are numbered from 1 for Sunday to 7 for Saturday. This function takes a list of day numbers and a year:
 </p>
 
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
 <pre><code class="language-markup">&lt;cfscript&gt;
-function getEveryDOW(dowlist) {
-	var year = year(now());
-	var day1 = &quot;&quot;;
-	var x = &quot;&quot;;
-	var thisDOW = &quot;&quot;;
-	var result = arrayNew(1);
-	var initialDOW = &quot;&quot;;
-	var offset = &quot;&quot;;
-	
-	if(arrayLen(arguments) gte 2) year = arguments[2];
-	day1 = createDate(year, 1,1);
-	initialDOW = dayOfWeek(day1);
-	
-	while(year(day1) is year) {
-		for(x=1; x lte listlen(dowlist); x=x+1) {
-			thisDOW = listGetAt(dowlist, x);
-			offset = thisDOW - initialDOW;
-			dayToAdd = dateAdd(&quot;d&quot;, offset, day1 );
-			arrayAppend(result, dayToAdd);
-		}		
-		day1 = dateAdd(&quot;ww&quot;, 1, day1);
+	function getDatesForDays(required string days, numeric forYear = year(now())) {
+		var result = [];
+		var current = createDate(arguments.forYear, 1, 1);
+		while (year(current) == arguments.forYear) {
+			if (listFind(arguments.days, dayOfWeek(current))) {
+				arrayAppend(result, current);
+			}
+			current = dateAdd("d", 1, current);
+		}
+		return result;
 	}
-	return result;
-}
+
+	dates = getDatesForDays("1,3", 2026);
+	writeOutput("#arrayLen(dates)# dates, starting with #dateFormat(dates[1], "yyyy-mm-dd")#");
 &lt;/cfscript&gt;
-&lt;cfset dowList = &quot;1,3&quot;&gt;
-&lt;cfset dArr = getEveryDow(dowlist)&gt;
-&lt;cfdump var=&quot;#dArr#&quot;&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	function getDatesForDays( required string days, numeric forYear = year( now() ) ) {
+		var result  = [];
+		var current = createDate( arguments.forYear, 1, 1 );
+		while ( year( current ) == arguments.forYear ) {
+			if ( arguments.days.listFind( dayOfWeek( current ) ) ) {
+				result.append( current );
+			}
+			current = dateAdd( "d", 1, current );
+		}
+		return result;
+	}
+
+	dates = getDatesForDays( "1,3", 2026 );
+	writeOutput( "#dates.len()# dates, starting with #dateFormat( dates[ 1 ], "yyyy-MM-dd" )#" );
+&lt;/bx:script&gt;
 </code></pre>
 
 <p>
-The UDF is a little bit complicated so let me explain it. The basic theory behind it is to start with a date object corresponding to the beginning of the year. Figure out what day of the week that is. Then we loop until the end of the year. We do this using dateAdd which lets us jump week by week. Since we knew the original day of the week, we can figure out the desired days of the week by figuring out an offset.
+Here the days are Sunday and Tuesday. Both print 104 dates, starting with 2026-01-04.
 </p>
-
-
-

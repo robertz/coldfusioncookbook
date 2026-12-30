@@ -7,91 +7,58 @@ categories:
 - Dates/Times
 permalink: entries/You-need-to-extract-the-daymonthyearhourminutesecond-DMYHMS-day-of-the-weekyear-week-number-or-quarter-from-a-datetime-object.html
 entryid: 12
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>You need to extract the day/month/year/hour/minute/second (DMYHMS), day of the week/year, week number, or quarter from a date/time object.</h3>
 
 <p>
-DatePart() accepts two parameters, the datepart you want to extract, and the date you want to extract the date part from:
+There is a function for each part of a date, and <code>datePart()</code> does the same job with a letter:
 </p>
 
-<pre><code class="language-markup">&lt;cfset thedate = createdatetime(2002, 12, 31, 23, 59, 59)&gt;
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset theDate = createDateTime(2026, 3, 5, 21, 7, 9)&gt;
 &lt;cfoutput&gt;
-#DateFormat(TheDate, 'dddd mmmm dd, yyyy')# #TimeFormat(TheDate, 'hh:mm:ss tt')#
-&lt;p&gt;
-&lt;b&gt;Second:&lt;/b&gt; #DatePart('s', TheDate)#&lt;br&gt;
-&lt;b&gt;Minute:&lt;/b&gt; #DatePart('n', TheDate)#&lt;br&gt;
-&lt;b&gt;Hour:&lt;/b&gt; #DatePart('h', TheDate)#&lt;br&gt;
-&lt;b&gt;Week:&lt;/b&gt; #DatePart('ww', TheDate)#&lt;br&gt;
-&lt;b&gt;Day:&lt;/b&gt; #DatePart('d', TheDate)#&lt;br&gt;
-&lt;b&gt;Day of week:&lt;/b&gt; #DatePart('w', TheDate)#&lt;br&gt;
-&lt;b&gt;Day of year:&lt;/b&gt; #DatePart('y', TheDate)#&lt;br&gt;
-&lt;b&gt;Month:&lt;/b&gt; #DatePart('m', TheDate)#&lt;br&gt;
-&lt;b&gt;Quarter:&lt;/b&gt; #DatePart('q', TheDate)#&lt;br&gt;
-&lt;b&gt;Year:&lt;/b&gt; #DatePart('yyyy', TheDate)#
+Year #year(theDate)#, month #month(theDate)#, day #day(theDate)#&lt;br&gt;
+#hour(theDate)# hours, #minute(theDate)# minutes, #second(theDate)# seconds&lt;br&gt;
+Day #dayOfWeek(theDate)# of the week, day #dayOfYear(theDate)# of the year&lt;br&gt;
+Quarter #quarter(theDate)#, or #datePart("q", theDate)#&lt;br&gt;
+#dateFormat(theDate, "dddd")# in #dateFormat(theDate, "mmmm")#
 &lt;/cfoutput&gt;
 </code></pre>
 
-<p>
-Running the code produces this output:
-</p>
+<h4>BoxLang</h4>
 
-<pre><code class="language-markup">Tuesday December 31, 2002 11:59:59 PM 
-Second: 59
-Minute: 59
-Hour: 23
-Week: 53
-Day: 31
-Day of week: 3
-Day of year: 365
-Month: 12
-Quarter: 4
-Year: 2002
+<pre><code class="language-markup">&lt;bx:set theDate = createDateTime( 2026, 3, 5, 21, 7, 9 )&gt;
+&lt;bx:output&gt;
+Year #year( theDate )#, month #month( theDate )#, day #day( theDate )#&lt;br&gt;
+#hour( theDate )# hours, #minute( theDate )# minutes, #second( theDate )# seconds&lt;br&gt;
+Day #dayOfWeek( theDate )# of the week, day #dayOfYear( theDate )# of the year&lt;br&gt;
+Quarter #quarter( theDate )#, or #datePart( "q", theDate )#&lt;br&gt;
+#dateFormat( theDate, "EEEE" )# in #dateFormat( theDate, "MMMM" )#
+&lt;/bx:output&gt;
 </code></pre>
 
 <p>
-ColdFusion also has a separate function that corresponds to each date part available in the DatePart() function.  These functions are often used in lieu of DatePart() as they offer "shorthand" syntax for extracting a date part.  
+Both print:
 </p>
 
-<pre><code class="language-markup">&lt;cfset thedate = createdatetime(2002, 12, 31, 23, 59, 59)&gt;
-&lt;cfoutput&gt;
-#DateFormat(TheDate, 'dddd mmmm dd, yyyy')# #TimeFormat(TheDate, 'hh:mm:ss tt')#
-&lt;p&gt;
-Second: #Second(TheDate)#&lt;br&gt;
-Minute: #Minute(TheDate)#&lt;br&gt;
-Hour: #Hour(TheDate)#&lt;br&gt;
-Day: #Day(TheDate)#&lt;br&gt;
-Day of week: #DayOfWeek(TheDate)#&lt;br&gt;
-Day of year: #DayOfYear(TheDate)#&lt;br&gt;
-Week: #Week(TheDate)#&lt;br&gt;
-Month: #Month(TheDate)#&lt;br&gt;
-Quarter: #Quarter(TheDate)#&lt;br&gt;
-Year: #Year(TheDate)#&lt;br&gt;
-&lt;/cfoutput&gt;
+<pre><code class="language-markup">Year 2026, month 3, day 5
+21 hours, 7 minutes, 9 seconds
+Day 5 of the week, day 64 of the year
+Quarter 1, or 1
+Thursday in March
 </code></pre>
 
 <p>
-Running this code produces the exact same output as the DatePart() example.
+Days of the week run from 1 for Sunday to 7 for Saturday.
 </p>
 
-<p>
-You can get the string representation for the day of week, and month parts of a date object by using the DayOfWeekAsString() and MonthAsString() respectively.
-</p>
+<h4>Engine notes</h4>
 
-<pre><code class="language-markup">&lt;cfset thedate = createdatetime(2002, 12, 31, 19, 30, 55)&gt;
-&lt;cfoutput&gt;
-#DayOfWeekAsString(DayOfWeek(TheDate))#&lt;br&gt;
-#MonthAsString(Month(TheDate))#
-&lt;/cfoutput&gt;
-</code></pre>
-
-<p>
-This returns:
-</p>
-
-<pre><code class="language-markup">Tuesday
-December
-</code></pre>
-
-
-
+<ul>
+<li><b>Week numbers:</b> <code>week()</code> does not follow one standard. For December 31, 2002 it returns 53 in Adobe ColdFusion and Lucee, and 1 in BoxLang. If the number matters, work it out with a fixed rule such as ISO 8601.</li>
+<li><b>Names of days and months:</b> in CFML, <code>dayOfWeekAsString()</code> and <code>monthAsString()</code> take a number. In BoxLang they take the date itself. The <code>dateFormat()</code> masks above avoid the difference.</li>
+</ul>

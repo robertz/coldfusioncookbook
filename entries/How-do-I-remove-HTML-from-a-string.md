@@ -7,35 +7,50 @@ categories:
 - Strings
 permalink: entries/How-do-I-remove-HTML-from-a-string.html
 entryid: 85
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I remove HTML from a string?</h3>
 
 <p>
-There are many applications that allow visitors to enter content that will then get displayed on screen. This can potentially lead to issues if the user enters HTML. The HTML may break the layout of your site, or even serve as a way for someone to steal information from other users on your site. In general, you almost always want to remove HTML from user input. ColdFusion provides a few ways to do that.
+First decide what you need. To show text from a user safely, escape it when you print it. Removing the tags is a matter of appearance, for example to make a plain text summary, and does not make text safe.
 </p>
 
 <p>
-The simplest method is to use either htmlCodeFormat() or htmlEditFormat(). These two functions will find any HTML in a string and escape it. So if the user entered &lt;b&gt;TEXT&lt;/b&gt;, the &lt; and &gt; characters will be escaped. Normally htmlEditFormat() is used as htmlCodeFormat() automatically inserts &lt;pre&gt; tags around the string.
+To escape, use <code>encodeForHTML()</code>. The browser then shows the characters instead of treating them as HTML. To remove tags, use a regular expression:
 </p>
 
-<p>
-While this method will escape the HTML, you may prefer to remove it all together. Luckily this is also rather easy using ColdFusion's regular expression support. The following UDF (user-defined function) from CFLib will do just that:
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<pre><code class="language-markup">&lt;cfscript&gt;
-function stripHTML(str) {
-	return REReplaceNoCase(str,&quot;&lt;[^&gt;]*&gt;&quot;,&quot;&quot;,&quot;ALL&quot;);
-}
-&lt;/cfscript&gt;
+<pre><code class="language-markup">&lt;cfset comment = "Hello &lt;b&gt;world&lt;/b&gt;!"&gt;
+&lt;cfoutput&gt;
+Escaped: #encodeForHTML(comment)#&lt;br&gt;
+Removed: #encodeForHTML(reReplace(comment, "&lt;[^&gt;]*&gt;", "", "all"))#
+&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:set comment = "Hello &lt;b&gt;world&lt;/b&gt;!"&gt;
+&lt;bx:output&gt;
+Escaped: #encodeForHTML( comment )#&lt;br&gt;
+Removed: #encodeForHTML( comment.reReplace( "&lt;[^&gt;]*&gt;", "", "all" ) )#
+&lt;/bx:output&gt;
 </code></pre>
 
 <p>
-So to remove the HTML from a form value, you could do this:
+The regular expression is easy to fool with broken HTML, so the result is escaped as well.
 </p>
 
-<pre><code class="language-markup">&lt;cfset cleanStr = stripHTML(form.input)&gt;
-</code></pre>
+<p>
+If users are allowed some formatting, do not write your own filter. Use a library with a list of allowed tags, such as <a href="https://owasp.org/www-project-antisamy/">OWASP AntiSamy</a> or <a href="https://jsoup.org/">jsoup</a>.
+</p>
 
+<h4>Engine notes</h4>
 
-
+<ul>
+<li><b>Adobe ColdFusion:</b> <code>getSafeHTML()</code> cleans HTML with AntiSamy and is built in.</li>
+<li><b>Lucee and BoxLang:</b> <code>getSafeHTML()</code> is not in a standard install.</li>
+<li><b>Older code:</b> <code>htmlEditFormat()</code> escapes fewer characters. Use <code>encodeForHTML()</code> in new code.</li>
+</ul>

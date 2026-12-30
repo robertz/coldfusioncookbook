@@ -7,215 +7,61 @@ categories:
 - Dates/Times
 permalink: entries/You-need-to-determine-the-difference-between-two-dates-or-times.html
 entryid: 9
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>You need to determine the difference between two dates or times.</h3>
 
 <p>
-Use DateDiff() to return the interval between two dates and/or times.  The DateDiff() function is used to return the interval between two dates or times.  The function takes three parameters, the interval for the comparison, and the two dates you want to compare.
+Use <code>dateDiff()</code>. It takes the unit you want, then the two dates. The result is positive when the second date is later and negative when it is earlier:
 </p>
 
-<p>
-The following code compares the difference between two dates in years, and the difference between two times in minutes:
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<pre><code class="language-markup">&lt;cfoutput&gt;
-#DateDiff(&quot;yyyy&quot;, &quot;12/31/1999&quot;, &quot;12/31/2002&quot;,)#&lt;br&gt;
-#DateDiff(&quot;n&quot;, &quot;12:00:00&quot;, &quot;15:00:00&quot;)#
+<pre><code class="language-markup">&lt;cfset startsAt = createDateTime(2026, 4, 5, 12, 0, 0)&gt;
+&lt;cfset endsAt = createDateTime(2026, 4, 8, 15, 0, 0)&gt;
+&lt;cfoutput&gt;
+#dateDiff("d", startsAt, endsAt)# days&lt;br&gt;
+#dateDiff("h", startsAt, endsAt)# hours
 &lt;/cfoutput&gt;
 </code></pre>
 
-<p>
-This interval can be expressed in a variety of formats:
-</p>
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	startsAt = createDateTime( 2026, 4, 5, 12, 0, 0 );
+	endsAt   = createDateTime( 2026, 4, 8, 15, 0, 0 );
+&lt;/bx:script&gt;
+&lt;bx:output&gt;
+#dateDiff( "d", startsAt, endsAt )# days&lt;br&gt;
+#dateDiff( "h", startsAt, endsAt )# hours
+&lt;/bx:output&gt;
+</code></pre>
 
 <p>
+Only whole units count, so three days and three hours is 3 days, or 75 hours.
+</p>
+
 <table>
-</p>
-
-<p>
-<tr>
-</p>
-
-<p>
-	<th>Datepart</th>
-</p>
-
-<p>
-	<th>Interval</th>
-</p>
-
-<p>
-</tr>
-</p>
-
-<p>
-<tr>
-</p>
-
-<p>
-	<td>s</td>
-</p>
-
-<p>
-	<td>Second</td>
-</p>
-
-<p>
-</tr>
-</p>
-
-<p>
-<tr>
-</p>
-
-<p>
-	<td>n</td>
-</p>
-
-<p>
-	<td>Minute</td>
-</p>
-
-<p>
-</tr>
-</p>
-
-<p>
-<tr>
-</p>
-
-<p>
-	<td>h</td>
-</p>
-
-<p>
-	<td>Hour</td>
-</p>
-
-<p>
-</tr>
-</p>
-
-<p>
-<tr>
-</p>
-
-<p>
-	<td>ww</td>
-</p>
-
-<p>
-	<td>Week</td>
-</p>
-
-<p>
-</tr>
-</p>
-
-<p>
-<tr>
-</p>
-
-<p>
-	<td>w</td>
-</p>
-
-<p>
-	<td>Weekday</td>
-</p>
-
-<p>
-</tr>
-</p>
-
-<p>
-<tr>
-</p>
-
-<p>
-	<td>d</td>
-</p>
-
-<p>
-	<td>Day</td>
-</p>
-
-<p>
-</tr>
-</p>
-
-<p>
-<tr>
-</p>
-
-<p>
-	<td>y</td>
-</p>
-
-<p>
-	<td>Day of year</td>
-</p>
-
-<p>
-</tr>
-</p>
-
-<p>
-<tr>
-</p>
-
-<p>
-	<td>m</td>
-</p>
-
-<p>
-	<td>Month</td>
-</p>
-
-<p>
-</tr>
-</p>
-
-<p>
-<tr>
-</p>
-
-<p>
-	<td>q</td>
-</p>
-
-<p>
-	<td>Quarter</td>
-</p>
-
-<p>
-</tr>
-</p>
-
-<p>
-<tr>
-</p>
-
-<p>
-	<td>yyyy</td>
-</p>
-
-<p>
-	<td>Year</td>
-</p>
-
-<p>
-</tr>
-</p>
-
-<p>
+<tr><th>Unit</th><th>Meaning</th></tr>
+<tr><td><code>s</code></td><td>Seconds</td></tr>
+<tr><td><code>n</code></td><td>Minutes</td></tr>
+<tr><td><code>h</code></td><td>Hours</td></tr>
+<tr><td><code>d</code></td><td>Days</td></tr>
+<tr><td><code>ww</code></td><td>Weeks</td></tr>
+<tr><td><code>m</code></td><td>Months</td></tr>
+<tr><td><code>q</code></td><td>Quarters</td></tr>
+<tr><td><code>yyyy</code></td><td>Years</td></tr>
 </table>
-</p>
 
 <p>
-DateDiff() returns the interval in the unit you specify by which the second date/time is greater than the first.  If the first date is greater than the second, a negative number is returned.
+Minutes are <code>n</code> because <code>m</code> means months. To get someone's age, use <code>dateDiff("yyyy", birthDate, now())</code>, which counts completed years.
 </p>
 
+<h4>Engine notes</h4>
 
-
+<ul>
+<li><b>The w unit:</b> between two Mondays two weeks apart, <code>dateDiff("w", …)</code> returns 10 working days in Adobe ColdFusion and 2 weeks in Lucee and BoxLang. Use <code>ww</code> for weeks.</li>
+<li><b>Daylight saving time:</b> hours are counted as they really passed. When the clocks change between the two dates, you get one hour more or less than you might expect.</li>
+</ul>

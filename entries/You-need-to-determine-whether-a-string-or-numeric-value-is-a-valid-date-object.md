@@ -7,42 +7,80 @@ categories:
 - Dates/Times
 permalink: entries/You-need-to-determine-whether-a-string-or-numeric-value-is-a-valid-date-object.html
 entryid: 4
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>You need to determine whether a string or numeric value is a valid date object.</h3>
 
 <p>
-Use IsDate() or LSIsDate() for strings, or IsNumericDate() for numeric values.  The IsDate() function returns True if the specified string can be converted to a valid date/time object.  Be sure to enclose literal dates in quotation marks.
+<code>isDate()</code> tells you whether the engine can turn a value into a date:
 </p>
 
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
 <pre><code class="language-markup">&lt;cfoutput&gt;
-&lt;cfset x=&quot;12-31-2002&quot;&gt;
-#isDate(x)#&lt;BR&gt;
-#isDate('12/31/2002')#&lt;BR&gt;
-#isDate('Dec 31, 2002')#&lt;BR&gt;
-#isDate('13/31/2002')#&lt;BR&gt;
-#isDate('19:00')#&lt;BR&gt;
-#isDate('7pm')#
+#isDate("2026-12-31")#&lt;br&gt;
+#isDate("December 31, 2026")#&lt;br&gt;
+#isDate("banana")#
 &lt;/cfoutput&gt;
 </code></pre>
 
-<p>
-You should be aware that the IsDate() function only works with dates formatted for the U.S. locale.  If you have a date formatted using a different locale, you should use the LSIsDate() function.  It returns True if the specified date can be converted to a date/time object in the current locale or False if not.
-</p>
+<h4>BoxLang</h4>
 
-<p>
-If you need to determine whether a numeric value (real number) is a valid date/time object, you can use the IsNumericDate() function.  Like IsDate(), it returns True if the value you pass to it can be converted to a date/time object.
-</p>
-
-<pre><code class="language-markup">&lt;cfoutput&gt;
-#isNumericDate(37621.79167)#&lt;BR&gt;
-#isNumericDate(-1)#
-&lt;/cfoutput&gt;
+<pre><code class="language-markup">&lt;bx:output&gt;
+#isDate( "2026-12-31" )#&lt;br&gt;
+#isDate( "December 31, 2026" )#&lt;br&gt;
+#isDate( "banana" )#
+&lt;/bx:output&gt;
 </code></pre>
 
 <p>
-Because isNumericDate() operates on numeric values, it can be used in any locale.
+The first two are true and the last is false. Adobe ColdFusion prints YES and NO.
 </p>
 
+<p>
+<code>isDate()</code> is generous. It says yes to a time on its own, such as 19:00, and to 31/12/2026 even though it is not a US date. To check what a user typed, name the format you want and see whether it can be read:
+</p>
 
+<pre><code class="language-markup">&lt;cfscript&gt;
+	function isIsoDate(required string value) {
+		try {
+			var parsed = parseDateTime(arguments.value, "yyyy-MM-dd");
+			return dateFormat(parsed, "yyyy-mm-dd") == arguments.value;
+		} catch (any e) {
+			return false;
+		}
+	}
+	writeOutput(isIsoDate("2026-12-31") &amp; " " &amp; isIsoDate("2026-02-30"));
+&lt;/cfscript&gt;
+</code></pre>
 
+<p>
+The same function in BoxLang:
+</p>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	function isIsoDate( required string value ) {
+		try {
+			var parsed = parseDateTime( arguments.value, "yyyy-MM-dd" );
+			return dateFormat( parsed, "yyyy-MM-dd" ) == arguments.value;
+		} catch ( any e ) {
+			return false;
+		}
+	}
+	writeOutput( isIsoDate( "2026-12-31" ) &amp; " " &amp; isIsoDate( "2026-02-30" ) );
+&lt;/bx:script&gt;
+</code></pre>
+
+<p>
+Printing the date again and comparing it catches days that do not exist, such as February 30.
+</p>
+
+<h4>Engine notes</h4>
+
+<ul>
+<li><b>Impossible dates:</b> <code>isDate("2026-02-30")</code> is false in Adobe ColdFusion and Lucee, but true in BoxLang.</li>
+<li><b>Short times:</b> <code>isDate("7pm")</code> is true in Adobe ColdFusion only.</li>
+<li><b>By locale:</b> CFML also has <code>lsIsDate("31/12/2026", "en_GB")</code>. BoxLang does not have it without the bx-compat-cfml module.</li>
+</ul>

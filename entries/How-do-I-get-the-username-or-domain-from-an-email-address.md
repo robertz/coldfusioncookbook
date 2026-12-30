@@ -8,29 +8,38 @@ categories:
 - Lists
 permalink: entries/How-do-I-get-the-username-or-domain-from-an-email-address.html
 entryid: 49
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I get the username or domain from an email address?</h3>
 
 <p>
-The obvious use of lists in ColdFusion is to work with a lists of data. However what's cool about list functions is that they can be used for quick extraction of data. 
+Treat the address as a list that uses @ as its delimiter. The first item is the user name and the last item is the domain:
 </p>
 
-<p>
-You can consider an email address as a list which uses the @ character as a delimiter. Because of this, you can then use listFirst() and listLast() to quickly grab the two portions of the email address.
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<pre><code class="language-markup">&lt;cfset userName = listFirst(emailAddress,&quot;@&quot;)&gt;
-&lt;cfset domainName = listLast(emailAddress,&quot;@&quot;)&gt;
+<pre><code class="language-markup">&lt;cfset emailAddress = "ray@example.com"&gt;
+&lt;cfset userName = listFirst(emailAddress, "@")&gt;
+&lt;cfset domainName = listLast(emailAddress, "@")&gt;
+&lt;cfoutput&gt;#userName# at #domainName#&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	emailAddress = "ray@example.com";
+	userName     = emailAddress.listFirst( "@" );
+	domainName   = emailAddress.listLast( "@" );
+	writeOutput( "#userName# at #domainName#" );
+&lt;/bx:script&gt;
 </code></pre>
 
 <p>
-		
+List functions use a comma as the delimiter unless you pass another one, which is why the second argument is needed here.
 </p>
 
 <p>
-ColdFusion's list functions use the comma character as the default delimiter. Notice in the code above that we explicitly tell ColdFusion to use the @ character instead.
+Check the address first with <code>isValid("email", emailAddress)</code>. If the text has no @ at all, both functions return the whole text.
 </p>
-
-
-

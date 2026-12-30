@@ -7,27 +7,40 @@ categories:
 - Dates/Times
 permalink: entries/You-need-to-get-the-current-datetime-from-the-server.html
 entryid: 2
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>You need to get the current date/time from the server.</h3>
 
 <p>
-The Now() function can be used to obtain the current date/time from the ColdFusion server:
+Use <code>now()</code>. It returns the current date and time of the server as a date object:
 </p>
 
-<pre><code class="language-markup">&lt;cfoutput&gt;#Now()#&lt;/cfoutput&gt;
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfoutput&gt;#dateTimeFormat(now(), "yyyy-mm-dd HH:nn:ss")#&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:output&gt;#dateTimeFormat( now(), "yyyy-MM-dd HH:mm:ss" )#&lt;/bx:output&gt;
 </code></pre>
 
 <p>
-The current date/time is returned as a date/time object, formatted as a timestamp:
+If you print <code>now()</code> without formatting it, you see a timestamp such as {ts '2026-03-05 21:07:09'}, which databases understand.
 </p>
 
-<pre><code class="language-markup">{ts '2002-04-01 10:04:17'}
+<p>
+The time is in the time zone of the server, not of the visitor. To show another zone, pass its name as the third argument:
+</p>
+
+<pre><code class="language-markup">&lt;cfoutput&gt;#dateTimeFormat(now(), "yyyy-mm-dd HH:nn:ss", "Europe/Paris")#&lt;/cfoutput&gt;
 </code></pre>
 
 <p>
-The object is formatted as {ts 'yyyy-mm-dd HH:mm:ss'} where ts indicates a time stamp.  The date is formatted as a four-digit year followed by a two-digit month and a two-digit day.  The time portion of the object is formatted for a 24-hour clock.  Hours, minutes, and seconds are all formatted using two digits.  
+To see the time zone of the server, ask Java. This works in all three engines:
 </p>
 
-
-
+<pre><code class="language-markup">&lt;cfoutput&gt;#createObject("java", "java.util.TimeZone").getDefault().getID()#&lt;/cfoutput&gt;
+</code></pre>
