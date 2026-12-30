@@ -1,0 +1,10 @@
+<bx:script>
+function categoryUrl( required string term, required array categoryDocs, required string entryFile ) {
+	for ( var category in categoryDocs ) {
+		if ( category.title == term ) {
+			return category.permalink;
+		}
+	}
+	throw( type = "cookbook.UnknownCategory", message = "#entryFile#: unknown category [#term#]" );
+}
+</bx:script>

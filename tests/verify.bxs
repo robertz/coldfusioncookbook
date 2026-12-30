@@ -13,6 +13,26 @@ function page( required string path ) {
 	return fileExists( fullPath ) ? fileRead( fullPath, "utf-8" ) : "";
 }
 
+function contains( required string path, required string text ) {
+	check( page( path ).find( text ) > 0, "#path# should contain #text#" );
+}
+
+function excludes( required string path, required string text ) {
+	check( !page( path ).findNoCase( text ), "#path# should not contain #text#" );
+}
+
+function mainColumn( required string path ) {
+	var html = page( path );
+	return htmlParse( html.len() ? html : "<html></html>" ).select( "##main" );
+}
+
+function linkTexts( required string path, required string hrefPrefix ) {
+	return mainColumn( path )
+		.select( "a[href^=" & hrefPrefix & "]" )
+		.eachText()
+		.toArray();
+}
+
 builtFiles = directoryList( siteDir, true, "path", "", "", "file" )
 	.map( ( fullPath ) => fullPath.replace( siteDir & "/", "" ) );
 
@@ -31,6 +51,26 @@ for ( built in builtFiles ) {
 		check( !page( built ).findNoCase( service ), "#built# mentions #service#" );
 	}
 }
+
+cachedQuery = "entries/How-can-ColdFusion-cache-a-database-query.html";
+contains( cachedQuery, "It was last updated on March 8, 2006." );
+contains( cachedQuery, 'href="/category/Caching.html"' );
+contains( cachedQuery, "Jeremy Petersen" );
+
+noAuthorSite = "entries/How-do-I-alternate-row-colors-in-a-table.html";
+contains( noAuthorSite, "This question was written by Cory Toth<br/>" );
+excludes( noAuthorSite, 'href=""' );
+
+contains( "entries/How-can-I-clear-the-cache-of-a-recordset-created-with-ltcfquerygt.html", "<title>How can I clear the cache of a recordset created with &lt;cfquery&gt;?</title>" );
+contains( "category/Caching.html", "created with &lt;cfquery&gt;" );
+contains( "category/Dates-Times.html", "<h2>Dates/Times</h2>" );
+
+stringsLinks = linkTexts( "category/Strings.html", "/entries/" );
+check( stringsLinks.len() == 10, "Strings should list 10 entries, lists #stringsLinks.len()#" );
+check( ( stringsLinks[ 1 ] ?: "" ) == "How can I pad a variable with spaces or other characters?", "Strings should start with the padding entry" );
+
+check( linkTexts( "categories/index.html", "/category/" ).len() == 20, "Categories page should link to 20 categories" );
+contains( "category/index.html", "/categories/" );
 
 for ( failure in failures ) {
 	println( "FAIL: " & failure );

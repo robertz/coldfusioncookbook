@@ -1,0 +1,12 @@
+<bx:script>
+	entries = duplicate( collections.taxonomies.categories.byTerm[ slugify( prc.title ) ] ?: [] )
+		.sort( ( a, b ) => compareNoCase( a.title, b.title ) );
+</bx:script>
+<bx:output>
+<h3>Questions</h3>
+<bx:loop array="#entries#" item="entry">
+<p>
+	<a href="#entry.permalink#">#htmlEditFormat( entry.title )#</a><br/>
+</p>
+</bx:loop>
+</bx:output>
