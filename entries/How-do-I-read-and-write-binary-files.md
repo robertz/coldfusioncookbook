@@ -7,29 +7,45 @@ categories:
 - File and Directory Access
 permalink: entries/How-do-I-read-and-write-binary-files.html
 entryid: 50
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I read and write binary files?</h3>
 
 <p>
-Working with binary files is very similar to working with text files.  The main difference is that by default, binary files are in a more complex format then standard text files.  This means in order for ColdFusion to maniple binary file data, you may need to use the toBase64() and toBinary() functions to convert data to and from binary format in to a more manageable format.  
+Use <code>fileReadBinary()</code> to read, and <code>fileWrite()</code> to write. If you give <code>fileWrite()</code> binary data, it writes a binary file:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset imageData = fileReadBinary(expandPath("photo.jpg"))&gt;
+&lt;cfset fileWrite(expandPath("copy.jpg"), imageData)&gt;
+&lt;cfoutput&gt;#arrayLen(imageData)# bytes&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	imageData = fileReadBinary( expandPath( "photo.jpg" ) );
+	fileWrite( expandPath( "copy.jpg" ), imageData );
+	writeOutput( "#imageData.len()# bytes" );
+&lt;/bx:script&gt;
+</code></pre>
+
+<p>
+To send binary data as text, for example in JSON, turn it into Base64. <code>binaryEncode()</code> does that and <code>binaryDecode()</code> turns it back:
+</p>
+
+<pre><code class="language-markup">&lt;cfset encoded = binaryEncode(imageData, "base64")&gt;
+&lt;cfset decoded = binaryDecode(encoded, "base64")&gt;
+&lt;cfoutput&gt;#arrayLen(decoded)# bytes&lt;/cfoutput&gt;
+</code></pre>
+
+<p>
+Base64 text is about a third larger than the data itself.
 </p>
 
 <p>
-In order to use &lt;cffile&gt; to read a binary file, you need to set the action attribute to readBinary. For example:
+If you only want to copy a file, use <code>fileCopy()</code>. If you want to send one to the browser, use <a href="/entries/How-can-I-use-ColdFusion-to-serve-files-that-exist-outside-of-the-web-root.html">the content tag</a>. Neither loads the file into a variable.
 </p>
-
-<pre><code class="language-markup">&lt;cffile action=&quot;readBinary&quot;
-        file=&quot;C:/button.gif&quot;
-        variable=&quot;myBinaryFile&quot;&gt;
-</pre>		
-This would store the contents of the binary file in the myBinaryFile variable.  You could then use the toBase64() function to convert the binary file into a format that ColdFusion could output and manipulate.
-If you want to use &lt;cffile&gt; to write a binary file, you first need to make sure the data is in the proper format.  If the data is not already in binary format, you can use the toBinary() function to convert the data to binary.  Once you have binary data, it is a simple matter of using &lt;cffile&gt; with the action attribute set to write and the output attribute to the variable holding your binary data:
-<pre><code class="language-markup">&lt;cffile action=&quot;write&quot;
-        file=&quot;C:/newButton.gif&quot;
-        output=&quot;myBinaryFile&quot;&gt;
-</pre>		
-		
-Notice that you do not to do anything special in the action attribute to disclose the fact that the file is binary.  ColdFusion is smart enough to figure this out by itself.
-
-

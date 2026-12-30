@@ -7,25 +7,47 @@ categories:
 - File and Directory Access
 permalink: entries/How-do-I-convert-a-list-of-files-into-links.html
 entryid: 126
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I convert a list of files into links?</h3>
 
 <p>
-ColdFusion makes it easy to dynamically list out the files in a folder. Converting this list of files into a list of hyperlinks is pretty simple. This will only work if the folder is under your web root (or available as a virtual folder on your web server). First decide on the folder you will list:
+Read the names of the files, then print a link for each. The folder must be one that the web server can reach, here /pdfs under the web root:
 </p>
 
-<pre><code class="language-markup">&lt;cfdirectory directory=&quot;c:\web\pdfs&quot; name=&quot;pdffiles&quot;&gt;
-</code></pre>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<p>
-Next you need to loop over the files and output them. The link will be based on the folder and how it relates to your web server's document root. In the example above the folder was c:\web\pdfs. The pdfs folder is directly under web root. The links then would simply link to the /pdfs folder with the name being dynamic:
-</p>
-
-<pre><code class="language-markup">&lt;cfoutput query=&quot;pdffiles&quot;&gt;
-&lt;a href=&quot;/pdfs/#name#&quot;&gt;#name#&lt;/a&gt;&lt;br&gt;
+<pre><code class="language-markup">&lt;cfset files = directoryList(expandPath("/pdfs"), false, "name", "*.pdf", "name asc")&gt;
+&lt;cfoutput&gt;
+	&lt;cfloop array="#files#" index="fileName"&gt;
+		&lt;a href="/pdfs/#replace(encodeForURL(fileName), "+", "%20", "all")#"&gt;#encodeForHTML(fileName)#&lt;/a&gt;&lt;br&gt;
+	&lt;/cfloop&gt;
 &lt;/cfoutput&gt;
 </code></pre>
 
+<h4>BoxLang</h4>
 
+<pre><code class="language-markup">&lt;bx:script&gt;
+	files = directoryList( expandPath( "/pdfs" ), false, "name", "*.pdf", "name asc" );
+	for ( fileName in files ) {
+		link = "/pdfs/" &amp; urlEncodedFormat( fileName ).replace( "+", "%20", "all" );
+		writeOutput( '&lt;a href="#link#"&gt;#encodeForHTML( fileName )#&lt;/a&gt;&lt;br&gt;' );
+	}
+&lt;/bx:script&gt;
+</code></pre>
 
+<p>
+The name is encoded in the link, because a file name can contain spaces and characters such as # or ?. A space must become %20 in a path, not a plus sign.
+</p>
+
+<p>
+If the files are outside the web root, link to a page that <a href="/entries/How-can-I-use-ColdFusion-to-serve-files-that-exist-outside-of-the-web-root.html">sends the file</a>.
+</p>
+
+<h4>Engine notes</h4>
+
+<ul>
+<li><b>BoxLang:</b> <code>encodeForURL()</code> needs the bx-esapi module, so the sample uses <code>urlEncodedFormat()</code>.</li>
+</ul>

@@ -7,37 +7,55 @@ categories:
 - File and Directory Access
 permalink: entries/How-can-I-limit-the-size-of-a-file-when-uploading-with-cffile.html
 entryid: 46
+updated: December 30, 2026
+tested: the size check ran on Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20. The application settings were checked against documentation only
 ---
 
 <h3>How can I limit the size of a file when uploading with cffile?</h3>
 
 <p>
-You can use the cgi.content_length to find the file size. If the cgi.content_length is less than or equal to the maximum size specified the file is uploaded (saved) to the server.
+Check the size of the request before you save the file. <code>cgi.content_length</code> holds the size of everything that was posted, in bytes:
 </p>
 
-<pre><code class="language-markup">&lt;cfset fileSizeLimit = 60000 /&gt;
-&lt;cfif cgi.content_length LTE fileSizeLimit&gt;
-	&lt;cffile action=&quot;UPLOAD&quot;
-        filefield=&quot;Filename&quot;
-        destination=&quot;#thisDirectory#&quot;
-        nameconflict=&quot;OVERWRITE&quot;
-        accept=&quot;image/gif, image/jpeg&quot;&gt;
-	&lt;center&gt;SUCCESS!&lt;/center&gt;
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset maxBytes = 2 * 1024 * 1024&gt;
+&lt;cfif val(cgi.content_length) gt maxBytes&gt;
+	Please choose a file smaller than 2 MB.
 &lt;cfelse&gt;
-	&lt;cfoutput&gt;
-	&lt;center&gt;
-	Your file size of #cgi.content_length# is too big!
-	&lt;br&gt;
-	The maximum size allowed is #fileSizeLimit#.
-	&lt;/center&gt;
-	&lt;/cfoutput&gt;
-	&lt;cfabort&gt;
+	&lt;cffile action="upload" fileField="photo" destination="#uploadFolder#"
+		nameConflict="makeUnique" accept="image/jpeg,image/png" result="upload"&gt;
+	Thank you.
 &lt;/cfif&gt;
 </code></pre>
 
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	maxBytes = 2 * 1024 * 1024;
+	if ( val( cgi.content_length ) &gt; maxBytes ) {
+		writeOutput( "Please choose a file smaller than 2 MB." );
+	} else {
+		upload = fileUpload( uploadFolder, "photo", "image/jpeg,image/png", "makeUnique" );
+		writeOutput( "Thank you." );
+	}
+&lt;/bx:script&gt;
+</code></pre>
+
 <p>
-Please note with this example the file is still uploaded as a temporary file, but the file is not saved. File sizes can also be restricted in the ColdFusion Administrator by using the setting, "Maximum size of post data." However, the example above gives more granular control.
+By the time your page runs, the server has already received the whole file and put it in a temporary folder. This check keeps a large file out of your application, but it does not save the bandwidth.
 </p>
 
+<p>
+To stop large requests earlier, set a limit in the web server as well: <code>maxAllowedContentLength</code> in IIS, <code>client_max_body_size</code> in nginx or <code>LimitRequestBody</code> in Apache.
+</p>
 
+<p>
+You can also check in the browser with a few lines of JavaScript, which saves people from waiting for an upload that will fail. Treat that as a convenience only, because it is easy to get around.
+</p>
 
+<h4>Engine notes</h4>
+
+<ul>
+<li><b>Adobe ColdFusion:</b> the administrator has a limit for the whole server, called "Maximum size of post data".</li>
+</ul>
