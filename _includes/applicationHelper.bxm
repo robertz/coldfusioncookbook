@@ -1,4 +1,11 @@
 <bx:script>
+function entryCategories( required struct entry ) {
+	if ( !isArray( entry.categories ?: "" ) ) {
+		throw( type = "cookbook.InvalidCategories", message = "#entry.inFile#: categories must be a YAML list, with each category on its own line starting with ""- """ );
+	}
+	return entry.categories;
+}
+
 function categoryUrl( required string term, required array categoryDocs, required string entryFile ) {
 	for ( var category in categoryDocs ) {
 		if ( category.title == term ) {

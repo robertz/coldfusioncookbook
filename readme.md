@@ -19,6 +19,8 @@ Then, from this folder:
 | `boxlang module:ssg check` | Builds, then reports broken internal links |
 | `boxlang tests/verify.bxs` | After a build, checks that every original URL still exists, along with the feed, search index and page content |
 
+The search tests run in a browser: serve this folder with any static web server and open `tests/search.html`. The page lists each case, and its title says whether all passed.
+
 `baseUrl` in `ssg-config.json` is the original site's address. Change it before publishing this anywhere else, or the feed and sitemap will point at the original.
 
 ### What changed from Eleventy

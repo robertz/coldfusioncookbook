@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search tests</title>
+</head>
+<body>
+<h1>Search tests</h1>
+<ul id="report"></ul>
+<script src="../js/search.js"></script>
+<script>
+const entries = [
+	{ title: "Zebra", categories: [ "Caching" ], text: "uses <cfquery name=\"q\"> and fileExists( path ) but don't" },
+	{ title: "Cache a query", categories: [ "Queries" ], text: "nothing" },
+	{ title: "Another", categories: [ "Email" ], text: "cache here" },
+	{ title: "Apple", categories: [ "Email" ], text: "cache there" },
+	{ title: "Rows", categories: [ "Database / SQL" ], text: "in a C++ dll" }
+];
+const cases = [
+	[ "CACHE", [ "Cache a query", "Another", "Apple" ] ],
+	[ "caching", [ "Zebra" ] ],
+	[ "cache email", [ "Another", "Apple" ] ],
+	[ "cache zebra", [] ],
+	[ "<cfquery>", [ "Zebra" ] ],
+	[ "</cfquery>", [ "Zebra" ] ],
+	[ "\"cfquery\"", [ "Zebra" ] ],
+	[ "\u201ccfquery\u201d", [ "Zebra" ] ],
+	[ "cfquery,", [ "Zebra" ] ],
+	[ "zebra (cfquery)", [ "Zebra" ] ],
+	[ "fileExists()", [ "Zebra" ] ],
+	[ "fileExists();", [ "Zebra" ] ],
+	[ "fileExists(path)", [ "Zebra" ] ],
+	[ "fileExists( path )", [ "Zebra" ] ],
+	[ "don\u2019t", [ "Zebra" ] ],
+	[ "database/sql", [ "Rows" ] ],
+	[ "Database / SQL", [ "Rows" ] ],
+	[ "database sql", [ "Rows" ] ],
+	[ "c++", [ "Rows" ] ],
+	[ "   ", [] ],
+	[ "<>", [] ],
+	[ "?", [] ]
+];
+let failed = 0;
+for ( const [ query, expected ] of cases ) {
+	const actual = searchEntries( entries, query ).map( ( entry ) => entry.title );
+	const passed = JSON.stringify( actual ) === JSON.stringify( expected );
+	failed += passed ? 0 : 1;
+	const line = document.createElement( "li" );
+	line.textContent = `${ passed ? "ok" : "FAIL" }: ${ JSON.stringify( query ) } finds ${ JSON.stringify( actual ) }` + ( passed ? "" : `, expected ${ JSON.stringify( expected ) }` );
+	document.querySelector( "#report" ).append( line );
+}
+document.title = failed ? `${ failed } failed` : "All passed";
+</script>
+</body>
+</html>

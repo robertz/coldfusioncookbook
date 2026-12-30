@@ -8,7 +8,7 @@ excludeFromCollections: true
 		return {
 			"title": entry.title,
 			"url": entry.permalink,
-			"categories": entry.categories,
+			"categories": entryCategories( entry ),
 			"text": plainText( entry.content )
 		};
 	} );

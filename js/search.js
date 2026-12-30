@@ -1,8 +1,18 @@
-function searchWords( query ) {
-	return query
+// Queries and entries both go through this, so "fileExists(path)" finds "fileExists( path )".
+function normalizeText( text ) {
+	return text
 		.toLowerCase()
+		.replace( /[\u2018\u2019]/g, "'" )
+		.replace( /[\u201c\u201d]/g, "\"" )
+		.replace( /\(\s+/g, "(" )
+		.replace( /\s+\)/g, ")" )
+		.replace( /\s+\/\s+/g, "/" );
+}
+
+function searchWords( query ) {
+	return normalizeText( query )
 		.split( /\s+/ )
-		.map( ( word ) => word.replace( /^[<\/]+/, "" ).replace( /[\/>]+$/, "" ).replace( /\(\)$/, "" ) )
+		.map( ( word ) => word.replace( /^[<\/"'(]+/, "" ).replace( /[>\/"'(),;:.?!]+$/, "" ) )
 		.filter( ( word ) => word.length > 0 );
 }
 
@@ -15,9 +25,9 @@ function searchEntries( entries, query ) {
 
 	return entries
 		.map( ( entry ) => {
-			const title = entry.title.toLowerCase();
-			const titleAndCategories = [ title, ...entry.categories.map( ( category ) => category.toLowerCase() ) ].join( "\n" );
-			const everything = titleAndCategories + "\n" + entry.text.toLowerCase();
+			const title = normalizeText( entry.title );
+			const titleAndCategories = [ title, ...entry.categories.map( normalizeText ) ].join( "\n" );
+			const everything = titleAndCategories + "\n" + normalizeText( entry.text );
 			const rank = hasAll( title ) ? 0 : hasAll( titleAndCategories ) ? 1 : hasAll( everything ) ? 2 : -1;
 			return { entry, title, rank };
 		} )
@@ -71,6 +81,10 @@ document.addEventListener( "DOMContentLoaded", () => {
 	}
 
 	async function search() {
+		if ( searchWords( searchField.value ).length === 0 ) {
+			showMessage( "Please enter a word to search for." );
+			return;
+		}
 		searchButton.disabled = true;
 		try {
 			showResults( searchEntries( await loadEntries(), searchField.value ) );
