@@ -103,10 +103,16 @@ recentLinks = linkTexts( "index.html", "/entries/" ).toList( "|" );
 check( recentLinks == newestTitles, "Home should list the 10 newest entries, lists #recentLinks#" );
 
 excludes( "faq/index.html", "http://www.coldfusioncookbook.com/submit" );
+entryPages = builtFiles.filter( ( file ) => file.left( 8 ) == "entries/" );
+check( entryPages.len() > 0, "No built entries to check for unclosed code" );
+for ( entryPage in entryPages ) {
+	check( !reFind( "<code[^>]*>[^<]*</pre>", page( entryPage ) ), "#entryPage# has an unclosed code tag" );
+}
+
 check( linkTexts( "faq/index.html", "/submit/" ).len() == 2, "FAQ should link to the submit page twice" );
 
 contains( "submit/index.html", "https://github.com/robertz/coldfusioncookbook" );
-contains( "submit/index.html", "<li>date:" );
+contains( "submit/index.html", "<li><code>date</code>:" );
 excludes( "submit/index.html", "Disqus" );
 excludes( "submit/index.html", "published:" );
 

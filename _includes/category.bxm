@@ -3,9 +3,9 @@
 </bx:script>
 <bx:output>
 <h3>Questions</h3>
+<ul class="entry-list">
 <bx:loop array="#entries#" item="entry">
-<p>
-	<a href="#entry.permalink#">#htmlEditFormat( entry.title )#</a><br/>
-</p>
+	<li><a href="#entry.permalink#">#htmlEditFormat( entry.title )#</a></li>
 </bx:loop>
+</ul>
 </bx:output>

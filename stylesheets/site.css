@@ -1,0 +1,662 @@
+/* Based on andreas02, an open source layout by Andreas Viklund (http://andreasviklund.com), made for OSWD.org. */
+
+:root {
+	--page: #e0e0e0;
+	--card: #fff;
+	--ink: #303030;
+	--muted: #666;
+	--link: #286ea0;
+	--link-dark: #1b4f75;
+	--panel: #505050;
+	--tab: #e0e0e0;
+	--tab-hover: #d0d0d0;
+	--soft: #f3f3f3;
+	--line: #d8d8d8;
+	--gutter: clamp(1rem, 4vw, 2.25rem);
+	--notch: polygon(0 0, calc(100% - .5rem) 0, 100% .5rem, 100% 100%, 0 100%);
+	--mono: ui-monospace, "SF Mono", Consolas, Menlo, monospace;
+}
+
+*, *::before, *::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--page);
+	color: var(--ink);
+	font: 1.0625rem/1.6 "Segoe UI", system-ui, -apple-system, Tahoma, Verdana, sans-serif;
+}
+
+a {
+	color: var(--link);
+	text-decoration: none;
+}
+
+a:hover {
+	color: var(--link-dark);
+	text-decoration: underline;
+}
+
+:focus-visible {
+	outline: 3px solid var(--link);
+	outline-offset: 2px;
+}
+
+h1, h2, h3 {
+	font-weight: 400;
+	line-height: 1.25;
+	text-wrap: balance;
+	overflow-wrap: break-word;
+}
+
+.skip-link {
+	position: absolute;
+	left: -999rem;
+	z-index: 1;
+	padding: .5rem 1rem;
+	background: var(--card);
+}
+
+.skip-link:focus {
+	left: 1rem;
+	top: 1rem;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Page frame */
+
+#container {
+	max-width: 70rem;
+	margin: 0 auto;
+	padding: 1.5rem var(--gutter) var(--gutter);
+	background: var(--card);
+}
+
+@media (min-width: 74rem) {
+	#container {
+		margin-block: 2rem;
+		border-radius: .5rem;
+		box-shadow: 0 1px 3px rgb(0 0 0 / .12), 0 12px 32px rgb(0 0 0 / .08);
+	}
+}
+
+.site-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: .75rem 2rem;
+	margin-bottom: 1.25rem;
+}
+
+#logo h1 {
+	margin: 0;
+	font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
+	letter-spacing: -.01em;
+}
+
+#logo a {
+	color: var(--ink);
+	text-decoration: none;
+}
+
+/* Forms */
+
+.search-form {
+	display: flex;
+	flex: 0 1 20rem;
+	gap: .5rem;
+}
+
+input, button {
+	min-height: 2.75rem;
+	font: inherit;
+	font-size: 1rem;
+}
+
+input[type="search"] {
+	flex: 1;
+	min-width: 0;
+	width: 100%;
+	padding: .4rem .75rem;
+	border: 1px solid #8a8a8a;
+	border-radius: .25rem;
+	background: var(--card);
+	color: var(--ink);
+}
+
+button {
+	padding: .4rem 1rem;
+	border: 0;
+	border-radius: .25rem;
+	background: var(--panel);
+	color: #fff;
+	cursor: pointer;
+}
+
+button:hover {
+	background: #383838;
+}
+
+button:disabled {
+	opacity: .6;
+	cursor: default;
+}
+
+/* Tabs. The notch replaces the corner images. */
+
+#navitabs {
+	display: flex;
+	gap: .25rem;
+}
+
+#navitabs a {
+	padding: .5rem 1.1rem;
+	background: var(--tab);
+	color: var(--link-dark);
+	clip-path: var(--notch);
+	letter-spacing: .03em;
+	text-decoration: none;
+}
+
+#navitabs a:hover {
+	background: var(--tab-hover);
+}
+
+#navitabs a.activenavitab {
+	background: var(--panel);
+	color: #fff;
+}
+
+/* clip-path would cut off an outline drawn outside the box */
+#navitabs a:focus-visible, .chips a:focus-visible, .sidelink:focus-visible {
+	outline-offset: -3px;
+}
+
+/* Banner */
+
+#desc {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 27.375rem);
+	gap: 1px;
+	color: #fff;
+}
+
+.banner-text {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: 12.5rem;
+	padding: 1.5rem clamp(1rem, 3vw, 2rem);
+	background-color: #1c1c1c;
+	background-image:
+		linear-gradient(100deg, rgb(20 20 20 / .82) 25%, rgb(20 20 20 / .25)),
+		radial-gradient(circle at 50% 50%, #050505 0 .6rem, transparent .68rem),
+		radial-gradient(circle at 50% 50%, #050505 0 .6rem, transparent .68rem),
+		linear-gradient(#262626, #3d3d3d);
+	background-size: auto, 2.25rem 2.25rem, 2.25rem 2.25rem, auto;
+	background-position: 0 0, 0 0, 1.125rem 1.125rem, 0 0;
+}
+
+.banner-text h2 {
+	margin: 0;
+	font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+}
+
+.banner-text p {
+	max-width: 58ch;
+	margin: .6rem 0 0;
+	line-height: 1.5;
+}
+
+.banner-text a {
+	color: #fff;
+	text-decoration: underline;
+	text-underline-offset: .2em;
+}
+
+.banner-art {
+	background: #0a2a7a url(../images/front.jpg) right center / cover no-repeat;
+}
+
+.is-entry .banner-text {
+	min-height: 6rem;
+	padding-block: 1rem;
+}
+
+.is-entry .banner-art {
+	background-size: auto 12.5rem;
+	background-position: right 45%;
+}
+
+/* Columns */
+
+.columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 14rem;
+	gap: 2.25rem;
+	padding-block: 2rem 2.5rem;
+}
+
+#sidebar {
+	padding-left: 1.5rem;
+	border-left: 1px solid var(--line);
+	font-size: .9375rem;
+	line-height: 1.5;
+}
+
+#sidebar h3 {
+	margin: 0 0 .6rem;
+	font-size: 1.25rem;
+}
+
+#sidebar section + section {
+	margin-top: 2rem;
+}
+
+#sidebar p {
+	margin: 0 0 .75rem;
+}
+
+.sidelink {
+	display: block;
+	margin-bottom: .4rem;
+	padding: .5rem .75rem;
+	background: var(--soft);
+	clip-path: var(--notch);
+}
+
+.sidelink:hover {
+	background: var(--tab);
+	text-decoration: none;
+}
+
+/* Content */
+
+#main {
+	overflow-wrap: break-word;
+}
+
+#main:focus {
+	outline: none;
+}
+
+#main h3 {
+	margin: 2.25rem 0 .75rem;
+	font-size: 1.5rem;
+}
+
+#main > :first-child, #main > article > :first-child {
+	margin-top: 0;
+}
+
+.is-entry #main article > h3:first-child {
+	margin-bottom: 1rem;
+	font-size: clamp(1.6rem, 1.35rem + 1.2vw, 2.1rem);
+}
+
+#main p, #main ul, #main ol {
+	max-width: 70ch;
+	margin: 0 0 1.1rem;
+}
+
+#main li + li {
+	margin-top: .35rem;
+}
+
+#main p a, #main li a {
+	overflow-wrap: anywhere;
+}
+
+#main blockquote {
+	margin: 0 0 1.1rem;
+	padding-left: 1rem;
+	border-left: 3px solid var(--line);
+}
+
+#main table {
+	display: block;
+	max-width: 100%;
+	margin-bottom: 1.1rem;
+	overflow-x: auto;
+}
+
+#main :not(pre) > code {
+	padding: .1em .35em;
+	border-radius: .2rem;
+	background: var(--soft);
+	font: .9em var(--mono);
+}
+
+#main pre, #main pre[class*="language-"] {
+	margin: 0 0 1.4rem;
+	padding: 1rem 1.15rem;
+	overflow-x: auto;
+	border-left: 3px solid var(--link);
+	border-radius: .25rem;
+	background: #f5f2f0;
+	line-height: 1.55;
+	tab-size: 2;
+}
+
+#main pre code {
+	font-family: var(--mono);
+	font-size: .9rem;
+	text-shadow: none;
+}
+
+/* Prism's own colours are too pale to read on this background */
+#main .token.punctuation {
+	color: #6b6b6b;
+}
+
+#main .token.comment {
+	color: #586878;
+}
+
+#main .token.attr-name, #main .token.string, #main .token.selector, #main .token.builtin {
+	color: #4d7300;
+}
+
+#main .token.operator, #main .token.entity, #main .token.url, #main .token.variable {
+	background: none;
+	color: #85582f;
+}
+
+#main .token.attr-value, #main .token.keyword, #main .token.atrule {
+	color: #00669a;
+}
+
+/* Entry lists */
+
+#main .entry-list, #main .category-grid, #main .chips, #main #resultsDiv ul {
+	max-width: none;
+	padding: 0;
+	list-style: none;
+}
+
+#main .entry-list li, #main #resultsDiv li {
+	margin: 0;
+	border-bottom: 1px solid var(--line);
+}
+
+#main .entry-list li:first-child, #main #resultsDiv li:first-child {
+	border-top: 1px solid var(--line);
+}
+
+.entry-list li {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1.25rem;
+}
+
+.entry-list a, #resultsDiv li a {
+	flex: 1;
+	display: block;
+	padding: .65rem 0;
+}
+
+.entry-list time {
+	color: var(--muted);
+	font-size: .875rem;
+	white-space: nowrap;
+}
+
+/* Categories */
+
+#main .category-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+	gap: 1rem;
+}
+
+#main .category-grid li {
+	margin: 0;
+	padding: 1.1rem 1.25rem;
+	background: var(--soft);
+	clip-path: var(--notch);
+}
+
+#main .category-grid h3 {
+	margin: 0 0 .35rem;
+	font-size: 1.25rem;
+}
+
+#main .category-grid p {
+	margin: 0;
+	font-size: .9375rem;
+	line-height: 1.5;
+}
+
+#main .category-grid .count {
+	margin-top: .6rem;
+	color: #5c5c5c;
+	font-size: .875rem;
+}
+
+/* Entry footer */
+
+.entry-meta {
+	margin-top: 2.5rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--line);
+}
+
+#main .entry-meta h3 {
+	margin: 1.5rem 0 .6rem;
+	font-size: 1.25rem;
+}
+
+#main .chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .5rem;
+}
+
+#main .chips li {
+	margin: 0;
+}
+
+.chips a {
+	display: block;
+	padding: .4rem 1rem .4rem .75rem;
+	background: var(--tab);
+	color: var(--link-dark);
+	clip-path: var(--notch);
+}
+
+.chips a:hover {
+	background: var(--tab-hover);
+	text-decoration: none;
+}
+
+.pager {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1rem;
+	margin-top: 2rem;
+}
+
+.pager a {
+	padding: .9rem 1.1rem;
+	border: 1px solid var(--line);
+	border-radius: .25rem;
+	line-height: 1.4;
+	overflow-wrap: break-word;
+	min-width: 0;
+}
+
+.pager a:hover {
+	border-color: var(--link);
+	background: var(--soft);
+	text-decoration: none;
+}
+
+.pager .newer {
+	grid-column: 2;
+	text-align: right;
+}
+
+.pager span {
+	display: block;
+	margin-bottom: .2rem;
+	color: #5c5c5c;
+	font-size: .875rem;
+}
+
+/* Search page */
+
+#main .search-form {
+	max-width: 32rem;
+	margin-bottom: 1.75rem;
+}
+
+/* Footer */
+
+#footer {
+	padding: 1.25rem 1rem;
+	border-block: 1px solid var(--line);
+	background: #fafafa;
+	color: var(--muted);
+	font-size: .875rem;
+	text-align: center;
+}
+
+#footer p {
+	margin: 0;
+}
+
+#footer a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: .15em;
+}
+
+@media (max-width: 52rem) {
+	.columns {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2.5rem;
+	}
+
+	#sidebar {
+		padding: 1.75rem 0 0;
+		border-top: 1px solid var(--line);
+		border-left: 0;
+	}
+
+	#desc {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.banner-text {
+		min-height: 0;
+	}
+
+	/* The blue artwork is the right 438px of a 760px image */
+	.banner-art {
+		min-height: clamp(5rem, 22vw, 9rem);
+		background-size: 173.5% auto;
+		background-position: right bottom;
+	}
+
+	.is-entry .banner-text {
+		min-height: 0;
+	}
+
+	.is-entry .banner-art {
+		display: none;
+	}
+}
+
+@media (max-width: 34rem) {
+	.site-header .search-form {
+		flex-basis: 100%;
+	}
+
+	#navitabs a {
+		flex: 1 1 auto;
+		padding-inline: .5rem;
+		letter-spacing: 0;
+		text-align: center;
+	}
+
+	.entry-list li {
+		display: block;
+		padding-block: .65rem;
+	}
+
+	.entry-list a {
+		padding: 0;
+	}
+
+	.pager {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.pager .newer {
+		grid-column: 1;
+	}
+}
+
+@media (max-width: 22rem) {
+	#navitabs a {
+		padding-inline: .3rem;
+		font-size: .9375rem;
+	}
+}
+
+@media print {
+	body {
+		background: none;
+		color: #000;
+		font: 11pt/1.45 Georgia, "Times New Roman", serif;
+	}
+
+	#container {
+		max-width: none;
+		margin: 0;
+		padding: 0;
+		box-shadow: none;
+	}
+
+	.skip-link, .search-form, #navitabs, #sidebar, .banner-art, .pager, .is-entry #desc {
+		display: none;
+	}
+
+	#desc, .columns {
+		display: block;
+		padding: 0;
+	}
+
+	.banner-text {
+		min-height: 0;
+		padding: 0 0 1rem;
+		background: none;
+		color: #000;
+	}
+
+	#main pre, #main pre[class*="language-"] {
+		overflow: visible;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+
+	#main pre code {
+		white-space: pre-wrap;
+	}
+}
