@@ -71,6 +71,7 @@ To cache data and not HTML, <a href="/entries/How-can-ColdFusion-cache-a-databas
 
 <ul>
 <li><b>Adobe ColdFusion:</b> needs the caching package (<code>cfpm install caching</code>). It also accepts <code>&lt;cfcache action="serverCache"&gt;</code> without an end tag at the top of a page, which stores the whole page. Lucee does too.</li>
+<li><b>Directory:</b> older code can name a folder for the stored pages with <code>directory</code>. Adobe ColdFusion 2023 accepts it, but it wrote no files there in our test. Lucee does. You only need it if you want to see or move the files.</li>
 <li><b>Lucee:</b> keeps a copy for each query string by itself, even without a key.</li>
 <li><b>BoxLang:</b> does not have the <code>serverCache</code> action yet in 1.20. Use the tag with a body, as here.</li>
 </ul>

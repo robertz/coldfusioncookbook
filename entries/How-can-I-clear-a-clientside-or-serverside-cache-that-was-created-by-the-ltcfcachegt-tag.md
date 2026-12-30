@@ -59,5 +59,6 @@ You cannot clear that from the server. The browser does not ask you again until 
 <ul>
 <li><b>Adobe ColdFusion:</b> needs the caching package (<code>cfpm install caching</code>). The plain flush does not remove a copy that was stored with a <code>key</code>. Name the key for that, as in <code>&lt;cfcache action="flush" key="recipe5"&gt;</code>.</li>
 <li><b>Lucee:</b> a flush with a <code>key</code> removed every stored page in our test, and not only that one. <code>expireURL</code> does not find copies that were stored with a key.</li>
+<li><b>Directory:</b> if a page was stored with a <code>directory</code>, use the same one with the flush action, as in <code>&lt;cfcache action="flush" directory="C:/cache"&gt;</code>. That worked in Adobe ColdFusion and Lucee.</li>
 <li><b>BoxLang:</b> 1.20 ignores the pattern in <code>expireURL</code> and removes everything.</li>
 </ul>

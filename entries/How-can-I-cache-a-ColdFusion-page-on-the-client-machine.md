@@ -46,5 +46,6 @@ Older code uses <code>&lt;cfcache action="clientCache" timespan="#createTimeSpan
 <h4>Engine notes</h4>
 
 <ul>
+<li><b>Directory:</b> older code can also have a <code>directory</code> attribute here. The page is kept by the browser, so it has no use.</li>
 <li><b>BoxLang:</b> does not have the <code>clientCache</code> action yet in 1.20.</li>
 </ul>

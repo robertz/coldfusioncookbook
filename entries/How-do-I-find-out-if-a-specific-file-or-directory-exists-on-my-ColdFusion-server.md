@@ -34,6 +34,34 @@ Directory: #directoryExists( expandPath( "/reports" ) )#
 </code></pre>
 
 <p>
+To do something with the answer:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset reportFile = expandPath("/reports/summary.pdf")&gt;
+&lt;cfif fileExists(reportFile)&gt;
+	&lt;a href="/reports/summary.pdf"&gt;Read the report&lt;/a&gt;
+&lt;cfelse&gt;
+	The report is not ready yet.
+&lt;/cfif&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	reportFile = expandPath( "/reports/summary.pdf" );
+	if ( fileExists( reportFile ) ) {
+		writeOutput( '&lt;a href="/reports/summary.pdf"&gt;Read the report&lt;/a&gt;' );
+	} else {
+		writeOutput( "The report is not ready yet." );
+	}
+&lt;/bx:script&gt;
+</code></pre>
+
+<h4>Good to know</h4>
+
+<p>
 Both functions need a full path. <code>expandPath()</code> turns a path in your web site into one, and a full path such as /var/data/summary.pdf can be used as it is.
 </p>
 

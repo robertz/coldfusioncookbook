@@ -60,6 +60,20 @@ Then link to that page:
 <pre><code class="language-markup">&lt;a href="contact.cfm?id=5"&gt;Add Ann to your contacts&lt;/a&gt;
 </code></pre>
 
+<p>
+These lines add a birthday, a web site, a mobile number and a postal address. The empty places at the start of the address are for a post office box and extra details:
+</p>
+
+<pre><code class="language-markup">BDAY:1985-02-06
+URL:https://www.example.com
+TEL;TYPE=CELL:+1 555 0101
+ADR;TYPE=WORK:;;12 Main Street;Springfield;IL;62701;USA
+</code></pre>
+
+<p>
+One file can hold several cards, each with its own BEGIN and END line. Some programs only read the first one.
+</p>
+
 <h4>An appointment</h4>
 
 <p>

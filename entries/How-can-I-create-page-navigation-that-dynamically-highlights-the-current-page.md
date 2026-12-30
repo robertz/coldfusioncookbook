@@ -61,6 +61,30 @@ The attribute <code>aria-current="page"</code> tells screen readers which page t
 </code></pre>
 
 <p>
+If you cannot change the style sheet, put the name in bold directly, as the first version of this entry did:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfoutput&gt;
+	&lt;cfloop array="#menu#" index="item"&gt;
+		&lt;a href="#item.link#"&gt;&lt;cfif item.link eq cgi.script_name&gt;&lt;b&gt;#item.label#&lt;/b&gt;&lt;cfelse&gt;#item.label#&lt;/cfif&gt;&lt;/a&gt;
+	&lt;/cfloop&gt;
+&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:output&gt;
+	&lt;bx:loop array="#menu#" index="item"&gt;
+		&lt;a href="#item.link#"&gt;&lt;bx:if item.link == cgi.script_name&gt;&lt;b&gt;#item.label#&lt;/b&gt;&lt;bx:else&gt;#item.label#&lt;/bx:if&gt;&lt;/a&gt;
+	&lt;/bx:loop&gt;
+&lt;/bx:output&gt;
+</code></pre>
+
+<h4>A whole section</h4>
+
+<p>
 To highlight a whole section, compare the first folder of the address:
 </p>
 

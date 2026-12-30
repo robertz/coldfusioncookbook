@@ -38,7 +38,7 @@ Use the flush tag. It sends what the page has produced so far to the browser, wh
 </code></pre>
 
 <p>
-After the first flush, the headers have been sent. You can no longer redirect, set a cookie or change the content type.
+After the first flush, the headers have been sent. You can no longer redirect, set a cookie, change the content type or add something to the head of the page. In CFML these are <code>&lt;cflocation&gt;</code>, <code>&lt;cfcookie&gt;</code>, <code>&lt;cfcontent&gt;</code>, <code>&lt;cfheader&gt;</code> and <code>&lt;cfhtmlhead&gt;</code>. Adobe ColdFusion gives an error for some of them. Others just do nothing, so put them all before the first flush.
 </p>
 
 <p>

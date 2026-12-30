@@ -36,6 +36,10 @@ Read the image and ask for its width and height:
 </p>
 
 <p>
+The first version of this entry used ImageCFC, a separate component, because ColdFusion had no image functions at that time. You do not need it any more.
+</p>
+
+<p>
 If the file comes from a visitor, check first that it is an image. <code>isImageFile()</code> returns false for anything else, and <code>imageRead()</code> would give an error:
 </p>
 
