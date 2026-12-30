@@ -8,7 +8,7 @@ categories:
 permalink: entries/How-can-I-clear-the-cache-of-a-recordset-created-with-ltcfquerygt.html
 entryid: 72
 updated: December 30, 2026
-tested: Lucee 6.2 with in-memory data, and BoxLang 1.20 with a Derby database. Adobe ColdFusion was checked against documentation only, because its caching package was not installed
+tested: Adobe ColdFusion 2023 and BoxLang 1.20 with a Derby database, and Lucee 6.2 with in-memory data
 ---
 
 <h3>How can I clear the cache of a recordset created with &lt;cfquery&gt;?</h3>
@@ -74,5 +74,5 @@ To clear all cached queries at once in CFML, use <code>&lt;cfobjectcache action=
 <h4>Engine notes</h4>
 
 <ul>
-<li><b>Adobe ColdFusion:</b> needs the caching package (<code>cfpm install caching</code>). You can also give a query a name with <code>cacheID</code>, and remove it with <code>cacheRemove()</code>. If the query is in a cache region of its own, name the region there too.</li>
+<li><b>Adobe ColdFusion:</b> needs the caching package (<code>cfpm install caching</code>). You can also give a query a name with <code>cacheID</code>, and remove it with <code>cacheRemove("allRecipes", false, "QUERY")</code>. Without the name of the region, QUERY, it is not removed. After a time span of zero, <code>result.cached</code> still said true in our test, but the data was new.</li>
 </ul>

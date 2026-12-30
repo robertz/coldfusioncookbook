@@ -9,7 +9,7 @@ categories:
 permalink: entries/How-do-I-return-a-query-from-an-Excel-file.html
 entryid: 114
 updated: December 30, 2026
-tested: no. The samples need add-ons that were not installed, and were checked against documentation only
+tested: the Adobe ColdFusion sample ran on Adobe ColdFusion 2023. The BoxLang module and the library for Lucee were checked against documentation only
 ---
 
 <h3>How do I return a query from an Excel file?</h3>

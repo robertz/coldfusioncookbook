@@ -8,7 +8,7 @@ categories:
 permalink: entries/How-can-ColdFusion-cache-a-database-query.html
 entryid: 71
 updated: December 30, 2026
-tested: Lucee 6.2 with in-memory data, and BoxLang 1.20 with a Derby database. Adobe ColdFusion was checked against documentation only, because its caching package was not installed
+tested: Adobe ColdFusion 2023 and BoxLang 1.20 with a Derby database, and Lucee 6.2 with in-memory data
 ---
 
 <h3>How can ColdFusion cache a database query?</h3>

@@ -8,7 +8,7 @@ categories:
 permalink: entries/How-can-ColdFusion-work-with-ZIP-and-JAR-files.html
 entryid: 137
 updated: December 30, 2026
-tested: Lucee 6.2 and BoxLang 1.20. Adobe ColdFusion was checked against documentation only, because its zip package was not installed
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How can ColdFusion work with ZIP and JAR files?</h3>
@@ -20,10 +20,14 @@ Use the zip tag. A JAR file is a ZIP file with another extension, so it works fo
 <h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
 <pre><code class="language-markup">&lt;cfset archive = expandPath("backup.zip")&gt;
+&lt;cfset target = expandPath("restored")&gt;
+&lt;cfif not directoryExists(target)&gt;
+	&lt;cfset directoryCreate(target)&gt;
+&lt;/cfif&gt;
 
 &lt;cfzip action="zip" file="#archive#" source="#expandPath("report.txt")#" overwrite="true"&gt;
 &lt;cfzip action="list" file="#archive#" name="contents"&gt;
-&lt;cfzip action="unzip" file="#archive#" destination="#expandPath("restored")#" overwrite="true" storePath="false"&gt;
+&lt;cfzip action="unzip" file="#archive#" destination="#target#" overwrite="true" storePath="false"&gt;
 
 &lt;cfoutput query="contents"&gt;#contents.name#&lt;br&gt;&lt;/cfoutput&gt;
 </code></pre>
@@ -64,6 +68,6 @@ Be careful with archives that visitors upload. File names inside them can point 
 <h4>Engine notes</h4>
 
 <ul>
-<li><b>Adobe ColdFusion:</b> <code>&lt;cfzip&gt;</code> needs the zip package. If it is missing, install it with the ColdFusion package manager: <code>cfpm install zip</code>.</li>
+<li><b>Adobe ColdFusion:</b> <code>&lt;cfzip&gt;</code> needs the zip package. If it is missing, install it with the ColdFusion package manager: <code>cfpm install zip</code>. The folder you unzip to must exist already, or you get an error.</li>
 <li><b>BoxLang:</b> the list is an array of structures, and goes into the variable named by <code>result</code>. In CFML it is a query, and the attribute is <code>name</code>.</li>
 </ul>

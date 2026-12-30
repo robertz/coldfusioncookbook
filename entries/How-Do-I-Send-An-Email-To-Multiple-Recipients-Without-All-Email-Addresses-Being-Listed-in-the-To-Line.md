@@ -8,7 +8,7 @@ categories:
 permalink: entries/How-Do-I-Send-An-Email-To-Multiple-Recipients-Without-All-Email-Addresses-Being-Listed-in-the-To-Line.html
 entryid: 122
 updated: December 30, 2026
-tested: Lucee 6.2, against a local test mail server. Adobe ColdFusion and BoxLang were checked against documentation only, because their mail add-ons were not installed
+tested: Adobe ColdFusion 2023 and Lucee 6.2, against a local test mail server. BoxLang was checked against documentation only, because its mail module was not installed
 ---
 
 <h3>How Do I Send An Email To Multiple Recipients Without All Email Addresses Being Listed in the To Line?</h3>

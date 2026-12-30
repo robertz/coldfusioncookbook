@@ -8,7 +8,7 @@ categories:
 permalink: entries/How-can-I-cache-a-ColdFusion-page-on-both-the-client-machine-and-the-ColdFusion-server.html
 entryid: 69
 updated: December 30, 2026
-tested: Lucee 6.2 and BoxLang 1.20. Adobe ColdFusion was checked against documentation only, because its caching package was not installed
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How can I cache a ColdFusion page on both the client machine and the ColdFusion server?</h3>
@@ -37,6 +37,10 @@ Do two things on the page. Tell the browser how long it may keep the page, and l
 
 <p>
 A visitor who comes back within 5 minutes (300 seconds) gets the page from their own browser, without a request. Everybody else gets the copy that the server made, which is at most an hour old.
+</p>
+
+<p>
+If the page shows something else for each address, such as recipe.cfm?id=5, <a href="/entries/How-can-I-cache-a-ColdFusion-page-on-the-ColdFusion-server.html">give each version its own key</a>.
 </p>
 
 <p>

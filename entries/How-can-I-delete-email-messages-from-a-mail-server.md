@@ -8,7 +8,7 @@ categories:
 permalink: entries/How-can-I-delete-email-messages-from-a-mail-server.html
 entryid: 147
 updated: December 30, 2026
-tested: Lucee 6.2, against a local test mail server. Adobe ColdFusion was checked against documentation only, because its mail package was not installed
+tested: Adobe ColdFusion 2023 and Lucee 6.2, against a local test mail server
 ---
 
 <h3>How can I delete email messages from a mail server?</h3>
@@ -35,7 +35,7 @@ Use the <code>uid</code> and not the <code>messageNumber</code>. The number of a
 </p>
 
 <p>
-Never leave out both. In our test, Lucee accepted that without an error and deleted what it found in the mailbox.
+Never leave out both. In our test, Adobe ColdFusion and Lucee both accepted that without an error and deleted what they found in the mailbox.
 </p>
 
 <p>

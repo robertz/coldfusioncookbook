@@ -8,7 +8,7 @@ categories:
 permalink: entries/How-can-I-use-ColdFusion-to-check-a-mail-account.html
 entryid: 97
 updated: December 30, 2026
-tested: Lucee 6.2, against a local test mail server. Adobe ColdFusion was checked against documentation only, because its mail package was not installed
+tested: Adobe ColdFusion 2023 and Lucee 6.2, against a local test mail server
 ---
 
 <h3>How can I use ColdFusion to check a mail account?</h3>
