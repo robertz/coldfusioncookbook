@@ -7,28 +7,44 @@ categories:
 - Database / SQL
 permalink: entries/How-do-I-create-a-query-by-hand.html
 entryid: 153
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I create a query by hand?</h3>
 
 <p>
-Most (but not all) ColdFusion queries come straight from the database, but there are times when you need to work with a query without using a database. Whether for debugging or other purposes, it is sometimes useful to be able to create a query manually. To create a query, you use the queryNew() function. This takes two arguments. The first argument is required and is a list of column names. The second argument is option and is a corresponding list of data types for the columns. If you use this second argument, it helps ColdFusion work with the query better. If you do not specify the "Column Type", ColdFusion needs to figure what datatype it is, and that might impede it's performance.
+Use <code>queryNew()</code> with the column names, their types and the rows. This is handy for testing, or for passing your own data to code that expects a query:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset people = queryNew("id,name,joined", "integer,varchar,date", [
+	[1, "Ann", createDate(2026, 1, 15)],
+	[2, "Bob", createDate(2026, 2, 20)]
+])&gt;
+&lt;cfset queryAddRow(people, { id: 3, name: "Cat", joined: createDate(2026, 3, 5) })&gt;
+&lt;cfoutput query="people"&gt;#id# #name#&lt;br&gt;&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	people = queryNew( "id,name,joined", "integer,varchar,date", [
+		[ 1, "Ann", createDate( 2026, 1, 15 ) ],
+		[ 2, "Bob", createDate( 2026, 2, 20 ) ]
+	] );
+	people.addRow( { id : 3, name : "Cat", joined : createDate( 2026, 3, 5 ) } );
+	for ( person in people ) {
+		writeOutput( "#person.id# #person.name#&lt;br&gt;" );
+	}
+&lt;/bx:script&gt;
+</code></pre>
+
+<p>
+Always give the types. Without them the engine has to guess, and sorting or comparing in a query of queries can go wrong, for example by putting 10 before 9.
 </p>
 
 <p>
-Here is a simple of a query with four columns:
+Older code fills a query one cell at a time with <code>queryAddRow()</code> and <code>querySetCell()</code>. That still works in all three engines.
 </p>
-
-<pre><code class="language-markup">&lt;cfset newQuery = queryNew(&quot;Column_1, Column_2, Column_3, Column_4&quot;,&quot;Integer, VarChar, Decimal, Date&quot;)&gt;
-&lt;cfloop index=&quot;i&quot; from=&quot;1&quot; to=&quot;10&quot;&gt;
-	&lt;cfset queryAddRow(newQuery)&gt;
-	&lt;cfset querySetCell(newQuery, &quot;Column_1&quot;, i)&gt;
-    &lt;cfset querySetCell(newQuery, &quot;Column_2&quot;, &quot;Value_#i#&quot;)&gt;
-    &lt;cfset querySetCell(newQuery, &quot;Column_3&quot;, #i#*10000.05555555)&gt;
-    &lt;cfset querySetCell(newQuery, &quot;Column_4&quot;, &quot;#dateadd(&quot;d&quot;, i, now())#&quot;)&gt;   
-&lt;/cfloop&gt;
-&lt;cfdump var=&quot;#newQuery#&quot;&gt;
-</code></pre>
-
-
-

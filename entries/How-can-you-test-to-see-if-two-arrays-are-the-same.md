@@ -7,40 +7,50 @@ categories:
 - Data Structures
 permalink: entries/How-can-you-test-to-see-if-two-arrays-are-the-same.html
 entryid: 152
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How can you test to see if two arrays are the same?</h3>
 
 <p>
-CF does not offer an easy way to compare two single dimension arrays. The most common solution involving looping through one array and comparing each item to the second array. It is a complicated and messy solution.
+An array is a Java list in all three engines, so you can use the Java <code>equals()</code> method. It is true when both arrays hold equal values in the same order:
 </p>
 
-<p>
-Actually there's a very simple way of comparing two arrays using CF's underlying java. According to a recent blog by Rupesh Kumar of Adobe (http://coldfused.blogspot.com/), ColdFusion arrays are an implementation of java lists (java.util.List). So all the Java list methods are available for CF arrays.
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<p>
-So to compare 2 arrays all you need to do is use the equals method. It returns a YES if the arrays are equal and NO if they are not.
-</p>
-
-<p>
-For example, given these arrays:
-</p>
-
-<pre><code class="language-markup">&lt;cfset array1 = listToArray(&quot;tom,dick,harry,phred&quot;)/&gt;
-&lt;cfset array2 = listToArray(&quot;dick,harry,phred&quot;) /&gt;
-&lt;cfset array3 = listToArray(&quot;tom,dick,harry,phred&quot;)/&gt;
-</code></pre>
-
-<p>
-To test for equality:
-</p>
-
-<pre><code class="language-markup">&lt;cfoutput&gt;
-      Array2 equals Array1 #array2.equals(array1)# (returns a NO) &lt;br/&gt;
-      Array3 equals Array1 #array3.equals(array1)# (returns a YES) &lt;br/&gt;
+<pre><code class="language-markup">&lt;cfset first = ["tom", "dick", "harry"]&gt;
+&lt;cfset second = ["tom", "dick", "harry"]&gt;
+&lt;cfset third = ["harry", "dick", "tom"]&gt;
+&lt;cfoutput&gt;
+First and second: #first.equals(second)#&lt;br&gt;
+First and third: #first.equals(third)#
 &lt;/cfoutput&gt;
 </code></pre>
 
+<h4>BoxLang</h4>
 
+<pre><code class="language-markup">&lt;bx:script&gt;
+	first  = [ "tom", "dick", "harry" ];
+	second = [ "tom", "dick", "harry" ];
+	third  = [ "harry", "dick", "tom" ];
+&lt;/bx:script&gt;
+&lt;bx:output&gt;
+First and second: #first.equals( second )#&lt;br&gt;
+First and third: #first.equals( third )#
+&lt;/bx:output&gt;
+</code></pre>
 
+<p>
+The first line is true and the second is false. Adobe ColdFusion prints YES and NO. If the order does not matter, sort both arrays with <code>arraySort()</code> before you compare them.
+</p>
+
+<p>
+The comparison is case sensitive, so "Tom" and "tom" are different.
+</p>
+
+<h4>Engine notes</h4>
+
+<ul>
+<li><b>Numbers and strings:</b> an array holding the number 1 and an array holding the string "1" are equal in Lucee, but not in Adobe ColdFusion or BoxLang. If your data mixes the two, compare the items in a loop.</li>
+</ul>

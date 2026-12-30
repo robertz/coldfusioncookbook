@@ -7,26 +7,52 @@ categories:
 - Database / SQL
 permalink: entries/How-do-I-get-the-SQL-used-to-generate-a-query.html
 entryid: 90
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20, against in-memory data rather than a database server
 ---
 
 <h3>How do I get the SQL used to generate a query?</h3>
 
 <p>
-Most queries written in ColdFusion will contain one or more dynamic portions. If you want to get the SQL that was actually passed to the database, use the result attribute of the &lt;cfquery&gt; tag:
+Ask for the result of the query. It is a structure that holds the SQL that was run and an array of the parameter values:
 </p>
 
-<pre><code class="language-markup">&lt;cfset name = &quot;e&quot;&gt;
-&lt;cfquery name=&quot;getIt&quot; datasource=&quot;cfartgallery&quot; result=&quot;result&quot;&gt;
-select   artistid
-from   artists
-where   lastname like &lt;cfqueryparam cfsqltype=&quot;cf_sql_varchar&quot; value=&quot;%#name#%&quot; maxlength=&quot;255&quot;&gt;
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset search = "e"&gt;
+&lt;cfquery name="found" datasource="myDatasource" result="info"&gt;
+	SELECT id
+	FROM artists
+	WHERE lastname LIKE &lt;cfqueryparam value="%#search#%" cfsqltype="varchar"&gt;
 &lt;/cfquery&gt;
-&lt;cfdump var=&quot;#result#&quot;&gt;
+&lt;cfoutput&gt;
+#encodeForHTML(info.sql)#&lt;br&gt;
+#encodeForHTML(serializeJSON(info.sqlParameters))#
+&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	search = "e";
+	found  = queryExecute(
+		"SELECT id FROM artists WHERE lastname LIKE :search",
+		{ search : "%#search#%" },
+		{ datasource : "myDatasource", result : "info" }
+	);
+	writeOutput( encodeForHTML( info.sql ) &amp; "&lt;br&gt;" );
+	writeOutput( encodeForHTML( jsonSerialize( info.sqlParameters ) ) );
+&lt;/bx:script&gt;
 </code></pre>
 
 <p>
-The result attribute returns a structure with keys that relate to the query. The keys that you would be concerned about our SQL and SQLParameters. The SQL key will contain the sql that was passed to the database. Each and every &lt;cfqueryparam&gt; tag that was used will be replaced with a question mark. The SQLParemeters key will contain an array of values that correspond to each question mark.
+Adobe ColdFusion and Lucee show a question mark in the SQL for each parameter. BoxLang fills the values in, so you can read the statement as it stands.
 </p>
 
+<p>
+The result also has <code>recordCount</code>, <code>cached</code> and <code>executionTime</code>, the time in milliseconds.
+</p>
 
-
+<p>
+<code>queryExecute()</code> works the same way in CFML. For a quick look while you develop, dump the result with <code>&lt;cfdump&gt;</code> or <code>&lt;bx:dump&gt;</code>. Do not leave that on a public page.
+</p>

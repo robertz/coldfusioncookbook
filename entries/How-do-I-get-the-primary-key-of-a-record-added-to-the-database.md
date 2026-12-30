@@ -7,36 +7,56 @@ categories:
 - Database / SQL
 permalink: entries/How-do-I-get-the-primary-key-of-a-record-added-to-the-database.html
 entryid: 146
+updated: December 30, 2026
+tested: no. The samples need a database server and were checked against documentation only
 ---
 
 <h3>How do I get the primary key of a record added to the database?</h3>
 
 <p>
-Many people use database tables with autonumber primary keys. These are columns (typically named "id") that the database will provide a value for by simply adding one to the last highest value. So if the last record inserted had an ID value of 5, the next will be 6. (Note that this isn't always true. You can't assume the next value will be one over the last highest value.) If you need to find out what value was used for the primary key, ColdFusion provides a simple way to do that. 
+Ask for the result of the insert. It has a <code>generatedKey</code> value when the database driver returns the new key, as the common ones do:
 </p>
 
-<p>
-To use this feature, you first must provide the result attribute to your cfquery tag. This tells ColdFusion to save information about the query to the variable named by the result attribute. 
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<pre><code class="language-markup">&lt;cfquery datasource=&quot;foo&quot; result=&quot;result&quot;&gt;
-insert into people(name,email)
-values(&quot;Paris Hilton&quot;, &quot;trash@celebs.com&quot;)
+<pre><code class="language-markup">&lt;cfquery datasource="myDatasource" result="info"&gt;
+	INSERT INTO people (name, email)
+	VALUES (
+		&lt;cfqueryparam value="#form.name#" cfsqltype="varchar"&gt;,
+		&lt;cfqueryparam value="#form.email#" cfsqltype="varchar"&gt;
+	)
 &lt;/cfquery&gt;
+&lt;cfoutput&gt;The new ID is #info.generatedKey#.&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	queryExecute(
+		"INSERT INTO people (name, email) VALUES (:name, :email)",
+		{ name : form.name, email : form.email },
+		{ datasource : "myDatasource", result : "info" }
+	);
+	writeOutput( "The new ID is #info.generatedKey#." );
+&lt;/bx:script&gt;
 </code></pre>
 
 <p>
-After running this query a structure named result will be created. Most of the keys of this structure are set, including the sql of the query, recordcount, and other values, however there is a special key that will store the value of the primary key assigned to the insertion. Unfortunately, this key value will vary depending on the database. For SQL Server, the value will be in the IDENTITYCOL key. For Oracle, the value will be in the ROWID key. For Sybase, the value will be in the SYB_IDENTITY key. For Informix, the value will be in the SERIAL_COL key. For MySQL, the value will be in the GENERATED_KEY key.
+Never look the ID up afterwards with <code>SELECT MAX(id)</code>. If two people add a record at the same moment, one of them gets the wrong ID.
 </p>
 
 <p>
-Using the above query as an example and assuming MySQL, you can display the primary key value like so:
+You can also ask the database for the value in the same statement. In SQL Server, that is an OUTPUT clause, and it also works when you insert several rows:
 </p>
 
-<pre><code class="language-markup">&lt;cfoutput&gt;
-The ID of the row I just inserted was #result.generated_key#.
-&lt;/cfoutput&gt;
+<pre><code class="language-markup">INSERT INTO people (name, email)
+OUTPUT inserted.id
+VALUES (:name, :email)
 </code></pre>
 
+<h4>Engine notes</h4>
 
-
+<ul>
+<li><b>No key in the result:</b> some drivers do not return it. Derby did not when we tried it with BoxLang. Let the SQL return the value instead, as above.</li>
+<li><b>Older code:</b> Adobe ColdFusion also sets a key that depends on the database, such as <code>identityCol</code> for SQL Server or <code>generated_key</code> for MySQL. <code>generatedKey</code> saves you from having to know which.</li>
+</ul>

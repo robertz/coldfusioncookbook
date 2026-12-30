@@ -7,34 +7,46 @@ categories:
 - Data Structures
 permalink: entries/How-do-you-determine-if-an-array-position-exists.html
 entryid: 27
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do you determine if an array position exists?</h3>
 
 <p>
-ColdFusion does not have any built in function to determine if an array position is defined. The simplest way is to use ColdFusion's built-in exception handling. The following code will check for the second position in an array:
+Use <code>arrayIsDefined()</code>. It is false for a position past the end of the array and for one that was never filled:
 </p>
 
-<pre><code class="language-markup">&lt;cfset arr = arrayNew(1)&gt;
-&lt;cfset arr[1] = &quot;Jacob&quot;&gt;
-&lt;cfset arr[3] = &quot;Lynn&quot;&gt;
-&lt;cfset arr[5] = &quot;Noah&quot;&gt;
-&lt;cftry&gt;
-	&lt;cfset foo = arr[2]&gt;
-	&lt;cfoutput&gt;Something exists at position 2.&lt;/cfoutput&gt;
-	&lt;cfcatch&gt;
-		&lt;cfoutput&gt;Something does NOT exist at position 2.&lt;/cfoutput&gt;
-	&lt;/cfcatch&gt;
-&lt;/cftry&gt;
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset names = []&gt;
+&lt;cfset names[1] = "Jacob"&gt;
+&lt;cfset names[3] = "Lynn"&gt;
+&lt;cfoutput&gt;
+Length: #arrayLen(names)#&lt;br&gt;
+Position 2: #arrayIsDefined(names, 2)#&lt;br&gt;
+Position 3: #arrayIsDefined(names, 3)#
+&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	names      = [];
+	names[ 1 ] = "Jacob";
+	names[ 3 ] = "Lynn";
+&lt;/bx:script&gt;
+&lt;bx:output&gt;
+Length: #names.len()#&lt;br&gt;
+Position 2: #names.isDefined( 2 )#&lt;br&gt;
+Position 3: #names.isDefined( 3 )#
+&lt;/bx:output&gt;
 </code></pre>
 
 <p>
-Another option is to use the arrayToList() function. In an array with empty positions, this will return a list with empty values. However, ColdFusion's list functions will not correctly tell you if a position is empty. 
+The length is 3, position 2 is false and position 3 is true. Adobe ColdFusion prints NO and YES.
 </p>
 
 <p>
-For a simpler version of the code above, the user-defined function, <a href="http://www.cflib.org/udf.cfm/arraydefinedat">arrayDefinedAt()</a>, may be used. 
+The length counts the gap, so checking it is only enough when you know that every position was filled. Older code reads the position inside a try block and catches the error. That is no longer needed.
 </p>
-
-
-

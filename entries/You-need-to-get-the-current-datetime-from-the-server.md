@@ -39,8 +39,5 @@ The time is in the time zone of the server, not of the visitor. To show another 
 </code></pre>
 
 <p>
-To see the time zone of the server, ask Java. This works in all three engines:
+To see which zone the server uses, print <code>dateTimeFormat(now(), "zzz")</code>, which gives a short name such as EST.
 </p>
-
-<pre><code class="language-markup">&lt;cfoutput&gt;#createObject("java", "java.util.TimeZone").getDefault().getID()#&lt;/cfoutput&gt;
-</code></pre>
