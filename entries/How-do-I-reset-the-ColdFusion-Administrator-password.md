@@ -37,11 +37,11 @@ If you have several instances, each one has its own bin folder and its own passw
 <h4>Lucee</h4>
 
 <p>
-Create a file called password.txt with only the new password in it, and put it in the context folder of the server configuration, which is lucee-server/context. Then open the administrator. It asks you to import the file, and removes it after that.
+Create a file called password.txt with only the new password in it, and put it in the context folder of the server configuration, which is lucee-server/context. Restart Lucee. It takes over the password and deletes the file.
 </p>
 
 <p>
-In a container, set the environment variable <code>LUCEE_ADMIN_PASSWORD</code> instead.
+In a container you can set the first password with the environment variable <code>LUCEE_ADMIN_PASSWORD</code>. Lucee only uses it while no password is set, so it does not replace one that you forgot.
 </p>
 
 <h4>BoxLang</h4>

@@ -8,7 +8,7 @@ categories:
 permalink: entries/How-can-I-accesscall-functions-in-Net-classes.html
 entryid: 138
 updated: December 30, 2026
-tested: the command sample ran on Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20 with another program. The `<cfobject>` sample was checked against documentation only
+tested: the command sample ran on Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20 with another program. The sample that loads a .NET class was checked against documentation only
 ---
 
 <h3>How can I access/call functions in .Net classes?</h3>

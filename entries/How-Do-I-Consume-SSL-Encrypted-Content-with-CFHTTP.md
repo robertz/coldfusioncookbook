@@ -8,7 +8,7 @@ categories:
 permalink: entries/How-Do-I-Consume-SSL-Encrypted-Content-with-CFHTTP.html
 entryid: 156
 updated: December 30, 2026
-tested: no. The commands were checked against documentation only, because they change the certificates of a server
+tested: the import ran on a copy of the certificate file of Java 21, with a certificate made for the test
 ---
 
 <h3>How Do I Consume SSL Encrypted Content with CFHTTP?</h3>

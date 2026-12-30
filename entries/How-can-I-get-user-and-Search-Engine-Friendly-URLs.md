@@ -8,7 +8,7 @@ categories:
 permalink: entries/How-can-I-get-user-and-Search-Engine-Friendly-URLs.html
 entryid: 104
 updated: December 30, 2026
-tested: the code samples ran on Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20. The web server rules were checked against documentation only
+tested: the code samples ran on Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20, and the Apache rules on Apache 2.4. The nginx rules were checked against documentation only
 ---
 
 <h3>How can I get user and Search Engine Friendly URLs?</h3>

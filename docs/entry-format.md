@@ -22,3 +22,5 @@ Leave out the CFML or BoxLang section when an engine has nothing to show, and sa
 - Run every sample on all three engines. If one cannot be run, say so in `tested` and check it against the engine's documentation.
 - Do not claim a difference between engines that was not seen in a test or found in documentation.
 - An entry about something obsolete keeps its URL and says what to use now.
+- In a BoxLang template tag, write `gt` and `gte`. A `>` ends the tag early, and the page prints the rest of the condition.
+- Link to another entry as `/entries/Name-of-the-entry.html`. The entry page and the feed add the address of the site.

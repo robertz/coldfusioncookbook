@@ -139,6 +139,7 @@ check( feedTitles == newestTitles, "Feed should have the 10 newest entries, has 
 contains( "feed.xml", '<link href="#baseUrl#/entries/' );
 contains( "feed.xml", "<name>Raymond Camden</name>" );
 excludes( "feed.xml", "raymondcamden@gmail.com" );
+excludes( "feed.xml", "&lt;a href=&quot;/" );
 
 urlCount = page( "sitemap.xml" ).listToArray( "<loc>", false, true ).len() - 1;
 // The 5 are home, categories, FAQ, submit and search.

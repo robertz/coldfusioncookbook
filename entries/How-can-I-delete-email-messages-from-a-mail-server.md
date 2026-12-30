@@ -35,7 +35,7 @@ Use the <code>uid</code> and not the <code>messageNumber</code>. The number of a
 </p>
 
 <p>
-Take care: if you leave out both, every message in the mailbox is deleted.
+Never leave out both. In our test, Lucee accepted that without an error and deleted what it found in the mailbox.
 </p>
 
 <p>

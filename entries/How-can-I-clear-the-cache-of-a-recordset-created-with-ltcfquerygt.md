@@ -74,5 +74,5 @@ To clear all cached queries at once in CFML, use <code>&lt;cfobjectcache action=
 <h4>Engine notes</h4>
 
 <ul>
-<li><b>Adobe ColdFusion:</b> needs the caching package (<code>cfpm install caching</code>). You can also give a query a name with <code>cacheID</code>, and remove it with <code>cacheRemove()</code>.</li>
+<li><b>Adobe ColdFusion:</b> needs the caching package (<code>cfpm install caching</code>). You can also give a query a name with <code>cacheID</code>, and remove it with <code>cacheRemove()</code>. If the query is in a cache region of its own, name the region there too.</li>
 </ul>
