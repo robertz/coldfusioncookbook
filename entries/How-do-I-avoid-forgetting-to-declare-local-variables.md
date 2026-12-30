@@ -7,24 +7,69 @@ categories:
 - Components
 permalink: entries/How-do-I-avoid-forgetting-to-declare-local-variables.html
 entryid: 118
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I avoid forgetting to declare local variables?</h3>
 
 <p>
-It is critical when writing component methods and UDFs that every variable defined in the code is properly var scoped. If you forget this step - the variable will exist outside of the method and could potentially lead to some very hard to debug problems. One way to get around accidentally forgetting to var scope is to create a structure for all the variables. Consider this code block:
+Put <code>var</code> in front of the first use of every variable in a function, or write <code>local.</code> in front of its name. Both mean the same:
 </p>
 
-<pre><code class="language-markup">&lt;cfset var local = structNew() /&gt;
-&lt;cfset local.name = &quot;Mickey Mouse&quot; /&gt;
-&lt;cfloop index=&quot;local.i&quot; from=&quot;1&quot; to=&quot;10&quot;&gt;
-&lt;cfoutput&gt;#local.i#: #local.name#&lt;br&gt;&lt;/cfoutput&gt;
-&lt;/cfloop&gt;
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfscript&gt;
+	function addTax(required numeric price) {
+		var rate = 0.2;
+		local.total = arguments.price * (1 + rate);
+		for (var i = 1; i &lt;= 3; i++) {
+			local.last = i;
+		}
+		return local.total;
+	}
+	writeOutput(addTax(100));
+&lt;/cfscript&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	function addTax( required numeric price ) {
+		var rate  = 0.2;
+		var total = arguments.price * ( 1 + rate );
+		for ( var i = 1; i &lt;= 3; i++ ) {
+			var last = i;
+		}
+		return total;
+	}
+	writeOutput( addTax( 100 ) );
+&lt;/bx:script&gt;
 </code></pre>
 
 <p>
-In this example, the structure local was created to store all local variables. Notice that the rest of the code uses this structure for any variables created.
+In CFML, a variable without either ends up in the <code>variables</code> scope of the component. If the component is in the application or session scope, all requests share that variable. One visitor can then see the data of another, but only when the site is busy, which makes it very hard to find.
 </p>
 
+<p>
+The usual places where people forget it:
+</p>
 
+<ul>
+<li>the counter of a loop</li>
+<li>the name of a query, such as <code>&lt;cfquery name="local.users"&gt;</code></li>
+<li>the result of <code>&lt;cfhttp&gt;</code>, <code>&lt;cffile&gt;</code> and other tags with a <code>result</code> or <code>variable</code> attribute</li>
+</ul>
 
+<h4>Let a tool find them</h4>
+
+<p>
+<a href="https://github.com/cflint/CFLint">CFLint</a> is a free program that reads your code and lists variables without a scope. Many editors can show its results while you type.
+</p>
+
+<h4>Engine notes</h4>
+
+<ul>
+<li><b>Lucee:</b> can treat such variables as local for you. Set <code>this.localMode = "modern"</code> in Application.cfc. Code that relies on the old behavior may break, so test it.</li>
+<li><b>BoxLang:</b> in .bx and .bxm files, a variable that you set inside a function is local by default. In .cfm and .cfc files it follows the CFML rule.</li>
+</ul>

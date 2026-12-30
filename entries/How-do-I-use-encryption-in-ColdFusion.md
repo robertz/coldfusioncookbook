@@ -7,29 +7,70 @@ categories:
 - Security
 permalink: entries/How-do-I-use-encryption-in-ColdFusion.html
 entryid: 132
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I use encryption in ColdFusion?</h3>
 
 <p>
-ColdFusion makes it simply to use encryption to protect sensitive data. The basic process to encrypt data requires you to select a key. This key is used to both encrypt and decrypt the data. The same key must be used for both operations. Once you have selected a key, the code is simple:
+Make a key with <code>generateSecretKey()</code>, and use it with <code>encrypt()</code> and <code>decrypt()</code>. Always name the algorithm:
 </p>
 
-<pre><code class="language-markup">&lt;cfset key = &quot;mysecretsarebetterthanyoursecrets&quot;&gt;
-&lt;cfset string = &quot;my credit card number&quot;&gt;
-&lt;cfset encrypted_string = encrypt(string,key)&gt;
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset secretKey = generateSecretKey("AES", 256)&gt;
+
+&lt;cfset encrypted = encrypt("4 Privet Drive", secretKey, "AES/CBC/PKCS5Padding", "Base64")&gt;
+&lt;cfset original = decrypt(encrypted, secretKey, "AES/CBC/PKCS5Padding", "Base64")&gt;
+
+&lt;cfoutput&gt;#original#&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	secretKey = generateSecretKey( "AES", 256 );
+
+	encrypted = encrypt( "4 Privet Drive", secretKey, "AES/CBC/PKCS5Padding", "Base64" );
+	original  = decrypt( encrypted, secretKey, "AES/CBC/PKCS5Padding", "Base64" );
+
+	writeOutput( original );
+&lt;/bx:script&gt;
 </code></pre>
 
 <p>
-To decrypt the string, just reverse the process:
+Without an algorithm, <code>encrypt()</code> uses an old method that is easy to break. Plain "AES" is also weak, because equal texts give equal results.
 </p>
 
-<pre><code class="language-markup">&lt;cfset decrypted_string = decrypt(encrypted_string, key)&gt;
+<h4>Keep the key safe</h4>
+
+<p>
+Make the key once and store it outside your code and your database, for example in an environment variable. All three engines can read one:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset secretKey = server.system.environment.APP_SECRET_KEY&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:set secretKey = server.system.environment.APP_SECRET_KEY&gt;
 </code></pre>
 
 <p>
-ColdFusion supports multiple types of encryption. These include AES, DES, DES-EDE, DESX, RC2, RC4, RC5, SHA1, SHA-256, HMAC-MD5, and others as well. The level of encryption supported depends on the edition of ColdFusion being run. ColdFusion also supports an encryptBinary and decryptBinary to support encryption of binary data.
+If you lose the key, you lose the data. If somebody steals it, the encryption is worth nothing.
 </p>
 
+<h4>Do not encrypt passwords</h4>
 
+<p>
+You never need to read a password back, so store a salted hash instead. <a href="/entries/How-can-I-validate-a-password-to-make-sure-it-contains-numbers-and-letters-and-is-at-least-X-characters-long.html">The entry about passwords</a> shows how. For card numbers, let a payment company store them.
+</p>
 
+<h4>Engine notes</h4>
+
+<ul>
+<li><b>Adobe ColdFusion:</b> also accepts <code>AES/GCM/NoPadding</code>, which notices when somebody has changed the encrypted text. Lucee 6.2 and BoxLang 1.20 gave an error with it in our test.</li>
+</ul>

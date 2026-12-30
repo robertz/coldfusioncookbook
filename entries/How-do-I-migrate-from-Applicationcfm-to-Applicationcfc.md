@@ -7,49 +7,96 @@ categories:
 - Application Management
 permalink: entries/How-do-I-migrate-from-Applicationcfm-to-Applicationcfc.html
 entryid: 124
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I migrate from Application.cfm to Application.cfc?</h3>
 
 <p>
-One of the best new features of ColdFusion 7 is the Application.cfc file. This allows for much more control over the ColdFusion application. In general the process involves migrating settings (for example, enabling client and session management) and code that would handle various events. First lets look at settings. This &lt;cfapplication&gt; tag represents something you might have used in an Application.cfm file:
+Move the settings from the <code>&lt;cfapplication&gt;</code> tag to variables in the <code>this</code> scope, and move the code to the method that fits it:
 </p>
 
-<pre><code class="language-markup">&lt;cfapplication name=&quot;test&quot; clientManangement=false sessionManagement=true&gt;
-</code></pre>
+<table>
+<tr><th>In Application.cfm</th><th>In Application.cfc</th></tr>
+<tr><td>Attributes of <code>&lt;cfapplication&gt;</code></td><td>Settings such as <code>this.name</code></td></tr>
+<tr><td>Code that runs once and sets application variables</td><td><code>onApplicationStart()</code></td></tr>
+<tr><td>Code that sets defaults for a session</td><td><code>onSessionStart()</code></td></tr>
+<tr><td>Code that runs for every page</td><td><code>onRequestStart()</code></td></tr>
+<tr><td><code>&lt;cferror&gt;</code></td><td><code>onError()</code></td></tr>
+<tr><td>OnRequestEnd.cfm</td><td><code>onRequestEnd()</code></td></tr>
+</table>
 
 <p>
-In the Application.cfc file, these because values in the This scope:
+Say you have this Application.cfm:
 </p>
 
-<pre><code class="language-markup">&lt;cfset this.name=&quot;this&quot;&gt;
-&lt;cfset this.clientManagement=false&gt;
-&lt;cfset this.sessionManagement=true&gt;
-</code></pre>
-
-<p>
-Another common thing people do in Application.cfm is run code when the Application starts up. Developers typically check for the existence of a particular Application variable to determine if the code has already run.
-</p>
-
-<pre><code class="language-markup">&lt;cfif not structKeyExists(application, &quot;init&quot;)&gt;
-    &lt;cfset application.dsn = &quot;foo&quot;&gt;
-    &lt;cfset application.init = true&gt;
+<pre><code class="language-markup">&lt;cfapplication name="shop" sessionManagement="true"&gt;
+&lt;cfif not structKeyExists(application, "taxRate")&gt;
+	&lt;cfset application.taxRate = 0.2&gt;
 &lt;/cfif&gt;
+&lt;cfif not structKeyExists(session, "cart")&gt;
+	&lt;cfset session.cart = []&gt;
+&lt;/cfif&gt;
+&lt;cfset request.startedAt = getTickCount()&gt;
 </code></pre>
 
 <p>
-In the Application.cfc file, this can be done simpler. Since the Application.cfc file supports the idea of a method that runs when the application starts (amongst other events), there is no need to create a "flag" variable to mark that the code has been run. The above code can be replaced with the following method:
+It becomes this Application.cfc, or Application.bx in BoxLang:
 </p>
 
-<pre><code class="language-markup">&lt;cffunction name=&quot;onApplicationStart&quot; returnType=&quot;boolean&quot; output=&quot;false&quot;&gt;
-    &lt;cfset application.dsn = &quot;foo&quot;&gt;
-    &lt;cfreturn true&gt;
-&lt;/cffunction&gt;
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">component {
+	this.name = "shop";
+	this.sessionManagement = true;
+
+	function onApplicationStart() {
+		application.taxRate = 0.2;
+		return true;
+	}
+
+	function onSessionStart() {
+		session.cart = [];
+	}
+
+	function onRequestStart(targetPage) {
+		request.startedAt = getTickCount();
+		return true;
+	}
+}
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">class {
+	this.name = "shop";
+	this.sessionManagement = true;
+
+	function onApplicationStart() {
+		application.taxRate = 0.2;
+		return true;
+	}
+
+	function onSessionStart() {
+		session.cart = [];
+	}
+
+	function onRequestStart( targetPage ) {
+		request.startedAt = getTickCount();
+		return true;
+	}
+}
 </code></pre>
 
 <p>
-For more information about migrating from Application.cfm, Adobe provides a <a href="http://livedocs.macromedia.com/coldfusion/7/htmldocs/wwhelp/wwhimpl/common/html/wwhelp.htm?context=ColdFusion_Documentation&file=00001123.htm">quick guide</a> in the Live Docs.
+You no longer need to check whether a variable exists, because each method runs at the right moment.
 </p>
 
+<p>
+One thing changes. In Application.cfm, a plain variable was also available in your page. In Application.cfc it is not, because the component has its own <code>variables</code> scope. Put such values in the <code>request</code> scope, or include the page from an <code>onRequest()</code> method.
+</p>
 
-
+<p>
+If both files are in a folder, only Application.cfc is used. Test the new one, and then delete the old one.
+</p>
