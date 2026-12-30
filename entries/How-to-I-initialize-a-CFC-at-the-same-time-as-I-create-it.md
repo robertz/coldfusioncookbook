@@ -76,5 +76,18 @@ In older code you will see <code>createObject("component", "UserService").init("
 </p>
 
 <p>
+If your component is written with tags, <code>init()</code> looks like this. You create the object in the same way:
+</p>
+
+<pre><code class="language-markup">&lt;cfcomponent output="false"&gt;
+	&lt;cffunction name="init" access="public" output="false"&gt;
+		&lt;cfargument name="datasourceName" type="string" required="true"&gt;
+		&lt;cfset variables.datasourceName = arguments.datasourceName&gt;
+		&lt;cfreturn this&gt;
+	&lt;/cffunction&gt;
+&lt;/cfcomponent&gt;
+</code></pre>
+
+<p>
 An object like this has no data of its own that changes, so you can create it once in <code>onApplicationStart()</code> and keep it in the application scope.
 </p>

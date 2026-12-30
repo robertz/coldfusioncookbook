@@ -22,7 +22,7 @@ Sort the query by the field, and name that field in the <code>group</code> attri
 <pre><code class="language-markup">&lt;cfoutput query="employees" group="department"&gt;
 	&lt;h2&gt;#encodeForHTML(employees.department)#&lt;/h2&gt;
 	&lt;cfoutput&gt;
-		#encodeForHTML(employees.firstName)#&lt;br&gt;
+		#encodeForHTML(employees.firstName)# #encodeForHTML(employees.lastName)#&lt;br&gt;
 	&lt;/cfoutput&gt;
 &lt;/cfoutput&gt;
 </code></pre>
@@ -32,7 +32,7 @@ Sort the query by the field, and name that field in the <code>group</code> attri
 <pre><code class="language-markup">&lt;bx:output query="employees" group="department"&gt;
 	&lt;h2&gt;#encodeForHTML( employees.department )#&lt;/h2&gt;
 	&lt;bx:output&gt;
-		#encodeForHTML( employees.firstName )#&lt;br&gt;
+		#encodeForHTML( employees.firstName )# #encodeForHTML( employees.lastName )#&lt;br&gt;
 	&lt;/bx:output&gt;
 &lt;/bx:output&gt;
 </code></pre>
@@ -41,10 +41,10 @@ Sort the query by the field, and name that field in the <code>group</code> attri
 The query for this could be:
 </p>
 
-<pre><code class="language-markup">SELECT d.department, e.firstName
+<pre><code class="language-markup">SELECT d.department, e.firstName, e.lastName
 FROM employees e
 INNER JOIN departments d ON d.departmentID = e.departmentID
-ORDER BY d.department, e.firstName
+ORDER BY d.department, e.lastName
 </code></pre>
 
 <p>
@@ -52,10 +52,10 @@ The result has a heading for each department with its people below:
 </p>
 
 <pre><code class="language-markup">&lt;h2&gt;Development&lt;/h2&gt;
-Darin&lt;br&gt;
-Eric&lt;br&gt;
+Eric Jones&lt;br&gt;
+Darin Kohles&lt;br&gt;
 &lt;h2&gt;Sales&lt;/h2&gt;
-Beth&lt;br&gt;
+Beth Cooper&lt;br&gt;
 </code></pre>
 
 <p>

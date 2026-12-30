@@ -68,6 +68,10 @@ In CFML the SQL must be exactly the same as before, including spaces and line br
 </code></pre>
 
 <p>
+Older code, such as the first version of this entry, uses a negative time span, <code>createTimeSpan(0, 0, 0, -1)</code>. In our test that worked in Lucee. In Adobe ColdFusion 2023 it read the new data once, but the next cached call got the old data again. Change it to zero.
+</p>
+
+<p>
 To clear all cached queries at once in CFML, use <code>&lt;cfobjectcache action="clear"&gt;</code>. That affects every application on the server.
 </p>
 

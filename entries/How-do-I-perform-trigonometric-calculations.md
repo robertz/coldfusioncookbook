@@ -18,11 +18,14 @@ All three engines have the same functions, and they work in radians, not degrees
 </p>
 
 <table>
-<tr><th>Function</th><th>Returns</th></tr>
-<tr><td><code>pi()</code></td><td>Pi</td></tr>
-<tr><td><code>sin(x)</code>, <code>cos(x)</code>, <code>tan(x)</code></td><td>The sine, cosine or tangent of an angle</td></tr>
-<tr><td><code>asin(x)</code>, <code>acos(x)</code></td><td>The angle for a sine or cosine between -1 and 1</td></tr>
-<tr><td><code>atn(x)</code></td><td>The angle for a tangent</td></tr>
+<tr><th>Function</th><th>Returns</th><th>Example, rounded</th></tr>
+<tr><td><code>pi()</code></td><td>Pi</td><td>3.1416</td></tr>
+<tr><td><code>sin(x)</code></td><td>The sine of an angle</td><td><code>sin(100)</code> is -0.5064</td></tr>
+<tr><td><code>cos(x)</code></td><td>The cosine of an angle</td><td><code>cos(100)</code> is 0.8623</td></tr>
+<tr><td><code>tan(x)</code></td><td>The tangent of an angle</td><td><code>tan(100)</code> is -0.5872</td></tr>
+<tr><td><code>asin(x)</code></td><td>The angle for a sine between -1 and 1</td><td><code>asin(1)</code> is 1.5708</td></tr>
+<tr><td><code>acos(x)</code></td><td>The angle for a cosine between -1 and 1</td><td><code>acos(1)</code> is 0</td></tr>
+<tr><td><code>atn(x)</code></td><td>The angle for a tangent</td><td><code>atn(1)</code> is 0.7854</td></tr>
 </table>
 
 <p>

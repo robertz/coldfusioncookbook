@@ -48,6 +48,10 @@ Put <code>var</code> in front of the first use of every variable in a function, 
 </code></pre>
 
 <p>
+Older code starts each function with <code>&lt;cfset var local = structNew()&gt;</code>. That was needed before ColdFusion 9. Now the <code>local</code> scope always exists, so you can remove the line.
+</p>
+
+<p>
 In CFML, a variable without either ends up in the <code>variables</code> scope of the component. If the component is in the application or session scope, all requests share that variable. One visitor can then see the data of another, but only when the site is busy, which makes it very hard to find.
 </p>
 

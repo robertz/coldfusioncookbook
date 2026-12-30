@@ -40,5 +40,9 @@ The result is in the time zone of the server. On a server in New York, both prin
 </p>
 
 <p>
+The first version of this entry added minutes to January 1, 1601 with <code>dateAdd()</code> and then used <code>dateConvert()</code>. That loses the seconds. It can also be an hour wrong because of daylight saving time. For this number it gave 15:56:00 in our test.
+</p>
+
+<p>
 Two values are special. In fields such as accountExpires, both 0 and 9223372036854775807 mean "never", so check for them first.
 </p>

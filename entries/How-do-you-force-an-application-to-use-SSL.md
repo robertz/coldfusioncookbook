@@ -45,6 +45,10 @@ If you cannot change the web server, do it in <code>onRequestStart()</code> of y
 </code></pre>
 
 <p>
+The code 301 means that the page has moved for good, and browsers remember that. Use 302 while you are testing. The first version of this entry did, because it is the default.
+</p>
+
+<p>
 This leaves out the query string. Add <code>?#cgi.query_string#</code> if you need it and it is not empty.
 </p>
 

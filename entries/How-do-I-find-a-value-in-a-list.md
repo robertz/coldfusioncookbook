@@ -39,8 +39,36 @@ Use <code>listFindNoCase()</code>. It returns the position of the item, or 0 if 
 Use <code>listFind()</code> instead when upper and lower case must match.
 </p>
 
+<h4>Part of an item</h4>
+
 <p>
-<code>listContainsNoCase()</code> finds an item that contains your text, so "Ray" matches "Raymond". That is rarely what you want. When you look for an ID, it can be dangerous, because a search for 1 also matches 10.
+<code>listContainsNoCase()</code> finds an item that contains your text, so "Ray" matches "Raymond":
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset names = "Raymond,Jacob,Lynn"&gt;
+&lt;cfif listContainsNoCase(names, "ray")&gt;
+	There is a Ray in the list.
+&lt;/cfif&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	names = "Raymond,Jacob,Lynn";
+	if ( names.listContainsNoCase( "ray" ) ) {
+		writeOutput( "There is a Ray in the list." );
+	}
+&lt;/bx:script&gt;
+</code></pre>
+
+<p>
+<code>listContains()</code> does the same, but upper and lower case must match. In CFML both return the position. In BoxLang they only return true or false.
+</p>
+
+<p>
+A partial match is rarely what you want. When you look for an ID, it can be dangerous, because a search for 1 also matches 10.
 </p>
 
 <p>

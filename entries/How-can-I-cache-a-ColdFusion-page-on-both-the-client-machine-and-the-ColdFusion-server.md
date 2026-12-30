@@ -58,6 +58,7 @@ Older code uses <code>&lt;cfcache action="optimal"&gt;</code> at the top of the 
 <h4>Engine notes</h4>
 
 <ul>
+<li><b>Directory:</b> older code can name a folder for the stored pages with <code>directory</code>. Adobe ColdFusion 2023 accepts it, but it wrote no files there in our test. Lucee does. You only need it if you want to see or move the files.</li>
 <li><b>Adobe ColdFusion:</b> needs the caching package (<code>cfpm install caching</code>).</li>
 </ul>
 

@@ -40,6 +40,10 @@ Both print 4.6052, 100.0000 and 2.
 </p>
 
 <p>
+Without <code>numberFormat()</code>, you see more digits: 4.60517018599 in Adobe ColdFusion, and a few more in Lucee and BoxLang.
+</p>
+
+<p>
 For any other base, divide two natural logarithms. For example, the base 2 logarithm of 8 is <code>log(8) / log(2)</code>, which is 3.
 </p>
 

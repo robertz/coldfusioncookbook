@@ -56,6 +56,10 @@ Only whole units count, so three days and three hours is 3 days, or 75 hours.
 </table>
 
 <p>
+Older code may use <code>y</code>, the day of the year. In <code>dateDiff()</code> it does the same as <code>d</code>.
+</p>
+
+<p>
 Minutes are <code>n</code> because <code>m</code> means months. To get someone's age, use <code>dateDiff("yyyy", birthDate, now())</code>, which counts completed years.
 </p>
 

@@ -40,6 +40,6 @@ There are four functions, and they differ in the direction they round:
 <h4>Engine notes</h4>
 
 <ul>
-<li><b>Negative halves:</b> <code>round(-99.5)</code> is -99 in Adobe ColdFusion and Lucee, which round halves up. BoxLang rounds halves away from zero and returns -100. Positive numbers give the same result everywhere.</li>
+<li><b>Negative halves:</b> <code>round(-99.5)</code> is -99 in Adobe ColdFusion and Lucee, which round halves up. BoxLang rounds halves away from zero and returns -100. The first version of this entry gave -100 for ColdFusion too, which is not what version 2023 returns. Positive numbers give the same result everywhere.</li>
 <li><b>Decimal places:</b> Lucee and BoxLang accept a second argument, so <code>round(3.14159, 2)</code> is 3.14. Adobe ColdFusion does not. To show a fixed number of places on any engine, use <code>numberFormat(3.14159, "0.00")</code>.</li>
 </ul>

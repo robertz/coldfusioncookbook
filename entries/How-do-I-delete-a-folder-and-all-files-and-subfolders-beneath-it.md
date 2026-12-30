@@ -36,5 +36,15 @@ Use <code>directoryDelete()</code> with true as the second argument. Without it,
 </code></pre>
 
 <p>
+The directory tag does the same in CFML, and older code often uses it:
+</p>
+
+<pre><code class="language-markup">&lt;cfset folder = expandPath("oldreports")&gt;
+&lt;cfif directoryExists(folder)&gt;
+	&lt;cfdirectory action="delete" directory="#folder#" recurse="true"&gt;
+&lt;/cfif&gt;
+</code></pre>
+
+<p>
 There is no recycle bin. The files are gone at once, so be very sure of the path. If part of it comes from a variable, check that the variable is not empty. Otherwise you may delete the parent folder.
 </p>

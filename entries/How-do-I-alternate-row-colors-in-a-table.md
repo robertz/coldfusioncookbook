@@ -69,5 +69,9 @@ In an email, where style sheets often do not work, use the row number to pick a 
 </code></pre>
 
 <p>
+The first version of this entry picked a class with <code>iif()</code> and <code>de()</code>. That still works, but <code>? :</code> is easier to read.
+</p>
+
+<p>
 The hash sign of the color is doubled, because a single one would start an expression.
 </p>

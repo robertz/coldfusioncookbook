@@ -58,8 +58,14 @@ Good candidates are queries that run often, change little and are the same for e
 </p>
 
 <p>
-In CFML there is also <code>cachedAfter</code>. It takes a date, and uses the cache only if the result was read after that moment.
+In CFML there is also <code>cachedAfter</code>. It takes a date, and uses the cache only if the result was read after that moment. This is useful for data that changes at a known time, such as a price list that arrives every night:
 </p>
+
+<pre><code class="language-markup">&lt;cfquery name="prices" datasource="myDatasource" cachedAfter="#createDateTime(2026, 12, 30, 2, 0, 0)#"&gt;
+	SELECT id, price
+	FROM products
+&lt;/cfquery&gt;
+</code></pre>
 
 <p>
 If the data changes, you can <a href="/entries/How-can-I-clear-the-cache-of-a-recordset-created-with-ltcfquerygt.html">clear the cached result</a>.

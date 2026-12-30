@@ -50,6 +50,10 @@ Here is our news for this month.
 </code></pre>
 
 <p>
+The engine needs to know your mail server. Set it once in the administrator, under Mail. You can also name it in the tag with <code>server</code>, <code>port</code>, <code>username</code> and <code>password</code>, which override that setting. Keep the password out of your code.
+</p>
+
+<p>
 This also lets you use each person's name in the text.
 </p>
 
@@ -65,5 +69,5 @@ For a long list, use a mailing service. It takes care of people who unsubscribe 
 
 <ul>
 <li><b>Adobe ColdFusion:</b> needs the mail package (<code>cfpm install mail</code>).</li>
-<li><b>BoxLang:</b> needs the <a href="https://boxlang.ortusbooks.com/boxlang-framework/modularity/mail">bx-mail module</a>. Its mail component has no query attribute, so the sample uses a loop.</li>
+<li><b>BoxLang:</b> needs the <a href="https://boxlang.ortusbooks.com/boxlang-framework/modularity/mail">bx-mail module</a>. Its mail component has no query attribute, so the sample uses a loop. BoxLang has no administrator page for mail, so name the server in the tag or in the settings of the module.</li>
 </ul>

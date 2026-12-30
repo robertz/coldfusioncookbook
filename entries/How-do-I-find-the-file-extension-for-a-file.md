@@ -34,7 +34,11 @@ Treat the name as a list with a full stop as the delimiter, and take the last it
 </code></pre>
 
 <p>
-Both print pdf. A name without a full stop, such as README, comes back whole, so check for that with <code>find(".", fileName)</code> if it can happen.
+Both print pdf. <code>lCase()</code> turns PDF into pdf, so that you can compare it with a list of extensions. Leave it out if you need the extension as it was written.
+</p>
+
+<p>
+A name without a full stop, such as README, comes back whole, so check for that with <code>find(".", fileName)</code> if it can happen.
 </p>
 
 <p>

@@ -54,6 +54,17 @@ The same query in script:
 &lt;/cfscript&gt;
 </code></pre>
 
+<p>
+For text, use the type varchar. Do not put quotes around the parameter:
+</p>
+
+<pre><code class="language-markup">&lt;cfquery name=&quot;findUser&quot; datasource=&quot;myDatasource&quot;&gt;
+	SELECT id, passwordHash
+	FROM users
+	WHERE username = &lt;cfqueryparam value=&quot;#form.username#&quot; cfsqltype=&quot;varchar&quot;&gt;
+&lt;/cfquery&gt;
+</code></pre>
+
 <h4>BoxLang</h4>
 
 <pre><code class="language-markup">&lt;bx:script&gt;
@@ -66,11 +77,19 @@ The same query in script:
 </code></pre>
 
 <p>
+For text, use <code>sqltype : "varchar"</code>.
+</p>
+
+<p>
 BoxLang templates can also use <code>&lt;bx:query&gt;</code> with <code>&lt;bx:queryparam value="#url.id#" sqltype="integer"&gt;</code>.
 </p>
 
 <p>
 Because the type is integer, a value such as "1 OR 1=1" now causes an error before the query runs. For an IN clause, add <code>list="true"</code> to the parameter and pass a comma-separated list.
+</p>
+
+<p>
+The first version of this entry compared a user name and a password in one query. Do not store passwords in a form that you can compare like that. <a href="/entries/How-can-I-validate-a-password-to-make-sure-it-contains-numbers-and-letters-and-is-at-least-X-characters-long.html">Save a hash</a> and check it in your code.
 </p>
 
 <p>

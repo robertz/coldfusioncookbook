@@ -9,7 +9,7 @@ categories:
 permalink: entries/How-do-I-process-CF-code-contained-in-a-string-eg-text-field-in-DB.html
 entryid: 94
 updated: December 30, 2026
-tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20. The queries were checked against documentation only
 ---
 
 <h3>How do I process CF code contained in a string (eg. text field in DB)?</h3>
@@ -80,6 +80,32 @@ If only you and your team can write the code, save it to a file, include it and 
 	} finally {
 		fileDelete( expandPath( fileName ) );
 	}
+&lt;/bx:script&gt;
+</code></pre>
+
+<p>
+If the text is in a database, read it first, and use the column in place of the text above:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfquery name="snippet" datasource="myDatasource"&gt;
+	SELECT code
+	FROM snippets
+	WHERE id = &lt;cfqueryparam value="1" cfsqltype="integer"&gt;
+&lt;/cfquery&gt;
+&lt;cfset codeText = snippet.code&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	snippet = queryExecute(
+		"SELECT code FROM snippets WHERE id = :id",
+		{ id: { value: 1, sqltype: "integer" } },
+		{ datasource: "myDatasource" }
+	);
+	codeText = snippet.code;
 &lt;/bx:script&gt;
 </code></pre>
 

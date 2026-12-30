@@ -52,6 +52,10 @@ Make a page that reads the picture and sends it as an image. This is picture.cfm
 </code></pre>
 
 <p>
+The type must match the picture: <code>image/jpeg</code>, <code>image/png</code>, <code>image/gif</code> or <code>image/webp</code>. If you store different kinds, save the type in a column of its own when the picture is uploaded, and use that column here.
+</p>
+
+<p>
 Use that page as the address of the image:
 </p>
 
