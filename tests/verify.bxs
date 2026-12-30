@@ -81,6 +81,16 @@ for ( built in builtFiles ) {
 
 cachedQuery = "entries/How-can-ColdFusion-cache-a-database-query.html";
 contains( cachedQuery, "It was last updated on March 8, 2006." );
+
+updatedEntries = sourceEntries.filter( ( entry ) => len( entry.updated ?: "" ) );
+for ( entry in updatedEntries ) {
+	entryFile = entry.permalink.reReplace( "^/", "" );
+	contains( entryFile, "Originally published on #dateFormat( parseDateTime( entry.date ), "MMMM d, yyyy" )#." );
+	contains( entryFile, "Updated on #dateFormat( parseDateTime( entry.updated ), "MMMM d, yyyy" )#." );
+	contains( entryFile, "Tested: #entry.tested#." );
+	excludes( entryFile, "It was last updated on" );
+	contains( "sitemap.xml", "#entry.permalink#</loc>#char( 10 )##char( 9 )##char( 9 )#<lastmod>#dateFormat( parseDateTime( entry.updated ), "yyyy-MM-dd" )#</lastmod>" );
+}
 contains( cachedQuery, 'href="#pathPrefix#/category/Caching.html"' );
 contains( cachedQuery, "Jeremy Petersen" );
 

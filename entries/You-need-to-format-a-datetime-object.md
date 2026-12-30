@@ -7,584 +7,84 @@ categories:
 - Dates/Times
 permalink: entries/You-need-to-format-a-datetime-object.html
 entryid: 7
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>You need to format a date/time object.</h3>
 
 <p>
-To format a date for the English (US) locale, use the DateFormat() function.  For times using the U.S. format, use TimeFormat().  To format a date using the conventions of a different locale, use the LSDateFormat() function.  Locale specific time formatting can be accomplished using LSTimeFormat().
+Use <code>dateFormat()</code> for the date, <code>timeFormat()</code> for the time and <code>dateTimeFormat()</code> for both together. Each takes a date/time object and a mask that describes the result.
 </p>
 
 <p>
-Few situation calls for formatting your dates and times like this:
+The functions have the same names everywhere, but the masks do not: BoxLang uses the masks of Java's DateTimeFormatter, where upper and lower case letters have different meanings.
 </p>
 
-<pre><code class="language-markup">{ts '2002-04-01 21:51:50'}
-</code></pre>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<p>
-More often than not, you'll want or need to format a date/time object in a way different from how ColdFusion or your database stores the value internally.  This is easily handled using the DateFormat() function:
-</p>
-
-<pre><code class="language-markup">DateFormat(date [, mask])
-</code></pre>
-
-<p>
-DateFormat() returns date formatted according to mask.  If no value is specified for mask, DateFormat() uses the default dd-mmm-yy.  Valid entries for mask are: 
-</p>
-
-<p>
-<table>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>d</td>
-</p>
-
-<p>
-		<td>Day of the month as a number with no leading zero for single-digit days.</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>dd</td>
-</p>
-
-<p>
-		<td>Day of the month as a number with a leading zero for single-digit days.</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>ddd</td>
-</p>
-
-<p>
-		<td>Three-letter abbreviation for day of the week</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>dddd</td>
-</p>
-
-<p>
-		<td>Full name of the day of the week.</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>m</td>
-</p>
-
-<p>
-		<td>Month as a number with no leading zero for single-digit months.</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>mm</td>
-</p>
-
-<p>
-		<td>Month as a number with a leading zero for single-digit months.</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>mmm</td>
-</p>
-
-<p>
-		<td>Three-letter abbreviation for the month.</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>mmmm</td>
-</p>
-
-<p>
-		<td>Full name of the month.</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>y</td>
-</p>
-
-<p>
-		<td>Last two digits of year with no leading zero for years less than 10. </td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>yy</td>
-</p>
-
-<p>
-		<td>Last two digits of year with a leading zero for years less than 10.</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>yyyy</td>
-</p>
-
-<p>
-		<td>Four digit year.</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>gg</td>
-</p>
-
-<p>
-		<td>Period/era</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>short</td>
-</p>
-
-<p>
-		<td>Java short date format</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>medium</td>
-</p>
-
-<p>
-		<td>Java medium date format</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>long</td>
-</p>
-
-<p>
-		<td>Java lomg date format</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>full</td>
-</p>
-
-<p>
-		<td>Java full date format</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-</table>
-</p>
-
-<p>
-		
-</p>
-
-<p>
-There is a wide variety of ways you can format your dates using DateFormat().  Here are some examples:
-</p>
-
-<pre><code class="language-markup">&lt;cfset thedate = now()&gt;
+<pre><code class="language-markup">&lt;cfset theDate = createDateTime(2026, 3, 5, 21, 7, 9)&gt;
 &lt;cfoutput&gt;
-TheDate = #DateFormat(TheDate)#
-&lt;p&gt;
-m/d/yy: #DateFormat(TheDate, 'm/d/yy')#&lt;br&gt;
-mm/dd/yy: #DateFormat(TheDate, 'mm/dd/yy')#&lt;br&gt;
-mm/dd/yyyy: #DateFormat(TheDate, 'mm/dd/yyyy')#&lt;br&gt;
-dd/mm/yyyy: #DateFormat(TheDate, 'dd/mm/yyyy')#&lt;br&gt;
-dd mmm yy: #DateFormat(TheDate, 'dd mmm yy')#&lt;br&gt;
-dddd mmmm dd, yyyy: #DateFormat(TheDate, 'dddd mmmm dd, yyyy')#
+#dateFormat(theDate, &quot;yyyy-mm-dd&quot;)#&lt;br&gt;
+#dateFormat(theDate, &quot;dddd, mmmm d, yyyy&quot;)#&lt;br&gt;
+#timeFormat(theDate, &quot;h:mm tt&quot;)#&lt;br&gt;
+#dateTimeFormat(theDate, &quot;yyyy-mm-dd HH:nn:ss&quot;)#
 &lt;/cfoutput&gt;
 </code></pre>
 
-<p>
-Note that DateFormat() supports U.S. date formats only.  To use a locale specific date format, use the LSDateFormat() function.   LSDateFormat() returns a locale specific date format according to the mask you provide.  If no mask is specified, LSDateFormat() uses the locale specific default.  This can vary depending on the locale your server is set to.  Valid date masks are the same as for the DateFormat() function.  
-</p>
+<h4>BoxLang</h4>
 
-<p>
-Why ColdFusion doesn't have a combined function for formatting dates and times is beyond me.  If you need to format the time portion of a date/time object, you''ll need to use the TimeFormat() function:
-</p>
-
-<pre><code class="language-markup">TimeFormat(time [, mask])
+<pre><code class="language-markup">&lt;bx:set theDate = createDateTime( 2026, 3, 5, 21, 7, 9 )&gt;
+&lt;bx:output&gt;
+#dateFormat( theDate, &quot;yyyy-MM-dd&quot; )#&lt;br&gt;
+#dateFormat( theDate, &quot;EEEE, MMMM d, yyyy&quot; )#&lt;br&gt;
+#timeFormat( theDate, &quot;h:mm a&quot; )#&lt;br&gt;
+#dateTimeFormat( theDate, &quot;yyyy-MM-dd HH:mm:ss&quot; )#
+&lt;/bx:output&gt;
 </code></pre>
 
 <p>
-TimeFormat() returns time formatted according to the mask you provide.  If no value is specified for mask, TimeFormat() uses the default hh:mm tt.  Valid entries for mask are:
+Both print:
 </p>
 
-<p>
+<pre><code class="language-markup">2026-03-05
+Thursday, March 5, 2026
+9:07 PM
+2026-03-05 21:07:09
+</code></pre>
+
+<h4>Common masks</h4>
+
 <table>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>h</td>
-</p>
-
-<p>
-		<td>Hours based on a 12-hour clock with no leading zeros for single-digit hours</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>hh</td>
-</p>
-
-<p>
-		<td>Hours based on a 12-hour clock with leading zeros for single-digit hours</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>H</td>
-</p>
-
-<p>
-		<td>Hours based on a 24-hour clock with no leading zeros for single-digit hours</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>HH</td>
-</p>
-
-<p>
-		<td>Hours based on a 24-hour clock with leading zeros for single-digit hours</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>m</td>
-</p>
-
-<p>
-		<td>Minutes with no leading zero for single-digit minutes</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>mm</td>
-</p>
-
-<p>
-		<td>Minutes with a leading zero for single-digit minutes</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>s</td>
-</p>
-
-<p>
-		<td>Seconds with no leading zero for single-digit seconds</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>ss</td>
-</p>
-
-<p>
-		<td>Seconds with a leading zero for single-digit seconds</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>t</td>
-</p>
-
-<p>
-		<td>Single character meridian, either A or P</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>tt</td>
-</p>
-
-<p>
-		<td>Multi character meridian, either AM or PM</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>short</td>
-</p>
-
-<p>
-		<td>Java short time format</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>medium</td>
-</p>
-
-<p>
-		<td>Java medium time format</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>long</td>
-</p>
-
-<p>
-		<td>Java lomg time format</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
-	<tr>
-</p>
-
-<p>
-		<td>full</td>
-</p>
-
-<p>
-		<td>Java full time format</td>
-</p>
-
-<p>
-	</tr>
-</p>
-
-<p>
+<tr><th>To show</th><th>CFML</th><th>BoxLang</th></tr>
+<tr><td>Day: 5, 05</td><td><code>d</code>, <code>dd</code></td><td><code>d</code>, <code>dd</code></td></tr>
+<tr><td>Weekday: Thu, Thursday</td><td><code>ddd</code>, <code>dddd</code></td><td><code>EEE</code>, <code>EEEE</code></td></tr>
+<tr><td>Month: 3, 03, Mar, March</td><td><code>m</code>, <code>mm</code>, <code>mmm</code>, <code>mmmm</code></td><td><code>M</code>, <code>MM</code>, <code>MMM</code>, <code>MMMM</code></td></tr>
+<tr><td>Year: 26, 2026</td><td><code>yy</code>, <code>yyyy</code></td><td><code>yy</code>, <code>yyyy</code></td></tr>
+<tr><td>Hour, 12-hour clock: 9, 09</td><td><code>h</code>, <code>hh</code></td><td><code>h</code>, <code>hh</code></td></tr>
+<tr><td>Hour, 24-hour clock: 21</td><td><code>HH</code></td><td><code>HH</code></td></tr>
+<tr><td>Minutes: 07</td><td><code>mm</code> in <code>timeFormat()</code>, <code>nn</code> in <code>dateTimeFormat()</code></td><td><code>mm</code></td></tr>
+<tr><td>Seconds: 09</td><td><code>ss</code></td><td><code>ss</code></td></tr>
+<tr><td>AM or PM</td><td><code>tt</code></td><td><code>a</code></td></tr>
+<tr><td>A standard format</td><td><code>short</code>, <code>medium</code>, <code>long</code>, <code>full</code></td><td><code>short</code>, <code>medium</code>, <code>long</code>, <code>full</code></td></tr>
 </table>
-</p>
+
+<h4>Other languages</h4>
 
 <p>
-Examples:
+In CFML, <code>lsDateFormat()</code> and <code>lsTimeFormat()</code> follow a locale. In BoxLang, pass the locale to <code>dateFormat()</code>. Both of these print 5 mars 2026:
 </p>
 
-<pre><code class="language-markup">&lt;cfset thetime = now()&gt;
-&lt;cfoutput&gt;
-TheTime = #TimeFormat(TheTime)#
-&lt;p&gt;
-TimeFormat(TheTime, 'h:m:s'): #TimeFormat(TheTime, 'h:m:s')#&lt;br&gt;
-TimeFormat(TheTime, 'h:m:s t'): #TimeFormat(TheTime, 'h:m:s t')#&lt;br&gt;
-TimeFormat(TheTime, 'hh:mm:ss'): #TimeFormat(TheTime, 'hh:mm:ss')#&lt;br&gt;
-TimeFormat(TheTime, 'hh:mm:ss tt'): #TimeFormat(TheTime, 'hh:mm:ss tt')#&lt;br&gt;
-TimeFormat(TheTime, 'H:M:ss'): #TimeFormat(TheTime, 'H:M:s')#&lt;br&gt;
-TimeFormat(TheTime, 'HH:MM:ss'): #TimeFormat(TheTime, 'HH:MM:ss')#&lt;br&gt;
-&lt;/cfoutput&gt;
+<pre><code class="language-markup">&lt;cfoutput&gt;#lsDateFormat(createDate(2026, 3, 5), &quot;d mmmm yyyy&quot;, &quot;fr_FR&quot;)#&lt;/cfoutput&gt;
 </code></pre>
 
-<p>
-Locale specific times are formatted using LSTimeFormat().  This works identically to the TimeFormat() function, and uses the same masks.  If no mask is provided, the function reverts to the locale specific default.
-</p>
+<pre><code class="language-markup">&lt;bx:output&gt;#dateFormat( date = createDate( 2026, 3, 5 ), mask = &quot;d MMMM yyyy&quot;, locale = &quot;fr_FR&quot; )#&lt;/bx:output&gt;
+</code></pre>
 
+<h4>Engine notes</h4>
 
-
+<ul>
+<li><b>CFML masks on BoxLang can be wrong without an error:</b> without the <code>bx-compat-cfml</code> module, <code>yyyy-mm-dd</code> puts the minutes where the month should be, giving 2026-07-05 for the date above. Other CFML masks, such as <code>dddd</code> or <code>tt</code>, cause an error. With the module installed, <code>.cfm</code> files accept the CFML masks.</li>
+<li><b>Minutes in <code>dateTimeFormat()</code>:</b> in Adobe ColdFusion and Lucee, <code>HH:mm:ss</code> prints the month between the hour and the seconds. Use <code>nn</code> for minutes.</li>
+<li><b>Upper case DD:</b> Adobe ColdFusion and BoxLang read <code>DD</code> as the day of the year, so 5 March becomes 64. Lucee reads it as the day of the month. Use lower case.</li>
+</ul>

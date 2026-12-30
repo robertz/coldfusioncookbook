@@ -300,6 +300,11 @@ button:disabled {
 	font-size: 1.5rem;
 }
 
+#main h4 {
+	margin: 1.75rem 0 .6rem;
+	font-size: 1.15rem;
+}
+
 #main > :first-child, #main > article > :first-child {
 	margin-top: 0;
 }
@@ -333,6 +338,12 @@ button:disabled {
 	max-width: 100%;
 	margin-bottom: 1.1rem;
 	overflow-x: auto;
+}
+
+#main th, #main td {
+	padding: .4rem 1rem .4rem 0;
+	text-align: left;
+	vertical-align: top;
 }
 
 #main :not(pre) > code {
