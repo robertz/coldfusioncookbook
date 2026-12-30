@@ -2,7 +2,7 @@
 
 <p>
 This question was written by <bx:if len( prc.authorwebsite ?: "" )><a href="#htmlEditFormat( prc.authorwebsite )#">#htmlEditFormat( prc.author )#</a><bx:else>#htmlEditFormat( prc.author )#</bx:if><br/>
-It was last updated on #dateFormat( prc.date, "mmmm d, yyyy" )#.
+It was last updated on #dateFormat( prc.date, "MMMM d, yyyy" )#.
 </p>
 
 <h3>Categories</h3>
