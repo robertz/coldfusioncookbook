@@ -76,6 +76,52 @@ The part after the file name is in <code>cgi.path_info</code>. Treat it as a lis
 &lt;/bx:script&gt;
 </code></pre>
 
+<h4>Names and values in the address</h4>
+
+<p>
+For an address such as /index.cfm/product/323/short, this function puts the items into the url scope in pairs. The rest of your code can then use <code>url.product</code>, as with ?product=323:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfscript&gt;
+	function parseSES() {
+		var parts = listToArray(cgi.path_info, "/");
+		for (var i = 1; i &lt;= arrayLen(parts); i += 2) {
+			url[parts[i]] = i &lt; arrayLen(parts) ? parts[i + 1] : "";
+		}
+	}
+
+	parseSES();
+	writeOutput("Product: #encodeForHTML(url.product ?: "none")#");
+&lt;/cfscript&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	function parseSES() {
+		var parts = cgi.path_info.listToArray( "/" );
+		for ( var i = 1; i &lt;= parts.len(); i += 2 ) {
+			url[ parts[ i ] ] = i &lt; parts.len() ? parts[ i + 1 ] : "";
+		}
+	}
+
+	parseSES();
+	writeOutput( "Product: #encodeForHTML( url.product ?: "none" )#" );
+&lt;/bx:script&gt;
+</code></pre>
+
+<p>
+A last item without a value, such as short, becomes an empty variable that you can use as a flag. Visitors can type anything here, so check these values like any other url variable.
+</p>
+
+<p>
+Some web servers also put the name of the file in <code>cgi.path_info</code>. Remove it first with <code>reReplaceNoCase(cgi.path_info, "^.+\.cfm", "")</code>.
+</p>
+
+<h4>Words in the address</h4>
+
 <p>
 The ID finds the record. The words behind it are only there for people and search engines. Make them from the title, with everything except letters and numbers turned into a hyphen:
 </p>

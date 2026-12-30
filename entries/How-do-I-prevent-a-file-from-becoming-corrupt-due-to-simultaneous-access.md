@@ -24,7 +24,7 @@ Put every piece of code that uses the file inside a lock with the same name. Onl
 	&lt;cfset visits = fileExists(countFile) ? val(fileRead(countFile)) + 1 : 1&gt;
 	&lt;cfset fileWrite(countFile, visits)&gt;
 &lt;/cflock&gt;
-&lt;cfoutput&gt;#visits gt 0#&lt;/cfoutput&gt;
+&lt;cfoutput&gt;#visits#&lt;/cfoutput&gt;
 </code></pre>
 
 <h4>BoxLang</h4>
@@ -35,12 +35,16 @@ Put every piece of code that uses the file inside a lock with the same name. Onl
 		visits    = fileExists( countFile ) ? val( fileRead( countFile ) ) + 1 : 1;
 		fileWrite( countFile, visits );
 	}
-	writeOutput( visits &gt; 0 );
+	writeOutput( visits );
 &lt;/bx:script&gt;
 </code></pre>
 
 <p>
 Keep the reading and the writing in one lock, as here. With two separate locks, another request could change the file in between.
+</p>
+
+<p>
+Give each file its own lock name, so that work on one file does not hold up another.
 </p>
 
 <p>
