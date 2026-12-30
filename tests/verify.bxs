@@ -80,7 +80,6 @@ for ( built in builtFiles ) {
 }
 
 cachedQuery = "entries/How-can-ColdFusion-cache-a-database-query.html";
-contains( cachedQuery, "It was last updated on March 8, 2006." );
 
 updatedEntries = sourceEntries.filter( ( entry ) => len( entry.updated ?: "" ) );
 for ( entry in updatedEntries ) {

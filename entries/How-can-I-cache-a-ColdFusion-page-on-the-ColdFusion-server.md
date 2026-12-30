@@ -7,39 +7,51 @@ categories:
 - Caching
 permalink: entries/How-can-I-cache-a-ColdFusion-page-on-the-ColdFusion-server.html
 entryid: 65
+updated: December 30, 2026
+tested: Lucee 6.2 and BoxLang 1.20. Adobe ColdFusion was checked against documentation only, because its caching package was not installed
 ---
 
 <h3>How can I cache a ColdFusion page on the ColdFusion server?</h3>
 
 <p>
-The &lt;cfcache&gt; tag also gives you the ability to cache pages on the ColdFusion server by setting the action attribute equal to "serverCache".  This type of caching is perfect for non-personalized pages that have high usage.
+Put the cache tag around the part of the page that takes long to build:
 </p>
 
-<p>
-Note: 
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<p>
-1) The &lt;cfcache&gt; tag should be placed at the top your ColdFusion template. 
-</p>
-
-<p>
-2) The &lt;cfcache&gt; tag treats each distinct URL combination as its own page.  So the output of foo.cfm?key=1 and foo.cfm?key=10 would be cached as separate files.
-</p>
-
-<p>
-3) ServerCache caching should not be used for caching client specific pages.
-</p>
-
-<p>
-A code sample would look as follows:
-</p>
-
-<pre><code class="language-markup">&lt;cfcache 
-action = &quot;serverCache&quot;
-directory = &quot;C:/temp/cache&quot;
-timespan = &quot;#createTimeSpan(0,1,0,0)#&quot;&gt;
+<pre><code class="language-markup">&lt;cfcache action="cache" timespan="#createTimeSpan(0, 1, 0, 0)#"&gt;
+	&lt;h2&gt;Most popular recipes&lt;/h2&gt;
+	&lt;cfoutput&gt;Made at #timeFormat(now(), "HH:mm:ss")#&lt;/cfoutput&gt;
+&lt;/cfcache&gt;
 </code></pre>
 
+<h4>BoxLang</h4>
 
+<pre><code class="language-markup">&lt;bx:cache action="cache" timespan="#createTimeSpan( 0, 1, 0, 0 )#"&gt;
+	&lt;h2&gt;Most popular recipes&lt;/h2&gt;
+	&lt;bx:output&gt;Made at #timeFormat( now(), "HH:mm:ss" )#&lt;/bx:output&gt;
+&lt;/bx:cache&gt;
+</code></pre>
 
+<p>
+The first visitor waits for the code to run. For the next hour, everybody else gets the stored HTML.
+</p>
+
+<p>
+Never put anything personal inside, such as a name or a shopping cart. The next visitor would see it. Keep those parts outside the tag.
+</p>
+
+<p>
+A page with other values in the address is another page, so recipe.cfm?id=1 and recipe.cfm?id=2 are kept apart.
+</p>
+
+<p>
+To cache data and not HTML, <a href="/entries/How-can-ColdFusion-cache-a-database-query.html">cache the query</a> or keep the value in the application scope.
+</p>
+
+<h4>Engine notes</h4>
+
+<ul>
+<li><b>Adobe ColdFusion:</b> needs the caching package (<code>cfpm install caching</code>). It also accepts <code>&lt;cfcache action="serverCache"&gt;</code> without an end tag at the top of a page, which stores the whole page. Lucee does too.</li>
+<li><b>BoxLang:</b> does not have the <code>serverCache</code> action yet in 1.20. Use the tag with a body, as here.</li>
+</ul>

@@ -7,48 +7,58 @@ categories:
 - JavaScript
 permalink: entries/How-can-I-tell-if-a-user-has-JavaScript-enabled.html
 entryid: 99
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How can I tell if a user has JavaScript enabled?</h3>
 
 <p>
-Because ColdFusion is a server side technology and JavaScript is a client side technology, you will need to use a 2 page check to see if JavaScript is enabled.  Your first page will perform the "is JavaScript enabled" test; your second page will display or record the results (save in a session variable etc).
+The server cannot see it, so let the page find out. The easiest way is to show a message only to people without JavaScript:
 </p>
 
-<p>
-One way to accomplish this task would be to set a cookie in JavaScript, and then test for the existence of this cookie via ColdFusion.  If the cookie exists, then you know JavaScript is enabled.  
-</p>
-
-<pre><code class="language-markup">&lt;!--- Page1.cfm ---&gt;
-&lt;script language=&quot;JavaScript&quot;&gt;
-&lt;!--
-function setCookie(name, value) {
- var expDate = new Date()
- expDate.setTime(expDate.getTime() + 60*60*1000);
- document.cookie = name + &quot;=&quot; + escape(value) + &quot;;&quot; + expDate.toGMTString();
-}
-setCookie('JSCookie', 'true!');
-// --&gt;
-&lt;/script&gt;
-&lt;!--- Page2.cfm ---&gt;
-&lt;cfoutput&gt;#cookie.JSCookie#&lt;/cfoutput&gt;
+<pre><code class="language-markup">&lt;noscript&gt;
+	&lt;p&gt;This page needs JavaScript. Please switch it on in your browser.&lt;/p&gt;
+&lt;/noscript&gt;
 </code></pre>
 
 <p>
-Another way to test for JavaScript is to use a JavaScript redirect.  If the browser supports JavaScript, it will be redirected.  You could also use a HTML Meta redirect to catch all instances that ignored the JavaScript redirection, and redirect them to a set of non-JavaScript enabled pages.  The code would look as follows:
+If the server needs to know, set a cookie with JavaScript:
 </p>
 
-<pre><code class="language-markup">&lt;script language=&quot;JavaScript&quot;&gt;
-&lt;!-- Begin script
-     window.location.replace(&quot;hasJS.cfm&quot;);
-// End script --&gt;
+<pre><code class="language-markup">&lt;script&gt;
+	document.cookie = "hasScript=1; path=/; SameSite=Lax";
 &lt;/script&gt;
-&lt;html&gt;
-&lt;head&gt;
-        &lt;META HTTP-EQUIV=REFRESH CONTENT=&quot;0;URL=noJS.cfm&quot;&gt;
-&lt;/head&gt;
-&lt;/html&gt;
 </code></pre>
 
+<p>
+On the next page, look for it:
+</p>
 
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
+<pre><code class="language-markup">&lt;cfif structKeyExists(cookie, "hasScript")&gt;
+	JavaScript is on.
+&lt;cfelse&gt;
+	JavaScript is off, or this is the first page.
+&lt;/cfif&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	if ( cookie.keyExists( "hasScript" ) ) {
+		writeOutput( "JavaScript is on." );
+	} else {
+		writeOutput( "JavaScript is off, or this is the first page." );
+	}
+&lt;/bx:script&gt;
+</code></pre>
+
+<p>
+The cookie is also missing if the browser refuses cookies.
+</p>
+
+<p>
+It is usually better not to ask at all. Build the page so that the important things work without JavaScript, such as links and forms that are sent to the server. Then add the extras with a script. Very few people switch JavaScript off, but scripts also fail to load on slow connections.
+</p>

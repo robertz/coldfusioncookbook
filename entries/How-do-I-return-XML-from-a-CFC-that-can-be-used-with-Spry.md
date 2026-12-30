@@ -7,77 +7,87 @@ categories:
 - XML
 permalink: entries/How-do-I-return-XML-from-a-CFC-that-can-be-used-with-Spry.html
 entryid: 129
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I return XML from a CFC that can be used with Spry?</h3>
 
 <p>
-There are a few things to look out for when returning XML to Spry.  Make sure you set output=false for both the component and the method to suppress any whitespace that may be included with the returned XML. Also note the &lt;cfcontent&gt; tag directly before returning the XML.  This is not needed for returning XML to other consumers such as Flex, but without it, Spry will not recognize it as valid XML.  Special thanks to Bruce Phillips for pointing this out.  Below is a sample components with 1 method that returns XML that can be consumed by Spry.
+Spry was a JavaScript library by Adobe that ended in 2012. Use the <code>fetch()</code> function of the browser instead, and send JSON, which is easier to work with than XML. This is Teams.cfc, or Teams.bx in BoxLang:
 </p>
 
-<pre><code class="language-markup">&lt;cfcomponent name=&quot;Baseball&quot; output=&quot;false&quot;&gt;
-	
-	&lt;cffunction name=&quot;getTeams&quot; access=&quot;remote&quot; returntype=&quot;xml&quot; 
-output=&quot;false&quot;&gt;
-		&lt;cfset var teams = &quot;&quot; /&gt;
-		&lt;cfset var tmp = &quot;&quot; /&gt;
-		&lt;cfset var xmlObj = &quot;&quot; /&gt;
-		
-		&lt;!---
-			Create a new query object and populate 5 rows with data.  In most cases
-			your application will be retrieving data from a database via 
-&lt;cfquery&gt; tag.
-		---&gt;
-		&lt;cfset teams = queryNew(&quot;Team, Mascot&quot;, &quot;varchar, varchar&quot;) /&gt;		
-		&lt;cfset tmp = queryAddRow(teams, 5) /&gt;		
-		&lt;cfset tmp = querySetCell(teams, &quot;Team&quot;, &quot;Boston&quot;, 1) /&gt;
-		&lt;cfset tmp = querySetCell(teams, &quot;Mascot&quot;, &quot;Red Sox&quot;, 1) /&gt;
-		&lt;cfset tmp = querySetCell(teams, &quot;Team&quot;, &quot;New York&quot;, 2) /&gt;
-		&lt;cfset tmp = querySetCell(teams, &quot;Mascot&quot;, &quot;Yankees&quot;, 2) /&gt;
-		&lt;cfset tmp = querySetCell(teams, &quot;Team&quot;, &quot;Baltimore&quot;, 3) /&gt;
-		&lt;cfset tmp = querySetCell(teams, &quot;Mascot&quot;, &quot;Orioles&quot;, 3) /&gt;
-		&lt;cfset tmp = querySetCell(teams, &quot;Team&quot;, &quot;Toronto&quot;, 4) /&gt;
-		&lt;cfset tmp = querySetCell(teams, &quot;Mascot&quot;, &quot;Blue Jays&quot;, 4) /&gt;
-		&lt;cfset tmp = querySetCell(teams, &quot;Team&quot;, &quot;Tampa Bay&quot;, 5) /&gt;
-		&lt;cfset tmp = querySetCell(teams, &quot;Mascot&quot;, &quot;Devil Rays&quot;, 5) /&gt;
-		
-		&lt;!---
-			Loop through the query and create XML formatted text, which we will 
-then convert
-			to an XML document object.  You could also use Ray Camden's toxml.cfc 
-component to accomplish this.
-		---&gt;
-		&lt;cfset xmlObj = &quot;&lt;baseball&gt;&quot; /&gt;		
-		&lt;cfoutput query=&quot;teams&quot;&gt;		
-			&lt;cfset xmlObj = xmlObj &amp; &quot;&lt;teams&gt;&quot; /&gt;				
-			&lt;cfset xmlObj = xmlObj &amp; &quot;&lt;team&gt;&quot; /&gt;
-			&lt;cfset xmlObj = xmlObj &amp; &quot;#team#&quot; /&gt;
-			&lt;cfset xmlObj = xmlObj &amp; &quot;&lt;/team&gt;&quot; /&gt;
-			&lt;cfset xmlObj = xmlObj &amp; &quot;&lt;mascot&gt;&quot; /&gt;
-			&lt;cfset xmlObj = xmlObj &amp; &quot;#mascot#&quot; /&gt;
-			&lt;cfset xmlObj = xmlObj &amp; &quot;&lt;/mascot&gt;&quot; /&gt;
-			&lt;cfset xmlObj = xmlObj &amp; &quot;&lt;/teams&gt;&quot; /&gt;
-		&lt;/cfoutput&gt;		
-		&lt;cfset xmlObj = xmlObj &amp; &quot;&lt;/baseball&gt;&quot; /&gt;
-		
-		&lt;!---
-			Convert the XML formatted text to an XML document object.
-		---&gt;
-		&lt;cfset xmlObj = xmlParse(xmlObj) /&gt;
-		
-		&lt;!---
-			Spry will not recognize the returned XML without this line.  Thanks 
-to Bruce Phillips (www.brucephillips.name)
-			for this tip.
-		---&gt;
-		&lt;cfcontent type=&quot;application/xml; charset=UTF-8&quot;&gt;
-						
-		&lt;cfreturn xmlObj /&gt;		
-		
-	&lt;/cffunction&gt;
-	
-&lt;/cfcomponent&gt;
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">component {
+	remote array function list() returnFormat="json" {
+		return [
+			{ "team": "Boston", "mascot": "Red Sox" },
+			{ "team": "Toronto", "mascot": "Blue Jays" }
+		];
+	}
+}
 </code></pre>
 
+<h4>BoxLang</h4>
 
+<pre><code class="language-markup">class {
+	remote array function list() returnFormat="json" {
+		return [
+			{ "team": "Boston", "mascot": "Red Sox" },
+			{ "team": "Toronto", "mascot": "Blue Jays" }
+		];
+	}
+}
+</code></pre>
 
+<p>
+In the page:
+</p>
+
+<pre><code class="language-javascript">const response = await fetch("/Teams.cfc?method=list");
+const teams = await response.json();
+teams.forEach((item) =&gt; console.log(item.team, item.mascot));
+</code></pre>
+
+<p>
+<code>remote</code> makes the method available from the browser. Anyone can call it, so check who is asking if the data is not public.
+</p>
+
+<h4>If you need XML</h4>
+
+<p>
+Some other program may still want it. Set the content type and return a string in the plain format, so that the engine does not wrap it in something else:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">component {
+	remote string function listXML() returnFormat="plain" output="false" {
+		cfheader(name = "Content-Type", value = "application/xml; charset=utf-8");
+		var result = "&lt;teams&gt;";
+		for (var name in ["Boston", "Toronto"]) {
+			result &amp;= "&lt;team&gt;#encodeForXML(name)#&lt;/team&gt;";
+		}
+		return result &amp; "&lt;/teams&gt;";
+	}
+}
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">class {
+	remote string function listXML() returnFormat="plain" output="false" {
+		bx:content type="application/xml; charset=utf-8";
+		var result = "&lt;teams&gt;";
+		for ( var name in [ "Boston", "Toronto" ] ) {
+			result &amp;= "&lt;team&gt;#xmlFormat( name )#&lt;/team&gt;";
+		}
+		return result &amp; "&lt;/teams&gt;";
+	}
+}
+</code></pre>
+
+<p>
+Encode every value, as here. A name with an ampersand would otherwise make the XML invalid.
+</p>

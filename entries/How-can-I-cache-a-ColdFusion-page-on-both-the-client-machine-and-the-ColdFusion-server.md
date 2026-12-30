@@ -7,35 +7,56 @@ categories:
 - Caching
 permalink: entries/How-can-I-cache-a-ColdFusion-page-on-both-the-client-machine-and-the-ColdFusion-server.html
 entryid: 69
+updated: December 30, 2026
+tested: Lucee 6.2 and BoxLang 1.20. Adobe ColdFusion was checked against documentation only, because its caching package was not installed
 ---
 
 <h3>How can I cache a ColdFusion page on both the client machine and the ColdFusion server?</h3>
 
 <p>
-Use the &lt;cfcache&gt; tag with the action attribute set to either cache or optimal. Using the &lt;cfcache&gt; tag for combination caching uses a combination of both client-side and server-side caching.  In this model, first the client browser will be checked for a cached copy of the page, if this check fails, then the server will try to get the data from its own cache.  Combination caching optimizes ColdFusion server performance and is recomended over server-side only caching.
+Do two things on the page. Tell the browser how long it may keep the page, and let the server keep the part that takes long to build:
 </p>
 
-<p>
-Note: 
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<p>
-1) The &lt;cfcache&gt; tag should be placed at the top your ColdFusion template. 
-</p>
+<pre><code class="language-markup">&lt;cfheader name="Cache-Control" value="public, max-age=300"&gt;
 
-<p>
-2) The &lt;cfcache&gt; tag treats each distinct URL combination as its own page.  So the output of foo.cfm?key=1 and foo.cfm?key=10 would be cached as separate files.
-</p>
-
-<p>
-3) Combination caching should not be used for caching client specific pages.
-</p>
-
-<pre><code class="language-markup">&lt;cfcache 
-action = &quot;cache&quot;
-directory = &quot;C:/temp/cache&quot;
-timespan = &quot;#createTimeSpan(0,1,0,0)#&quot;&gt;
+&lt;cfcache action="cache" timespan="#createTimeSpan(0, 1, 0, 0)#"&gt;
+	&lt;cfoutput&gt;This was made at #timeFormat(now(), "HH:mm:ss")#.&lt;/cfoutput&gt;
+&lt;/cfcache&gt;
 </code></pre>
 
+<h4>BoxLang</h4>
 
+<pre><code class="language-markup">&lt;bx:header name="Cache-Control" value="public, max-age=300"&gt;
 
+&lt;bx:cache action="cache" timespan="#createTimeSpan( 0, 1, 0, 0 )#"&gt;
+	&lt;bx:output&gt;This was made at #timeFormat( now(), "HH:mm:ss" )#.&lt;/bx:output&gt;
+&lt;/bx:cache&gt;
+</code></pre>
+
+<p>
+A visitor who comes back within 5 minutes (300 seconds) gets the page from their own browser, without a request. Everybody else gets the copy that the server made, which is at most an hour old.
+</p>
+
+<p>
+Keep the time for the browser short. You can clear the cache on your server, but not the ones of your visitors.
+</p>
+
+<p>
+<code>public</code> allows proxies and content delivery networks to keep the page too. Use <code>private</code> for a page with personal data, and leave out the server part.
+</p>
+
+<p>
+Older code uses <code>&lt;cfcache action="optimal"&gt;</code> at the top of the page, which combines both in one tag. The two separate parts are clearer, and work the same way everywhere.
+</p>
+
+<h4>Engine notes</h4>
+
+<ul>
+<li><b>Adobe ColdFusion:</b> needs the caching package (<code>cfpm install caching</code>).</li>
+</ul>
+
+<p>
+See also <a href="/entries/How-can-I-cache-a-ColdFusion-page-on-the-ColdFusion-server.html">caching only on the server</a> and <a href="/entries/How-can-I-cache-a-ColdFusion-page-on-the-client-machine.html">caching only in the browser</a>.
+</p>

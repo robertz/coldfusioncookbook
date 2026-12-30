@@ -7,22 +7,59 @@ categories:
 - Miscellaneous
 permalink: entries/How-can-I-tell-the-dimensions-of-an-image-in-ColdFusion.html
 entryid: 123
+updated: December 30, 2026
+tested: Lucee 6.2, and BoxLang 1.20 with the bx-image module. Adobe ColdFusion was checked against documentation only, because its image package was not installed
 ---
 
 <h3>How can I tell the dimensions of an image in ColdFusion?</h3>
 
 <p>
-ColdFusion does not have native image support (i.e., the ability to manipulate images) although it has been confirmed for the next version. However, there are multiple products that add this capability to ColdFusion. For this entry, we will look at <a href="http://www.opensourcecf.com/imagecfc/">ImageCFC</a>, a free and open source solution created by Rick Root. This component provides multiple image manipulation options. To simply check the size of an image, you can use this code:
+Read the image and ask for its width and height:
 </p>
 
-<pre><code class="language-markup">&lt;cfset image = createObject(&quot;component&quot;, &quot;image&quot;)&gt;
-&lt;cfset info = image.getImageInfo(&quot;&quot;, expandPath(&quot;./storm.jpg&quot;))&gt;
-&lt;cfdump var=&quot;#info#&quot;&gt;
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset photo = imageRead(expandPath("photo.jpg"))&gt;
+&lt;cfoutput&gt;#imageGetWidth(photo)# x #imageGetHeight(photo)# pixels&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	photo = imageRead( expandPath( "photo.jpg" ) );
+	writeOutput( "#imageGetWidth( photo )# x #imageGetHeight( photo )# pixels" );
+&lt;/bx:script&gt;
 </code></pre>
 
 <p>
-The getImageInfo method returns a structure of data that contains information about the image, including its height and width. The same method can also be used to determine if a file is a valid image. If used against a non-image file, the returned structure will contain an error code with a value less than 0.
+<code>imageInfo(photo)</code> returns a structure with both numbers and details about the colors.
 </p>
 
+<p>
+If the file comes from a visitor, check first that it is an image. <code>isImageFile()</code> returns false for anything else, and <code>imageRead()</code> would give an error:
+</p>
 
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
+<pre><code class="language-markup">&lt;cfoutput&gt;#isImageFile(expandPath("photo.jpg"))#&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:output&gt;#isImageFile( expandPath( "photo.jpg" ) )#&lt;/bx:output&gt;
+</code></pre>
+
+<p>
+Reading a large picture takes time and memory. Do it once, when the picture is uploaded, and store the width and height in your database.
+</p>
+
+<p>
+Photos from a phone can be stored on their side, with a note that says how to turn them. The width and height are then the other way round.
+</p>
+
+<h4>Engine notes</h4>
+
+<ul>
+<li><b>Adobe ColdFusion:</b> needs the image package (<code>cfpm install image</code>).</li>
+<li><b>BoxLang:</b> needs the bx-image module.</li>
+</ul>
