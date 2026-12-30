@@ -55,11 +55,28 @@ Without a mask, <code>numberFormat()</code> rounds to a whole number. In a mask,
 </p>
 
 <p>
+An underscore in a mask is a digit that may be missing. A space takes its place, so numbers line up in plain text, such as in an email or a log. <code>numberFormat(12, "_____")</code> gives 12 with three spaces in front:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfoutput&gt;&lt;pre&gt;#numberFormat(12, "_____")#
+#numberFormat(5735, "_____")#&lt;/pre&gt;&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:output&gt;&lt;pre&gt;#numberFormat( 12, "_____" )#
+#numberFormat( 5735, "_____" )#&lt;/pre&gt;&lt;/bx:output&gt;
+</code></pre>
+
+<p>
 To line up numbers in a table, do not pad them with spaces as older code does. Use CSS: <code>text-align: right</code> with <code>font-variant-numeric: tabular-nums</code>.
 </p>
 
 <h4>Engine notes</h4>
 
 <ul>
-<li><b>Dollar signs in a mask:</b> a negative number comes out as -$537.00 on BoxLang and $-537.00 on Lucee. For money, see <a href="/entries/You-need-to-format-a-number-as-a-US-currency-for-output.html">how to format US currency</a>.</li>
+<li><b>Underscores with commas:</b> the mask <code>_,____.__</code> gives 5,735.00 in CFML and 5735.00 without the comma in BoxLang 1.20. Use <code>,.00</code> there.</li>
+<li><b>Dollar signs in a mask:</b> older code has masks such as <code>-$_,____.__</code>. A negative number comes out as -$537.00 on BoxLang and $-537.00 on Lucee. For money, see <a href="/entries/You-need-to-format-a-number-as-a-US-currency-for-output.html">how to format US currency</a>.</li>
 </ul>

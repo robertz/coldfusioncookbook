@@ -48,5 +48,5 @@ The length is 3, position 2 is false and position 3 is true. Adobe ColdFusion pr
 </p>
 
 <p>
-The length counts the gap, so checking it is only enough when you know that every position was filled. Older code reads the position inside a try block and catches the error. That is no longer needed.
+The length counts the gap, so checking it is only enough when you know that every position was filled. Older code reads the position inside a try block and catches the error. That is no longer needed, and neither is the function <code>arrayDefinedAt()</code> from cflib.org, which the first version of this entry mentioned.
 </p>

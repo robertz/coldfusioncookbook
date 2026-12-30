@@ -39,6 +39,28 @@ An RSS feed is XML, so <code>xmlParse()</code> can read it with nothing installe
 </code></pre>
 
 <p>
+This reads RSS 2. An Atom feed has other names, and a namespace that you must allow for in the search:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset feed = xmlParse(fileRead(expandPath("atom.xml")))&gt;
+&lt;cfloop array="#xmlSearch(feed, "//*[local-name()='entry']")#" index="item"&gt;
+	&lt;cfoutput&gt;#encodeForHTML(item.title.xmlText)#: #encodeForHTML(item.link.xmlAttributes.href)#&lt;br&gt;&lt;/cfoutput&gt;
+&lt;/cfloop&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	feed = xmlParse( fileRead( expandPath( "atom.xml" ) ) );
+	for ( item in xmlSearch( feed, "//*[local-name()='entry']" ) ) {
+		writeOutput( "#encodeForHTML( item.title.xmlText )#: #encodeForHTML( item.link.xmlAttributes.href )#&lt;br&gt;" );
+	}
+&lt;/bx:script&gt;
+</code></pre>
+
+<p>
 For a feed on another site, fetch it first with <code>&lt;cfhttp&gt;</code> or <code>&lt;bx:http&gt;</code> and parse the text it returns. Links in a feed come from someone else, so check that they start with http before you print them.
 </p>
 
@@ -51,6 +73,10 @@ For a feed on another site, fetch it first with <code>&lt;cfhttp&gt;</code> or <
 <pre><code class="language-markup">&lt;cffeed action="read" source="#expandPath("news.xml")#" query="entries" properties="feedInfo"&gt;
 &lt;cfoutput query="entries"&gt;#encodeForHTML(entries.title)#&lt;br&gt;&lt;/cfoutput&gt;
 </code></pre>
+
+<p>
+With <code>name="feedData"</code> in place of <code>query</code>, you get a structure with everything in the feed. The items are then in <code>feedData.item</code> for RSS and in <code>feedData.entry</code> for Atom.
+</p>
 
 <h4>Engine notes</h4>
 

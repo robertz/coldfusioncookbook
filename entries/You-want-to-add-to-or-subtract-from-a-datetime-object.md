@@ -51,7 +51,7 @@ One month after January 31 is February 28, because February has no 31st.
 </p>
 
 <p>
-The units are s (second), n (minute), h (hour), d (day), w (weekday), ww (week), m (month), q (quarter) and yyyy (year). Adding weekdays skips Saturdays and Sundays, but not public holidays.
+The units are s (second), n (minute), h (hour), d (day), w (weekday), ww (week), m (month), q (quarter) and yyyy (year). Adding weekdays skips Saturdays and Sundays, but not public holidays. Older code may also use <code>y</code>, the day of the year, which does the same as <code>d</code>.
 </p>
 
 <p>

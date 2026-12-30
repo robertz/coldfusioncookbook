@@ -43,5 +43,12 @@ If your week starts on Monday, use this number of days instead. It works for a S
 </code></pre>
 
 <p>
+For any other day, put its number in <code>firstDay</code>, from 1 for Sunday to 7 for Saturday:
+</p>
+
+<pre><code class="language-markup">-((dayOfWeek(theDate) - firstDay + 7) mod 7)
+</code></pre>
+
+<p>
 If the date also has a time, the result keeps that time. Build it with <code>createDate()</code> first if you want midnight.
 </p>

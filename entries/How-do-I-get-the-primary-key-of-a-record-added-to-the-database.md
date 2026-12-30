@@ -58,5 +58,5 @@ VALUES (:name, :email)
 
 <ul>
 <li><b>No key in the result:</b> some drivers do not return it. Derby did not when we tried it with BoxLang. Let the SQL return the value instead, as above.</li>
-<li><b>Older code:</b> Adobe ColdFusion also sets a key that depends on the database, such as <code>identityCol</code> for SQL Server or <code>generated_key</code> for MySQL. <code>generatedKey</code> saves you from having to know which.</li>
+<li><b>Older code:</b> Adobe ColdFusion also sets a key that depends on the database, such as <code>identityCol</code> for SQL Server, <code>generated_key</code> for MySQL, <code>rowid</code> for Oracle, <code>syb_identity</code> for Sybase and <code>serial_col</code> for Informix. For Oracle it is the address of the row and not the ID. <code>generatedKey</code> saves you from having to know which.</li>
 </ul>
