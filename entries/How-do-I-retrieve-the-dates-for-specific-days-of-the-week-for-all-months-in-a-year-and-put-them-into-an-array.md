@@ -33,7 +33,7 @@ Step through the year one day at a time and keep the dates that fall on the days
 	}
 
 	dates = getDatesForDays("1,3", 2026);
-	writeOutput("#arrayLen(dates)# dates, starting with #dateFormat(dates[1], "yyyy-mm-dd")#");
+	writeDump(dates);
 &lt;/cfscript&gt;
 </code></pre>
 
@@ -53,10 +53,16 @@ Step through the year one day at a time and keep the dates that fall on the days
 	}
 
 	dates = getDatesForDays( "1,3", 2026 );
-	writeOutput( "#dates.len()# dates, starting with #dateFormat( dates[ 1 ], "yyyy-MM-dd" )#" );
+	writeDump( dates );
 &lt;/bx:script&gt;
 </code></pre>
 
 <p>
-Here the days are Sunday and Tuesday. Both print 104 dates, starting with 2026-01-04.
+Here the days are Sunday and Tuesday. Both show an array of 104 dates, from January 4 to December 29, 2026. Leave out the year to get the dates of the current year.
+</p>
+
+<h4>Why the code changed</h4>
+
+<p>
+Earlier versions of this entry had a function called <code>getEveryDOW()</code>, which went through the year week by week. It could include dates from the year before or after. For Sundays and Tuesdays in 2026 it returned 106 dates, because it started with December 28 and 30, 2025. In some years it also left out December 31. If you still use it, replace it with the function above.
 </p>
