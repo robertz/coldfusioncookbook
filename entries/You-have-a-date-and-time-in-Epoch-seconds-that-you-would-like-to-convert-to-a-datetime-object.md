@@ -38,6 +38,26 @@ The result is in the time zone of the server. On a server in New York, both prin
 </p>
 
 <p>
+To show the time in UTC instead, pass the time zone when you format the date:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfoutput&gt;#dateTimeFormat(theDate, "yyyy-mm-dd HH:nn:ss", "UTC")#&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:output&gt;#dateTimeFormat( theDate, "yyyy-MM-dd HH:mm:ss", "UTC" )#&lt;/bx:output&gt;
+</code></pre>
+
+<p>
+This prints 2003-01-01 04:59:59 on every server.
+</p>
+
+<h4>Milliseconds</h4>
+
+<p>
 Java works in milliseconds, which is why the CFML sample multiplies by 1000. If your number already has 13 digits, it is in milliseconds, so leave that step out. In BoxLang, divide it by 1000.
 </p>
 

@@ -54,9 +54,6 @@ In a web form, <code>&lt;input type="date"&gt;</code> avoids the problem. The br
 
 <ul>
 <li><b>Without a format:</b> all three engines read 12/31/2002 the US way, and also accept 2002-12-31.</li>
-<li><b>Email dates:</b> Lucee and Adobe ColdFusion can read a date such as Tue, 31 Dec 2002 23:59:29 -0400, but Adobe ColdFusion ignores the time zone. BoxLang needs the format "EEE, dd MMM yyyy HH:mm:ss Z".</li>
-</ul>
-
-<ul>
+<li><b>Email dates:</b> Lucee and Adobe ColdFusion can read a date such as Tue, 31 Dec 2002 23:59:29 -0400. Lucee converts it to the time zone of the server. Adobe ColdFusion ignores the time zone, unless you add "POP" as the second argument. The result is then in GMT, here 2003-01-01 03:59:29. In Lucee, "POP" makes no difference. BoxLang needs the format "EEE, dd MMM yyyy HH:mm:ss Z".</li>
 <li><b>By locale:</b> CFML also has <code>lsParseDateTime("31/12/2002", "en_GB")</code>. BoxLang does not have it without the bx-compat-cfml module.</li>
 </ul>

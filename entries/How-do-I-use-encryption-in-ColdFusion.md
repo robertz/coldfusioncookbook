@@ -40,7 +40,7 @@ Make a key with <code>generateSecretKey()</code>, and use it with <code>encrypt(
 </code></pre>
 
 <p>
-Without an algorithm, <code>encrypt()</code> uses an old method that is easy to break. Plain "AES" is also weak, because equal texts give equal results.
+Without an algorithm, the engines do not agree. Lucee uses <code>CFMX_COMPAT</code>, an old method that is easy to break. Older versions of Adobe ColdFusion did too, but an updated 2023 uses AES. Plain "AES" is also weak, because equal texts give equal results.
 </p>
 
 <h4>Keep the key safe</h4>
@@ -61,6 +61,20 @@ Make the key once and store it outside your code and your database, for example 
 
 <p>
 If you lose the key, you lose the data. If somebody steals it, the encryption is worth nothing.
+</p>
+
+<h4>Data from older code</h4>
+
+<p>
+The first version of this entry called <code>encrypt(text, key)</code> without an algorithm. Data that was saved that way cannot be read with the sample above. Read it with the old key and the name of the old method, and then encrypt it again:
+</p>
+
+<pre><code class="language-markup">&lt;cfset original = decrypt(oldValue, oldKey, "CFMX_COMPAT")&gt;
+&lt;cfset encrypted = encrypt(original, secretKey, "AES/CBC/PKCS5Padding", "Base64")&gt;
+</code></pre>
+
+<p>
+Do this in Adobe ColdFusion or Lucee before you move to BoxLang, because BoxLang does not know <code>CFMX_COMPAT</code>.
 </p>
 
 <h4>Do not encrypt passwords</h4>

@@ -63,6 +63,7 @@ All three engines also turn a string such as "12/31/2026" into a date when a fun
 <h4>Engine notes</h4>
 
 <ul>
+<li><b>Years with two digits:</b> in "12/31/30", Adobe ColdFusion and Lucee read 30 to 99 as 1930 to 1999, and 00 to 29 as 2000 to 2029. BoxLang reads all of them as 2000 to 2099. Always write four digits.</li>
 <li><b>A time without a date:</b> each engine fills in a different day behind the scenes. For example, Adobe ColdFusion uses December 30, 1899 and BoxLang uses January 1, 1970. Only format or compare the time part.</li>
 <li><b>Dates as numbers:</b> in CFML, adding 1 to a date gives a number that counts days from 1899. BoxLang counts from another starting point. Use <code>dateAdd()</code> instead of arithmetic.</li>
 </ul>
