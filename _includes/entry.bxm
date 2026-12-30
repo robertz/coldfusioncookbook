@@ -1,11 +1,13 @@
 <bx:output><article>
-#closeCodeTags( prc.content )#
+#linkEntries( closeCodeTags( prc.content ), relUrl( '/' ) )#
 </article>
 
 <div class="entry-meta">
 <p>
 This question was written by <bx:if len( prc.authorwebsite ?: "" )><a href="#htmlEditFormat( prc.authorwebsite )#">#htmlEditFormat( prc.author )#</a><bx:else>#htmlEditFormat( prc.author )#</bx:if><br/>
-It was last updated on #dateFormat( prc.date, "MMMM d, yyyy" )#.
+<bx:if len( prc.updated ?: "" )>Originally published on #dateFormat( prc.date, "MMMM d, yyyy" )#.<br/>
+Updated on #dateFormat( prc.updated, "MMMM d, yyyy" )#.<br/>
+Tested: #htmlEditFormat( prc.tested )#.<bx:else>It was last updated on #dateFormat( prc.date, "MMMM d, yyyy" )#.</bx:if>
 </p>
 
 <h3>Categories</h3>

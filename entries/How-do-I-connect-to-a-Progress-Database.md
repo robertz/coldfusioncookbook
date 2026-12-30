@@ -7,82 +7,53 @@ categories:
 - Database / SQL
 permalink: entries/How-do-I-connect-to-a-Progress-Database.html
 entryid: 125
+updated: December 30, 2026
+tested: no. The samples show the settings only, because they need a Progress OpenEdge server
 ---
 
 <h3>How do I connect to a Progress Database</h3>
 
 <p>
-To connect to a Progress 9.1 Database you first need to licensed copy of the Progress Client.
+The Progress database is now called Progress OpenEdge, and it comes with a normal JDBC driver. You no longer need to install the Progress client on the web server.
 </p>
+
+<ul>
+<li>Get the driver file, openedge.jar, from your OpenEdge installation.</li>
+<li>Put it where your engine looks for Java libraries, as described in the notes below, and restart the server.</li>
+<li>Make sure the database has a broker that accepts SQL connections, and note its port.</li>
+<li>Create a user with SQL rights. The rights of the 4GL (ABL) side do not carry over.</li>
+</ul>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
 <p>
-Once the client is installed add the Progress classes file path into the
+In the administrator, add a datasource of the type "Other" with these values:
 </p>
 
-<p>
-MX7 Jrun instance.  If using a developer CFMX make this change to the settings under cfusion. Add a New Classpath
-</p>
+<pre><code class="language-markup">JDBC URL:     jdbc:datadirect:openedge://dbserver:5555;databaseName=sales
+Driver class: com.ddtek.jdbc.openedge.OpenEdgeDriver
+</code></pre>
 
-<p>
-example:
-</p>
+<h4>BoxLang</h4>
 
-<pre><code class="language-markup">C:\Program Files\PROGRESS\java;
+<pre><code class="language-markup">&lt;bx:script&gt;
+	sales = {
+		class            : "com.ddtek.jdbc.openedge.OpenEdgeDriver",
+		connectionString : "jdbc:datadirect:openedge://dbserver:5555;databaseName=sales",
+		username         : "webuser",
+		password         : getSystemSetting( "SALES_PASSWORD" )
+	};
+	customers = queryExecute( "SELECT CustNum, Name FROM PUB.Customer", {}, { datasource : sales } );
+&lt;/bx:script&gt;
 </code></pre>
 
 <p>
-Restart CF instance. Search the System Information page to locate the following files in CF Admin
+Tables made on the ABL side live in the PUB schema, so write PUB.Customer in your SQL.
 </p>
 
-<pre><code class="language-markup">C:\Program Files\PROGRESS\java\jdbc.jar; C:\Program Files\PROGRESS\java\messages.jar; C:\Program Files\PROGRESS\java\progress.jar; C:\Program Files\PROGRESS\java\prosp.jar; C:\Program Files\PROGRESS\java\prowin.jar;
-</code></pre>
+<h4>Engine notes</h4>
 
-<p>
-Progress Client requires license key. Once Java invokes the class it searches for the licences verification. So be sure to add the the Progress application to the OS path under Environment variables.
-</p>
-
-<pre><code class="language-markup">Ex. path=%path%;C:\Program files\progress\bin
-</code></pre>
-
-<p>
-Reboot maybe required.
-</p>
-
-<p>
-Setup Datasource in CF select Driver = other
-</p>
-
-<p>
-Ex
-</p>
-
-<pre><code class="language-markup">CF Data Source Name  = Test
-JDBC URL = jdbc:jdbcprogress:T:[host]:[port]:[dbname]
-Driver Class = com.progress.sql.jdbc.JdbcProgressDriver
-Driver Name = Progress
-User Name = [username]
-Password  = [password]
-</code></pre>
-
-<p>
-Some Useful links:
-</p>
-
-<p>
-JDBC Driver Guide
-</p>
-
-<p>
-<a href= "http://www.psdn.com/library/entry.jspa?categoryID=296&externalID=1101" target = "newWind">http://www.psdn.com/library/entry.jspa?categoryID=296&externalID=1101</a>
-</p>
-
-<p>
-SQL-92 Reference
-</p>
-
-<p>
-<a href = "http://www.psdn.com/library/entry.jspa?externalID=1094&categoryID=296" target = "newwind" >http://www.psdn.com/library/entry.jspa?externalID=1094&categoryID=296</a>
-</p>
-
-
-
+<ul>
+<li><b>Where the driver goes:</b> cfusion/lib in Adobe ColdFusion, and the lib folder of the server in Lucee and BoxLang.</li>
+<li><b>Text longer than the column:</b> ABL lets a value be longer than the column's defined width, and SQL then refuses to read it. The dbtool utility that comes with OpenEdge can fix the widths.</li>
+</ul>

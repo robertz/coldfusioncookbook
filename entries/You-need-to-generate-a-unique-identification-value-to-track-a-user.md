@@ -7,26 +7,51 @@ categories:
 - Numbers
 permalink: entries/You-need-to-generate-a-unique-identification-value-to-track-a-user.html
 entryid: 29
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>You need to generate a unique identification value to track a user.</h3>
 
 <p>
-A very common task that deals with number generation is creating an UUID.  UUID stands for Universally Unique Identifier.  A UUID is a 35-character string representation of a unique integer.  This unique integer is generated from the ethernet 'MAC' address built into the computer, along with the current time (in 100ns increments). This assures that the identifier will be unique.
+Use <code>createUUID()</code>. It returns a random value that is, for practical purposes, never repeated:
 </p>
 
-<p>
-It is important to note that ColdFusion uses a slightly different format for its UUIDs.  ColdFusion UUIDs can be broken into 4 parts such as:  B54D60CD-DF98-4869-9C3910ABE33E5112, while other companies such as Microsoft use a 5 part format such as: 4CFB048C-A19E-44E8-83E8-B842A3D43AA3.  If you are interested in working with 5 part UUIDs in ColdFusion, you can refer to www.cflib.org for a ColdFusion UDF (User Defined Function) for creating MS Style UUIDs.
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<p>
-You create an UUID in ColdFusion by using the CreateUUID() function:
-</p>
-
-<pre><code class="language-markup">&lt;cfset userUUID = createUUID()&gt;
-&lt;cfoutput&gt;#userUUID#&lt;/cfoutput&gt;
-B54D60CD-DF98-4869-9C3910ABE33E5112
+<pre><code class="language-markup">&lt;cfset visitorId = createUUID()&gt;
+&lt;cfoutput&gt;#visitorId#&lt;/cfoutput&gt;
 </code></pre>
 
+<h4>BoxLang</h4>
 
+<pre><code class="language-markup">&lt;bx:set visitorId = createUUID()&gt;
+&lt;bx:output&gt;#visitorId#&lt;/bx:output&gt;
+</code></pre>
 
+<p>
+The two do not look the same:
+</p>
+
+<pre><code class="language-markup">CFML:    69AF6F4E-43D3-4302-89811F9639B14E81
+BoxLang: f95964e5-05eb-4e1b-97e2-6e9bf195ca81
+</code></pre>
+
+<p>
+CFML has its own format with 35 characters in four groups. BoxLang uses the standard format with 36 characters in five groups, which databases such as SQL Server expect. To get the standard format on every engine, ask Java for it:
+</p>
+
+<pre><code class="language-markup">&lt;cfset visitorId = createObject("java", "java.util.UUID").randomUUID().toString()&gt;
+&lt;cfoutput&gt;#visitorId#&lt;/cfoutput&gt;
+</code></pre>
+
+<p>
+Do not use a UUID as proof of who someone is. For password reset links and similar secrets, use <code>generateSecretKey("AES", 256)</code>.
+</p>
+
+<h4>Engine notes</h4>
+
+<ul>
+<li><b>Checking the value:</b> <code>isValid("uuid", value)</code> in CFML expects the 35 character format, and <code>isValid("guid", value)</code> expects the 36 character one.</li>
+<li><b>Column size:</b> allow 36 characters, so that both formats fit.</li>
+</ul>

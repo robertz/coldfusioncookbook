@@ -7,62 +7,50 @@ categories:
 - Dates/Times
 permalink: entries/You-have-two-datestimes-you-want-to-compare.html
 entryid: 11
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>You have two dates/times you want to compare.</h3>
 
 <p>
-You have two dates/times you want to compare.
+Compare date objects with the normal operators, or use <code>dateCompare()</code> when you want to ignore part of the value, such as the time:
 </p>
 
-<p>
-Use one of ColdFusion's comparison operators in an expression, or use the DateCompare() function.
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<p>
-There are two ways you can compare dates and times in ColdFusion.  The first way is to use the <cfif> tag with a comparison operator such as IS, EQ, NEQ, GT, GTE, LT, LTE, etc:
-</p>
+<pre><code class="language-markup">&lt;cfset opens = createDateTime(2026, 3, 5, 9, 0, 0)&gt;
+&lt;cfset closes = createDateTime(2026, 3, 5, 17, 30, 0)&gt;
 
-<pre><code class="language-markup">&lt;cfset date1 = &quot;12/31/1999&quot;&gt;
-&lt;cfset date2 = &quot;12/31/2002&quot;&gt;
-&lt;cfif date1 gte date2&gt;
-  &lt;cfoutput&gt;#Date1# is greater than or equal to #Date2#&lt;/cfoutput&gt;
-&lt;cfelse&gt;
-  &lt;cfoutput&gt;#Date1# is less than #Date2#&lt;/cfoutput&gt;
+&lt;cfif opens lt closes&gt;
+	It opens before it closes.&lt;br&gt;
+&lt;/cfif&gt;
+&lt;cfif dateCompare(opens, closes, "d") eq 0&gt;
+	Both are on the same day.
 &lt;/cfif&gt;
 </code></pre>
 
-<p>
-This technique allows you to perform a basic comparison between the two dates/times. 
-</p>
+<h4>BoxLang</h4>
 
-<p>
-You can perform a more flexible comparison between two dates using the DateCompare() function.  This function takes three parameters:
-</p>
+<pre><code class="language-markup">&lt;bx:script&gt;
+	opens  = createDateTime( 2026, 3, 5, 9, 0, 0 );
+	closes = createDateTime( 2026, 3, 5, 17, 30, 0 );
 
-<pre><code class="language-markup">DateCompare(date1, date2, [,datepart])
+	if ( opens &lt; closes ) {
+		writeOutput( "It opens before it closes.&lt;br&gt;" );
+	}
+	if ( dateCompare( opens, closes, "d" ) == 0 ) {
+		writeOutput( "Both are on the same day." );
+	}
+&lt;/bx:script&gt;
 </code></pre>
 
 <p>
-The function returns -1 if date1 is less than date2, 0 if both date1 and date2 are equal, or 1 if date1 is greater than date2.  
+<code>dateCompare()</code> returns -1 if the first date is earlier, 0 if they are equal and 1 if the first is later. The optional third argument sets how exact to be: s (second), n (minute), h (hour), d (day), m (month) or yyyy (year).
 </p>
 
-<p>
-What makes this a more flexible method for comparing dates is that the precision of the comparison can be specified using the optional datepart parameter.  Valid attributes for datepart are: s (second), n (minute), h (hour), d (day), m (month), and yyyy (year).  This means you can compare two dates/times and make the comparison precise to the second, hour, month, year, etc:
-</p>
+<h4>Engine notes</h4>
 
-<pre><code class="language-markup">&lt;cfset date1 = &quot;12/31/2002 19:00:00&quot;&gt;
-&lt;cfset date2 = &quot;12/31/2002 21:30:00&quot;&gt;
-&lt;cfif datecompare(date1, date2, &quot;d&quot;) eq 0&gt;
-  &lt;cfoutput&gt;#Date1# and #Date2# fall on the same day.&lt;/cfoutput&gt;
-&lt;cfelse&gt;
-  &lt;cfoutput&gt;#Date1# and #Date2# don't fall on the same day.&lt;/cfoutput&gt;
-&lt;/cfif&gt;
-</code></pre>
-
-<p>
-This example compares two date/time objects, with the precision set to "day".   Even though the date/time objects are not exactly equal because of the different time stamps, the example still evaluates True because the comparison's precision is set to "day", making the time stamp insignificant.
-</p>
-
-
-
+<ul>
+<li><b>Compare dates, not strings:</b> <code>"12/31/1999" lt "1/1/2000"</code> is true in Adobe ColdFusion, but false in Lucee and BoxLang, which compare the two as text. Turn strings into dates with <code>parseDateTime()</code> first.</li>
+</ul>

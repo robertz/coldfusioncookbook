@@ -7,49 +7,49 @@ categories:
 - Data Structures
 permalink: entries/How-do-you-loop-over-the-values-in-a-structure.html
 entryid: 23
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do you loop over the values in a structure?</h3>
 
 <p>
-A structure is a complex object that is comprised of key-value pairs.  
+Loop over the keys, and use each key to read its value:
 </p>
 
-<p>
-Let's say we have a structure that represents/describes a person.  Keys are 'Name', 'Address', and 'PhoneNumber'...with corresponding values 'Harvey', '123 Main Street', and '555-1212'.
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<p>
-CF's &lt;cfloop&gt; tag provides us with a "collection" loop that is can loop over a structure.
-</p>
-
-<pre><code class="language-markup">&lt;cfloop collection=&quot;#myStructure#&quot; item=&quot;key&quot;&gt;
-     #key#: #myStructure[key]#&lt;br /&gt;
+<pre><code class="language-markup">&lt;cfset person = { "name": "Harvey", "phone": "555-1212" }&gt;
+&lt;cfloop collection="#person#" item="key"&gt;
+	&lt;cfoutput&gt;#key#: #person[key]#&lt;br&gt;&lt;/cfoutput&gt;
 &lt;/cfloop&gt;
 </code></pre>
 
 <p>
-The "collection" attribute is the name of your structure (in # signs so CF knows to evaulate it).
-</p>
-
-<p>
-The "item" attribute is simply a variable to represent the key of your struct for each iteration.  For this reason you'll often see it represented as the variable "key", but it could just as easily have been "i", "x", or "foo".
-</p>
-
-<p>
-The output of the loop above would, for each iteration, output the key alone ('Name', 'Address', 'PhoneNumber'), and then the value of that key in the structure ('Harvey', '123 Main Street', '555-1212').
-</p>
-
-<p>
-If you prefer &lt;cfscript&gt;, you can use a for-in loop to loop over a structure:
+In script, use a for-in loop:
 </p>
 
 <pre><code class="language-markup">&lt;cfscript&gt;
-	for (key in myStruct) {
-		writeOutput(key &amp; &quot;: &quot; &amp; myStruct[key] &amp; &quot;&lt;br /&gt;&quot;);
+	for (key in person) {
+		writeOutput("#key#: #person[key]#&lt;br&gt;");
 	}
 &lt;/cfscript&gt;
 </code></pre>
 
+<h4>BoxLang</h4>
 
+<pre><code class="language-markup">&lt;bx:script&gt;
+	person = { name : "Harvey", phone : "555-1212" };
+	person.each( ( key, value ) =&gt; {
+		writeOutput( "#key#: #value#&lt;br&gt;" );
+	} );
+&lt;/bx:script&gt;
+</code></pre>
 
+<p>
+The for-in loop works in BoxLang too, and <code>structEach()</code> does the same as <code>each()</code> in CFML.
+</p>
+
+<p>
+The keys can come in any order. If the order matters, create the structure with <code>structNew("ordered")</code>, or <a href="/entries/How-do-I-sort-a-structure.html">sort it first</a>.
+</p>

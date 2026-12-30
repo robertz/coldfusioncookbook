@@ -7,32 +7,55 @@ categories:
 - Caching
 permalink: entries/How-can-I-clear-a-clientside-or-serverside-cache-that-was-created-by-the-ltcfcachegt-tag.html
 entryid: 70
+updated: December 30, 2026
+tested: the flush action ran on Lucee 6.2 and BoxLang 1.20. Adobe ColdFusion was checked against documentation only, because its caching package was not installed
 ---
 
 <h3>How can I clear a client-side or server-side cache that was created by the &lt;cfcache&gt; tag?</h3>
 
 <p>
-The &lt;cfcache&gt; tag provides an easy way to clear the contents of a &lt;cfcache&gt; cached page before the cached page would time out on its own.  By using the action="flush" attribute, you can flush the contents of the cached page so that it can be recached with current data.  The simplest way to do this is to run the following code:
+Use the flush action of the same tag. It removes the stored pages from the server:
 </p>
 
-<pre><code class="language-markup">&lt;cfcache action = &quot;flush&quot;&gt;
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfcache action="flush"&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:cache action="flush"&gt;
 </code></pre>
 
 <p>
-The above line of code would clear all cached files in the same directory as the template you called it from.  If you need more control over flushing a &lt;cfcache&gt; cached page, you can use the following optional attributes: directory and expireURL.
+The next visitor makes the engine build the page again.
 </p>
 
 <p>
-The directory attribute lets you specify the directory that contains the cached files you wish to clear. 
+In CFML you can limit it to some pages with <code>expireURL</code>. The star stands for any text:
 </p>
+
+<pre><code class="language-markup">&lt;cfcache action="flush" expireURL="*recipe.cfm?id=5*"&gt;
+</code></pre>
 
 <p>
-  
+Run this in the code that saves a change, so that visitors see the new version at once. Clearing everything is simple and safe, but makes a busy site slow for a moment.
 </p>
+
+<h4>The copy in the browser</h4>
 
 <p>
-The expireURL attribute is a URL reference that you can use to choose what specific cache files will be deleted.  You can use an * character as a wildcard.  Some sample URL's would be "foo.cfm?Key=1"  or "foo.cfm?*".  The first sample would only delete the cached copy of foo.cfm with the URL parameter key = to 1, where as the second sample would delete the cached copy of any foo.cfm page with any URL parameters.
+You cannot clear that from the server. The browser does not ask you again until its copy is too old. What you can do:
 </p>
 
+<ul>
+<li>use short times for pages that change</li>
+<li>change the address, for example by adding a version, as in site.css?v=2</li>
+<li>ask people to reload the page, if there is no other way</li>
+</ul>
 
+<h4>Engine notes</h4>
 
+<ul>
+<li><b>Adobe ColdFusion:</b> needs the caching package (<code>cfpm install caching</code>).</li>
+</ul>

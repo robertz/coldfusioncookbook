@@ -7,72 +7,72 @@ categories:
 - Caching
 permalink: entries/How-can-I-clear-the-cache-of-a-recordset-created-with-ltcfquerygt.html
 entryid: 72
+updated: December 30, 2026
+tested: Lucee 6.2 with in-memory data, and BoxLang 1.20 with a Derby database. Adobe ColdFusion was checked against documentation only, because its caching package was not installed
 ---
 
 <h3>How can I clear the cache of a recordset created with &lt;cfquery&gt;?</h3>
 
 <p>
-Following the post on "How can ColdFusion cache a database query?", it is often necessary to display the results of an updated record instantly after the update transaction completes.  If the cachedwithin attribute of &lt;cfquery&gt; is used in the SQL, the updates will not show until after the time span stipulated has expired.
+In CFML, run the same query again with a time span of zero. That throws the stored result away:
 </p>
 
-<p>
-In order to have the results show immediately, you can simply run another sql statement immediately after your update sql has completed.
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<p>
-Take your original query used to obtain your recordset.  It contains the cachedwithin attribute with a time set to cache the query for 3 hours:
-</p>
-
-<pre><code class="language-markup">&lt;cfquery name=&quot;myQry&quot; datasource=&quot;myDatasource&quot; cachedwithin=&quot;#createTimeSpan(0,3,0,0)#&quot;&gt;
-select foo
-from tblfoobar
-order by bar desc
+<pre><code class="language-markup">&lt;cfquery name="recipes" datasource="myDatasource" cachedWithin="#createTimeSpan(0, 0, 0, 0)#"&gt;
+	SELECT id, title
+	FROM recipes
+	ORDER BY title
 &lt;/cfquery&gt;
 </code></pre>
 
+<h4>BoxLang</h4>
+
 <p>
-Run your update SQL (the 'name' attribute is optional, but a good practice to include it anyway):
+In BoxLang, give the query a key when you cache it. Later you can remove that key:
 </p>
 
-<pre><code class="language-markup">&lt;cfquery name=&quot;myInsertQry&quot; datasource=&quot;myDatasource&quot;&gt;
-insert into foobar (foo)
-values (thisfoo)
-where id = &lt;cfqueryparam value=&quot;1&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
-&lt;/cfquery&gt;
+<pre><code class="language-markup">&lt;bx:script&gt;
+	recipes = queryExecute(
+		"SELECT id, title FROM recipes ORDER BY title",
+		{},
+		{
+			datasource: "myDatasource",
+			cache: true,
+			cacheKey: "allRecipes",
+			cacheTimeout: createTimeSpan( 0, 3, 0, 0 )
+		}
+	);
+
+	cache().clear( "allRecipes" );
+&lt;/bx:script&gt;
 </code></pre>
 
 <p>
-To clear the cache of the 'myQry' query that was generated previously, run another SQL statement immediately after the update and set the cachedwithin attribute to a past time:
+Do this right after the code that changes the data, and only once the change is saved. If you use a transaction, clear the cache after it ends. Otherwise another request could store the old data again.
 </p>
 
-<pre><code class="language-markup">&lt;cfquery name=&quot;myQry&quot; datasource=&quot;myDatasource&quot; cachedwithin=&quot;#CreateTimeSpan(0,0,0,-1)#&quot;&gt;
-select foo
-from tblfoobar
-order by bar desc
-&lt;/cfquery&gt;
+<p>
+In CFML the SQL must be exactly the same as before, including spaces and line breaks. Put the query in a function with the time span as an argument, so that there is only one copy of it:
+</p>
+
+<pre><code class="language-markup">&lt;cffunction name="getRecipes" returntype="query" output="false"&gt;
+	&lt;cfargument name="keepFor" default="#createTimeSpan(0, 3, 0, 0)#"&gt;
+	&lt;cfquery name="local.recipes" datasource="myDatasource" cachedWithin="#arguments.keepFor#"&gt;
+		SELECT id, title FROM recipes ORDER BY title
+	&lt;/cfquery&gt;
+	&lt;cfreturn local.recipes&gt;
+&lt;/cffunction&gt;
+
+&lt;cfset getRecipes(createTimeSpan(0, 0, 0, 0))&gt;
 </code></pre>
 
 <p>
-Here's the full update code that can be used:
+To clear all cached queries at once in CFML, use <code>&lt;cfobjectcache action="clear"&gt;</code>. That affects every application on the server.
 </p>
 
-<pre><code class="language-markup">&lt;cftransaction&gt;
-&lt;cfquery name=&quot;myInsertQry&quot; datasource=&quot;myDatasource&quot;&gt;
-insert into foobar (foo)
-values (thisfoo)
-where id = &lt;cfqueryparam value=&quot;1&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
-&lt;/cfquery&gt;
-&lt;cfquery name=&quot;myQry&quot; datasource=&quot;myDatasource&quot; cachedwithin=&quot;#createTimeSpan(0,0,0,-1)#&quot;&gt;
-select foo
-from tblfoobar
-order by bar desc
-&lt;/cfquery&gt;
-&lt;/cftransaction&gt;
-</code></pre>
+<h4>Engine notes</h4>
 
-<p>
-Remember, the 'clear' query must be the exact same syntax as the original query or it will not work.  It's also a good practice to wrap your SQL transactions in the &lt;cftransaction&gt; tag.  In case some sort of error occurs during the db write, the chance of chance of data corruption is reduced.
-</p>
-
-
-
+<ul>
+<li><b>Adobe ColdFusion:</b> needs the caching package (<code>cfpm install caching</code>). You can also give a query a name with <code>cacheID</code>, and remove it with <code>cacheRemove()</code>. If the query is in a cache region of its own, name the region there too.</li>
+</ul>

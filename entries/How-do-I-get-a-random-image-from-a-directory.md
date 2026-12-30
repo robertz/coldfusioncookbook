@@ -7,21 +7,44 @@ categories:
 - Images
 permalink: entries/How-do-I-get-a-random-image-from-a-directory.html
 entryid: 145
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I get a random image from a directory?</h3>
 
 <p>
-Use the RandRange function to pick a random image file form your directory. 
+List the images and pick a random position in the list:
 </p>
 
-<pre><code class="language-markup">&lt;cfset imagepath = &quot;images/gallery/&quot; /&gt;
-&lt;cfdirectory directory=&quot;#ExpandPath(imagepath)#&quot;
- filter=&quot;*.jpg|*.gif&quot;
- name=&quot;qryImages&quot;
- action=&quot;list&quot; /&gt;
-&lt;img src=&quot;#imagepath##qryImages.name[RandRange(1, qryImages.RecordCount)]#&quot; /&gt;
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset images = directoryList(expandPath("gallery"), false, "name", "*.jpg|*.png|*.webp")&gt;
+&lt;cfif arrayLen(images)&gt;
+	&lt;cfset picture = images[randRange(1, arrayLen(images))]&gt;
+	&lt;cfoutput&gt;&lt;img src="gallery/#encodeForHTML(picture)#" alt=""&gt;&lt;/cfoutput&gt;
+&lt;/cfif&gt;
 </code></pre>
 
+<h4>BoxLang</h4>
 
+<pre><code class="language-markup">&lt;bx:script&gt;
+	images = directoryList( expandPath( "gallery" ), false, "name", "*.jpg|*.png|*.webp" );
+	if ( images.len() ) {
+		picture = images[ randRange( 1, images.len() ) ];
+		writeOutput( '&lt;img src="gallery/#encodeForHTML( picture )#" alt=""&gt;' );
+	}
+&lt;/bx:script&gt;
+</code></pre>
 
+<p>
+The check for an empty list matters. Without it, <code>randRange()</code> could ask for an image that does not exist.
+</p>
+
+<p>
+The empty <code>alt</code> text is right for a picture that is only decoration. If it says something, describe it.
+</p>
+
+<p>
+On a busy site, keep the list in the application scope instead of reading the directory for every visitor.
+</p>

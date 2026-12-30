@@ -7,54 +7,77 @@ categories:
 - Miscellaneous
 permalink: entries/How-can-I-find-what-machineserver-my-code-is-running-on.html
 entryid: 141
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How can I find what machine/server my code is running on?</h3>
 
 <p>
-You can determine the name of the server your code is running on, as well as the ColdFusion instance that is executing it. This is very useful if you have code that you only want to execute in a development environment, or to easily tell which server in a cluster is executing your request.
+Ask Java for the name of the machine. This works the same on all engines and operating systems:
 </p>
 
-<p>
-To retrieve the physical server name:
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<pre><code class="language-markup">&lt;cfset host = CreateObject(&quot;java&quot;, &quot;java.net.InetAddress&quot;).getLocalHost().getHostName();&gt;
+<pre><code class="language-markup">&lt;cfset serverName = createObject("java", "java.net.InetAddress").getLocalHost().getHostName()&gt;
+&lt;cfoutput&gt;#encodeForHTML(serverName)#&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	serverName = createObject( "java", "java.net.InetAddress" ).getLocalHost().getHostName();
+	writeOutput( encodeForHTML( serverName ) );
+&lt;/bx:script&gt;
 </code></pre>
 
 <p>
-To retrieve the ColdFusion instance:
-</p>
-
-<pre><code class="language-markup">&lt;cfset cfserv = createObject(&quot;java&quot;,&quot;jrunx.kernel.JRun&quot;).getServerName();&gt;
-</code></pre>
-
-<p>
-Some sample code for a fairly common setup:
-</p>
-
-<pre><code class="language-markup">&lt;cfif isNumeric(right(host,1))&gt;&lt;!-- This code was executed on the
-###right(host,1)# box in the cluster, by the #cfserv# instance of CF.
---&gt;
-&lt;cfelse&gt;&lt;!-- This code was executed on the dev or test box named
-#host#, by the #cfserv# instance of CF. --&gt;&lt;/cfif&gt;
-</code></pre>
-
-<p>
-Of course, you'll probably want to obfuscate that a bit, maybe a switch/case statement renaming them to something recognizable without giving away any of your host or instance names.
+The name does not change while the server runs, so read it once in <code>onApplicationStart()</code> and keep it in the application scope.
 </p>
 
 <p>
-Another excellent use of this code is for a generic error handler that emails you when something goes wrong:
+In a container the name is only a random ID.
 </p>
 
-<pre><code class="language-markup">&lt;cfmail to=&quot;#me#&quot; from=&quot;#me#&quot; subject=&quot;Problem with #host#-#cfserv# on
-#dateformat(NOW(),'m/d/yy')# at #timeformat(NOW(),'h:mm:ss tt')#&quot;&gt;
-&lt;cfdump var=&quot;#cfcatch#&quot; format=&quot;text&quot;&gt;
-&lt;cfdump var=&quot;#cgi#&quot; format=&quot;text&quot;&gt;
-... and so on
-&lt;/cfmail&gt;
+<h4>Development or live</h4>
+
+<p>
+Do not use the name of the machine to decide whether to send real mail or charge real cards. Names change, and a mistake is expensive. Set an environment variable on each server, and read it:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset environmentName = "development"&gt;
+&lt;cfif structKeyExists(server.system.environment, "APP_ENVIRONMENT")&gt;
+	&lt;cfset environmentName = server.system.environment.APP_ENVIRONMENT&gt;
+&lt;/cfif&gt;
+&lt;cfoutput&gt;#encodeForHTML(environmentName)#&lt;/cfoutput&gt;
 </code></pre>
 
+<h4>BoxLang</h4>
 
+<pre><code class="language-markup">&lt;bx:script&gt;
+	environmentName = server.system.environment.APP_ENVIRONMENT ?: "development";
+	writeOutput( encodeForHTML( environmentName ) );
+&lt;/bx:script&gt;
+</code></pre>
 
+<h4>Which engine it is</h4>
+
+<p>
+Each engine has its own structure in the server scope:
+</p>
+
+<ul>
+<li><b>Adobe ColdFusion:</b> <code>server.coldfusion.productVersion</code></li>
+<li><b>Lucee:</b> <code>server.lucee.version</code></li>
+<li><b>BoxLang:</b> <code>server.boxlang.version</code></li>
+</ul>
+
+<p>
+Lucee has <code>server.coldfusion</code> as well, so look for <code>server.lucee</code> first if your code has to tell them apart.
+</p>
+
+<p>
+Do not show any of this to visitors. It helps attackers.
+</p>

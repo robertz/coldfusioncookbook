@@ -7,36 +7,88 @@ categories:
 - Miscellaneous
 permalink: entries/How-can-ColdFusion-generate-an-excel-file.html
 entryid: 107
+updated: December 30, 2026
+tested: CSV samples on Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20. The spreadsheet samples were checked against documentation only
 ---
 
 <h3>How can ColdFusion generate an excel file?</h3>
 
 <p>
-Because recent Excel products support HTML table format, getting ColdFusion to generate and Excel file can be as simple as creating your HTML tables and then using the &lt;cfcontent&gt; tag to set the mime type of your newly generated Excel file.
+If you only need rows and columns, send a CSV file. Excel opens it, and it needs nothing installed on any engine. If you need formatting, formulas or several sheets, create a real <code>.xlsx</code> file.
 </p>
 
 <p>
-The following code sample taken from the CF 7 documentation shows a sample of using &lt;cfheader&gt;  and &lt;cfcontent&gt;  to push a dynamic Excel file to the browser (prompt the user whether to save Excel the file or open it in a browser).
+Avoid the old trick of sending an HTML table with an Excel file name. Current versions of Excel warn that the file does not match its extension.
 </p>
 
-<pre><code class="language-markup">&lt;cfheader name=&quot;Content-Disposition&quot; value=&quot;inline; filename=acmesalesQ1.xls&quot;&gt;
-&lt;cfcontent type=&quot;application/vnd.msexcel&quot;&gt;
-&lt;table border=&quot;2&quot;&gt;
-&lt;tr&gt;&lt;td&gt;Month&lt;/td&gt;&lt;td&gt;Quantity&lt;/td&gt;&lt;td&gt;$ Sales&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;January&lt;/td&gt;&lt;td&gt;80&lt;/td&gt;&lt;td &gt;$245&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;February&lt;/td&gt;&lt;td&gt;100&lt;/td&gt;&lt;td&gt;$699&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;March&lt;/td&gt;&lt;td&gt;230&lt;/td&gt;&lt;td &gt;$2036&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Total&lt;/td&gt;&lt;td&gt;=Sum(B2..B4)&lt;/td&gt;&lt;td&gt;=Sum(C2..C4)&lt;/td&gt;&lt;/tr&gt;
-&lt;/table&gt;
+<h4>CSV in CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset report = queryNew(&quot;month,quantity,sales&quot;, &quot;varchar,integer,integer&quot;, [
+	[&quot;January&quot;, 80, 245],
+	[&quot;February&quot;, 100, 699]
+])&gt;
+&lt;cfset newLine = chr(13) &amp; chr(10)&gt;
+&lt;cfset csv = &quot;Month,Quantity,Sales&quot; &amp; newLine&gt;
+&lt;cfloop query=&quot;report&quot;&gt;
+	&lt;cfset csv = csv &amp; &quot;&quot;&quot;&quot; &amp; replace(report.month, &quot;&quot;&quot;&quot;, &quot;&quot;&quot;&quot;&quot;&quot;, &quot;all&quot;) &amp; &quot;&quot;&quot;,&quot;&gt;
+	&lt;cfset csv = csv &amp; report.quantity &amp; &quot;,&quot; &amp; report.sales &amp; newLine&gt;
+&lt;/cfloop&gt;
+&lt;cfheader name=&quot;Content-Disposition&quot; value=&quot;attachment; filename=&quot;&quot;sales.csv&quot;&quot;&quot;&gt;
+&lt;cfcontent type=&quot;text/csv; charset=utf-8&quot; reset=&quot;true&quot;&gt;&lt;cfoutput&gt;#csv#&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>CSV in BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	report = queryNew( &quot;month,quantity,sales&quot;, &quot;varchar,integer,integer&quot;, [
+		[ &quot;January&quot;, 80, 245 ],
+		[ &quot;February&quot;, 100, 699 ]
+	] );
+	newLine = char( 13 ) &amp; char( 10 );
+	csv     = &quot;Month,Quantity,Sales&quot; &amp; newLine;
+	for ( row in report ) {
+		csv &amp;= &quot;&quot;&quot;&quot; &amp; row.month.replace( &quot;&quot;&quot;&quot;, &quot;&quot;&quot;&quot;&quot;&quot;, &quot;all&quot; ) &amp; &quot;&quot;&quot;,&quot;;
+		csv &amp;= row.quantity &amp; &quot;,&quot; &amp; row.sales &amp; newLine;
+	}
+	bx:header name=&quot;Content-Disposition&quot; value=&quot;attachment; filename=&quot;&quot;sales.csv&quot;&quot;&quot;;
+	bx:content type=&quot;text/csv; charset=utf-8&quot; reset=&quot;true&quot;;
+	writeOutput( csv );
+&lt;/bx:script&gt;
 </code></pre>
 
 <p>
-	
+Put quotes around text values and double any quotes inside them, as above, so that commas in the data do not start a new column. If the text comes from users, also watch for values that start with =, +, - or @, because Excel can run them as formulas.
 </p>
+
+<h4>A real .xlsx file</h4>
 
 <p>
-Another option to consider is the Jakarta POI project: http://jakarta.apache.org/poi/.  As per the project home page: The POI project consists of APIs for manipulating various file formats based upon Microsoft's OLE 2 Compound Document format using pure Java. In short, you can read and write MS Excel files using Java.
+Adobe ColdFusion has spreadsheet functions:
 </p>
 
+<pre><code class="language-markup">&lt;cfset sheet = spreadsheetNew(&quot;Sales&quot;, true)&gt;
+&lt;cfset spreadsheetAddRow(sheet, &quot;Month,Quantity,Sales&quot;)&gt;
+&lt;cfset spreadsheetAddRows(sheet, report)&gt;
+&lt;cfset spreadsheetWrite(sheet, expandPath(&quot;sales.xlsx&quot;), true)&gt;
+</code></pre>
 
+<p>
+BoxLang has a spreadsheet module:
+</p>
 
+<pre><code class="language-markup">&lt;bx:script&gt;
+	Spreadsheet( expandPath( &quot;sales.xlsx&quot; ) )
+		.setRowData( 1, [ &quot;Month&quot;, &quot;Quantity&quot;, &quot;Sales&quot; ] )
+		.addRow( [ &quot;January&quot;, 80, 245 ] )
+		.addRow( [ &quot;February&quot;, 100, 699 ] )
+		.save();
+&lt;/bx:script&gt;
+</code></pre>
+
+<h4>Engine notes</h4>
+
+<ul>
+<li><b>Adobe ColdFusion:</b> the functions need the spreadsheet package. If it is missing, install it with the ColdFusion package manager: <code>cfpm install spreadsheet</code>.</li>
+<li><b>Lucee:</b> spreadsheet functions are not built in. The open source <a href="https://github.com/cfsimplicity/spreadsheet-cfml">spreadsheet-cfml</a> library adds them, and also runs on Adobe ColdFusion.</li>
+<li><b>BoxLang:</b> the <a href="https://boxlang.ortusbooks.com/boxlang-+-++/modules/bx-spreadsheet">bx-spreadsheet</a> module needs a BoxLang+ subscription, with a limited trial.</li>
+</ul>

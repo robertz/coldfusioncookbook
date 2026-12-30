@@ -7,29 +7,42 @@ categories:
 - Caching
 permalink: entries/How-can-I-prevent-a-browser-from-caching-my-page.html
 entryid: 54
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How can I prevent a browser from caching my page?</h3>
 
 <p>
-By default, browsers will try to cache the contents of a page. Because of their dynamic nature, most ColdFusion pages will automatically force a browser to reload them on each visit.  However, you may still want to keep the contents of a more static page (for security or other reasons) from being cached.  In these types of situations, you can use the &lt;cfheader&gt; tag or the html &lt;meta&gt; tag.  
+Send one header:
 </p>
 
-<p>
-Place the following three &lt;cfheader&gt; tags at the top of a page to keep it from being cached:
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<pre><code class="language-markup">&lt;cfheader name=&quot;cache-control&quot; value=&quot;no-cache, no-store, must-revalidate&quot;&gt;
-&lt;cfheader name=&quot;pragma&quot; value=&quot;no-cache&quot;&gt;
-&lt;cfheader name=&quot;expires&quot; value=&quot;#getHttpTimeString(now())#&quot;&gt;
+<pre><code class="language-markup">&lt;cfheader name="Cache-Control" value="no-store"&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:header name="Cache-Control" value="no-store"&gt;
 </code></pre>
 
 <p>
-You can also use set a meta tag for content expiration 
+<code>no-store</code> tells the browser and everything in between not to keep a copy at all. Use it for pages with private data, such as an account or a bank statement.
 </p>
 
-<pre><code class="language-markup">&lt;meta http-equiv=&quot;expires&quot; content=&quot;&lt;cfoutput&gt;#getHttpTimeString(now())#&lt;/cfoutput&gt;&quot;&gt; 
-</code></pre>
+<p>
+Often you want something milder. <code>no-cache</code> lets the browser keep a copy, but it must ask you whether it is still good every time.
+</p>
 
+<p>
+Older examples send three headers, with Pragma and Expires as well. Those were for browsers that nobody uses anymore. The same goes for <code>&lt;meta http-equiv="expires"&gt;</code> in the page, which proxies never looked at.
+</p>
 
+<p>
+To do this for a whole application, put the header in <code>onRequestStart()</code>.
+</p>
 
+<p>
+To check it, open the network tab of the developer tools in your browser and look at the response headers. Reload the page there with the cache switched on, because many people have it switched off in that window.
+</p>

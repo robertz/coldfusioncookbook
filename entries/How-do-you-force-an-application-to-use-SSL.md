@@ -7,21 +7,69 @@ categories:
 - Security
 permalink: entries/How-do-you-force-an-application-to-use-SSL.html
 entryid: 45
+updated: December 30, 2026
+tested: the redirect ran on Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20, over plain HTTP
 ---
 
 <h3>How do you force an application to use SSL?</h3>
 
 <p>
-If you want to force your application (or a portion of it) to use SSL, you can simply check one of the CGI variables, server_port_secure.
+The best place is the web server, because it then covers images and other files too. In nginx, for example:
 </p>
 
-<pre><code class="language-markup">&lt;cfif not cgi.server_port_secure&gt;
-	&lt;cflocation url=&quot;https://#cgi.server_name##cgi.script_name#?#cgi.query_string#&quot; /&gt;
-&lt;/cfif&gt;
-</code></pre> 
+<pre><code class="language-markup">server {
+    listen 80;
+    server_name www.example.com;
+    return 301 https://www.example.com$request_uri;
+}
+</code></pre>
 
 <p>
-The code block above makes use of four CGI variables. The first one, cgi.server_port_secure, will be true if the current request is on a secure server.  (Technically it seems to return 0 or 1, which can be treated as false and true in ColdFusion.) The variable cgi.server_name represents the current server. The variable cgi.script_name will represent the current document. (However this will not be the case when ColdFusion is using a context root of anything but /.) Lastly, the variable cgi.query_string will represent anything after the ? character in the URL. If blank, nothing will be passed.
-As a general warning, CGI variables can behave differently between different web servers, versions of web servers, web browsers, and many other factors. In general, care should be taken when using CGI variables.
+If you cannot change the web server, do it in <code>onRequestStart()</code> of your application, or at the top of a page:
 </p>
 
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfif not cgi.server_port_secure&gt;
+	&lt;cflocation url="https://#cgi.server_name##cgi.script_name#" statusCode="301" addToken="false"&gt;
+&lt;/cfif&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	if ( !cgi.server_port_secure ) {
+		location( url = "https://#cgi.server_name##cgi.script_name#", addToken = false, statusCode = 301 );
+	}
+&lt;/bx:script&gt;
+</code></pre>
+
+<p>
+This leaves out the query string. Add <code>?#cgi.query_string#</code> if you need it and it is not empty.
+</p>
+
+<p>
+If a load balancer or proxy handles the encryption, your engine only sees plain HTTP. The code above would then redirect forever. Look at the header that the proxy adds instead, usually <code>cgi.http_x_forwarded_proto</code>.
+</p>
+
+<p>
+Once everything works over HTTPS, tell browsers to use nothing else:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfheader name="Strict-Transport-Security" value="max-age=31536000"&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:header name="Strict-Transport-Security" value="max-age=31536000"&gt;
+</code></pre>
+
+<p>
+Start with a small number of seconds. Browsers remember this, and you cannot take it back quickly.
+</p>
+
+<p>
+Also set the cookies to secure, so that they are never sent over plain HTTP: <code>this.sessionCookie = { secure: true, httpOnly: true, sameSite: "Lax" }</code>.
+</p>

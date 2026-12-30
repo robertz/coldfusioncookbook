@@ -7,33 +7,75 @@ categories:
 - Miscellaneous
 permalink: entries/How-can-I-create-page-navigation-that-dynamically-highlights-the-current-page.html
 entryid: 120
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How can I create page navigation that dynamically highlights the current page?</h3>
 
 <p>
-When displaying navigation to the user, it is a good idea to highlight the current page or section that user is currently viewing. This makes it easier for the user to see where they are in the site. There are a couple of ways this can be done, but here is a simple example. First, consider this simple menu:
+Keep the menu in an array, loop over it, and compare each address with the page that is running:
 </p>
 
-<pre><code class="language-markup">&lt;a href=&quot;/&quot;&gt;Home&lt;/a&gt;&lt;br&gt;
-&lt;a href=&quot;/about.cfm&quot;&gt;About Us&lt;/a&gt;&lt;br&gt;
-&lt;a href=&quot;/products.cfm&quot;&gt;Products&lt;/a&gt;&lt;br&gt;
-&lt;a href=&quot;/press.cfm&quot;&gt;Press Releases&lt;/a&gt;&lt;br&gt;
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset menu = [
+	{ "label": "Home", "link": "/index.cfm" },
+	{ "label": "About us", "link": "/about.cfm" },
+	{ "label": "Products", "link": "/products.cfm" }
+]&gt;
+&lt;cfoutput&gt;
+&lt;nav&gt;
+	&lt;cfloop array="#menu#" index="item"&gt;
+		&lt;a href="#item.link#"&lt;cfif item.link eq cgi.script_name&gt; aria-current="page"&lt;/cfif&gt;&gt;#item.label#&lt;/a&gt;
+	&lt;/cfloop&gt;
+&lt;/nav&gt;
+&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	menu = [
+		{ "label": "Home", "link": "/index.bxm" },
+		{ "label": "About us", "link": "/about.bxm" },
+		{ "label": "Products", "link": "/products.bxm" }
+	];
+&lt;/bx:script&gt;
+&lt;bx:output&gt;
+&lt;nav&gt;
+	&lt;bx:loop array="#menu#" index="item"&gt;
+		&lt;a href="#item.link#"&lt;bx:if item.link == cgi.script_name&gt; aria-current="page"&lt;/bx:if&gt;&gt;#item.label#&lt;/a&gt;
+	&lt;/bx:loop&gt;
+&lt;/nav&gt;
+&lt;/bx:output&gt;
 </code></pre>
 
 <p>
-By looking at CGI variables, we can determine which page the user is on and highlight it within the navigation. This version simply add a bold tag to the link:
+The attribute <code>aria-current="page"</code> tells screen readers which page this is. You can use it in your style sheet as well, so there is no need for an extra class:
 </p>
 
-<pre><code class="language-markup">&lt;a href=&quot;/&quot;&gt;&lt;cfif cgi.script_name is &quot;/index.cfm&quot;&gt;&lt;b&gt;Home&lt;/b&gt;&lt;cfelse&gt;Home&lt;/cfif&gt;&lt;/a&gt;&lt;br&gt;
-&lt;a href=&quot;/about.cfm&quot;&gt;&lt;cfif cgi.script_name is &quot;/about.cfm&quot;&gt;&lt;b&gt;About Us&lt;/b&gt;&lt;cfelse&gt;About Us&lt;/cfif&gt;&lt;/a&gt;&lt;br&gt;
-&lt;a href=&quot;/products.cfm&quot;&gt;&lt;cfif cgi.script_name is &quot;/products.cfm&quot;&gt;&lt;b&gt;Products&lt;/b&gt;&lt;cfelse&gt;Products&lt;/cfif&gt;&lt;/a&gt;&lt;br&gt;
-&lt;a href=&quot;/press.cfm&quot;&gt;&lt;cfif cgi.script_name is &quot;/press.cfm&quot;&gt;&lt;b&gt;Press Releases&lt;/b&gt;&lt;cfelse&gt;Press Releases&lt;/cfif&gt;&lt;/a&gt;&lt;br&gt;
+<pre><code class="language-markup">&lt;style&gt;
+	nav a[aria-current="page"] { font-weight: bold; text-decoration: none; }
+&lt;/style&gt;
 </code></pre>
 
 <p>
-This code could be modified to check for just a folder instead of a specific file name. That would then highlight the section that use is in rather than a specific page.
+To highlight a whole section, compare the first folder of the address:
 </p>
 
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
+<pre><code class="language-markup">&lt;cfset currentSection = listFirst(cgi.script_name, "/")&gt;
+&lt;cfoutput&gt;#encodeForHTML(currentSection)#&lt;/cfoutput&gt;
+</code></pre>
 
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:set currentSection = listFirst( cgi.script_name, "/" )&gt;
+&lt;bx:output&gt;#encodeForHTML( currentSection )#&lt;/bx:output&gt;
+</code></pre>
+
+<p>
+For a page such as /products/list.cfm this gives products.
+</p>

@@ -7,25 +7,63 @@ categories:
 - Email
 permalink: entries/How-Do-I-Send-An-Email-To-Multiple-Recipients-Without-All-Email-Addresses-Being-Listed-in-the-To-Line.html
 entryid: 122
+updated: December 30, 2026
+tested: Lucee 6.2, against a local test mail server. Adobe ColdFusion and BoxLang were checked against documentation only, because their mail add-ons were not installed
 ---
 
 <h3>How Do I Send An Email To Multiple Recipients Without All Email Addresses Being Listed in the To Line?</h3>
 
 <p>
-Use the query attribute of the &lt;cfmail&gt; tag.  Doing this will iterate once over the cfmail tag for each row in the query.  You must specify the query column that contains the appropriate email address in the to attribute of cfmail.
+Send each person their own message. In CFML, give the mail tag a query, and it sends one message for every row:
 </p>
 
-<pre><code class="language-markup">&lt;!--- query the database to find out who needs the email ---&gt; &lt;cfquery name=&quot;getEmailAddresses&quot; dataSource=&quot;#theDSN#&quot;&gt; SELECT emailAddress FROM tblUsers &lt;/cfquery&gt;
-&lt;!--- set up variables ---&gt;
-&lt;cfset variables.msg = &quot;this is a test message&quot;&gt; &lt;cfset variables.subject = &quot;test subject&quot;&gt; &lt;cfset variables.from = &quot;me@ohMy.com&quot;&gt; &lt;cfset variables.server= &quot;mail.ohMy.com&quot;&gt;
-&lt;cfmail
-from=&quot;#variables.from#&quot; subject=&quot;#variables.subject#&quot; 
-query=&quot;getEmailAddresses&quot;
-to=&quot;#emailAddress#&quot;
-server=&quot;#variables.server#&quot;&gt;
-#variables.msg#
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfquery name="subscribers" datasource="myDatasource"&gt;
+	SELECT emailAddress, firstName
+	FROM subscribers
+	WHERE wantsNews = 1
+&lt;/cfquery&gt;
+
+&lt;cfmail query="subscribers" to="#subscribers.emailAddress#" from="news@example.com" subject="Our news"&gt;
+Hello #subscribers.firstName#,
+
+Here is our news for this month.
 &lt;/cfmail&gt;
 </code></pre>
 
+<h4>BoxLang</h4>
 
+<pre><code class="language-markup">&lt;bx:script&gt;
+	subscribers = queryExecute( "
+		SELECT emailAddress, firstName
+		FROM subscribers
+		WHERE wantsNews = 1
+	", {}, { datasource: "myDatasource" } );
 
+	for ( person in subscribers ) {
+		bx:mail to=person.emailAddress from="news@example.com" subject="Our news" {
+			writeOutput( "Hello #person.firstName#, here is our news for this month." );
+		}
+	}
+&lt;/bx:script&gt;
+</code></pre>
+
+<p>
+This also lets you use each person's name in the text.
+</p>
+
+<p>
+If everybody gets exactly the same message, you can put all the addresses in the <code>bcc</code> attribute instead, and your own address in <code>to</code>. Recipients then cannot see each other. Mail servers often limit the number of addresses in one message, so this only suits short lists.
+</p>
+
+<p>
+For a long list, use a mailing service. It takes care of people who unsubscribe and addresses that no longer work. Many mail servers treat a sudden large batch from a web server as spam.
+</p>
+
+<h4>Engine notes</h4>
+
+<ul>
+<li><b>Adobe ColdFusion:</b> needs the mail package (<code>cfpm install mail</code>).</li>
+<li><b>BoxLang:</b> needs the <a href="https://boxlang.ortusbooks.com/boxlang-framework/modularity/mail">bx-mail module</a>. Its mail component has no query attribute, so the sample uses a loop.</li>
+</ul>

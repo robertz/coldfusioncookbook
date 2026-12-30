@@ -7,33 +7,72 @@ categories:
 - JavaScript
 permalink: entries/How-do-I-make-sure-a-string-is-safe-to-use-with-JavaScript.html
 entryid: 78
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I make sure a string is safe to use with JavaScript?</h3>
 
 <p>
-If you are dynamically populating a JavaScript variable, you may find that your code breaks with "unterminated string constant" or similar error messages.  This is probably a case of your JavaScript variables containing characters that are considers to be "special" characters by JavaScript.  You will need to "escape" these special characters so that JavaScript can process them.
+Inside a script, use <code>encodeForJavaScript()</code>. It replaces every character that could end the string or start something else:
 </p>
 
-<p>
-Some common characters you need to be wary of include: newlines, carriage returns, and quotes.  In order for JavaScript to handle these special characters, they must be escaped, or converted to JavaScript safe alternatives.  JavaScript makes use of the \ characters to escape most special characters.
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<p>
-The following code sample from the CF Docs shows how to use the ColdFusion jSStringFormat() function to make a string JavaScript safe:
-</p>
-
-<pre><code class="language-markup">&lt;cfset stringValue = &quot;An example string value with a tab chr(9), a newline (chr10) and some &quot;&quot;quoted&quot;&quot; 'text'&quot;&gt;
-&lt;p&gt;This is the string we have created:&lt;br&gt;
-&lt;cfoutput&gt;#stringValue#&lt;/cfoutput&gt;
-&lt;/p&gt;
-&lt;cfset jsStringValue = jSStringFormat(#stringValue#)&gt;
-&lt;!----- Generate an alert from the JavaScript string jsStringValue. ----&gt;
+<pre><code class="language-markup">&lt;cfset userName = "Ann ""The Cook"" O'Brien&lt;/script&gt;"&gt;
 &lt;script&gt;
-s = &quot;&lt;cfoutput&gt;#jsStringValue#&lt;/cfoutput&gt;&quot;;
-alert(s); 
-&lt;/script&gt; 
+	&lt;cfoutput&gt;const userName = "#encodeForJavaScript(userName)#";&lt;/cfoutput&gt;
+&lt;/script&gt;
 </code></pre>
 
+<h4>BoxLang</h4>
 
+<pre><code class="language-markup">&lt;bx:set userName = "Ann ""The Cook"" O'Brien&lt;/script&gt;"&gt;
+&lt;script&gt;
+	&lt;bx:output&gt;const userName = "#encodeForJavaScript( userName )#";&lt;/bx:output&gt;
+&lt;/script&gt;
+</code></pre>
 
+<p>
+In BoxLang this function comes with the bx-esapi module, which you have to install.
+</p>
+
+<p>
+Always keep the quotation marks round the value. The function only makes text safe inside them.
+</p>
+
+<h4>A way without the module</h4>
+
+<p>
+Put the value in a data attribute and read it from there. You need no JavaScript encoding at all:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset userName = "Ann ""The Cook"" O'Brien"&gt;
+&lt;cfoutput&gt;&lt;p id="greeting" data-name="#encodeForHTMLAttribute(userName)#"&gt;&lt;/p&gt;&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:set userName = "Ann ""The Cook"" O'Brien"&gt;
+&lt;bx:output&gt;&lt;p id="greeting" data-name="#encodeForHTML( userName )#"&gt;&lt;/p&gt;&lt;/bx:output&gt;
+</code></pre>
+
+<pre><code class="language-markup">&lt;script&gt;
+	const greeting = document.getElementById("greeting");
+	greeting.textContent = "Hello " + greeting.dataset.name;
+&lt;/script&gt;
+</code></pre>
+
+<p>
+Use <code>textContent</code> and not <code>innerHTML</code>, because the second one would run HTML that is in the value.
+</p>
+
+<p>
+Older code uses <code>jsStringFormat()</code>. It takes care of quotation marks and line breaks, but not of a closing script tag, so a visitor could still break out of your script.
+</p>
+
+<p>
+For arrays and structures, see <a href="/entries/How-can-I-convert-ColdFusion-variables-into-JavaScript-variables.html">how to convert variables</a>.
+</p>

@@ -7,57 +7,62 @@ categories:
 - File and Directory Access
 permalink: entries/How-can-I-read-set-or-delete-Windows-system-registry-data.html
 entryid: 52
+updated: December 30, 2026
+tested: no. The samples need a Windows server and were checked against documentation only
 ---
 
 <h3>How can I read, set, or delete Windows system registry data?</h3>
 
 <p>
-Anyone who has worked with the Windows platform has probably encountered the system registry at one time or another.  The system registry is a database of sorts, organized in a tree like fashion.  The system registry contains data on just about everything in the system, including hardware, software, and users. It is important to note that because the system registry is Windows platform specific, ColdFusion only supports the &lt;cfregistry&gt; tag on the Windows platform.
+Try not to. Settings for a web application belong in its own configuration file or in environment variables, which also work on Linux and in containers. If you do need the registry, for example to read a value that another Windows program wrote, there are two ways.
 </p>
+
+<h4>Using the registry tag</h4>
 
 <p>
-The registry hierarchy tree is organized into two basic units: keys and values.  Keys make up the branches in the tree, and values are the actual data (in the form of name value pairs).   The &lt;cfregistry&gt; tag allows you to read, set (insert or update), and delete registry data.
+On Windows, <code>&lt;cfregistry&gt;</code> can read, set and delete values:
 </p>
+
+<pre><code class="language-markup">&lt;cfregistry action="get"
+	branch="HKEY_LOCAL_MACHINE\SOFTWARE\MyCompany\MyApp"
+	entry="InstallPath" type="string" variable="installPath"&gt;
+
+&lt;cfregistry action="set"
+	branch="HKEY_LOCAL_MACHINE\SOFTWARE\MyCompany\MyApp"
+	entry="LastRun" type="string" value="2026-03-05"&gt;
+
+&lt;cfregistry action="delete"
+	branch="HKEY_LOCAL_MACHINE\SOFTWARE\MyCompany\MyApp"
+	entry="LastRun"&gt;
+</code></pre>
+
+<h4>Using the Windows reg command</h4>
 
 <p>
-&lt;cfregistry&gt; gives you two methods for reading (retrieving) keys and values from the registry.  The first method will allow you to retrieve all of the key and value information for an entire branch.  This is accomplished by setting the action attribute to getAll.  The second method will only get the information for the specific entry you are targeting.  This is accomplished by setting the action attribute to get.
+This works from any engine, because it only runs a program that comes with Windows. In BoxLang:
 </p>
 
-<p>
-The following example will look up information about all of the ODBC connections (the HKEY_LOCAL_MACHINE\Software\ODBC\ODBC.INI key) setup on the ColdFusion server machine:
-</p>
-
-<pre><code class="language-markup">&lt;cfregistry action=&quot;getAll&quot;
- branch=&quot;HKEY_LOCAL_MACHINE\Software\ODBC\ODBC.INI&quot;
- name=&quot;GetODBC&quot;
- type=&quot;any&quot;
- sort=&quot;entry asc&quot;&gt;
-&lt;table border=&quot;1&quot;&gt;
-&lt;tr&gt;
-&lt;td&gt;Entry&lt;/td&gt;&lt;td&gt;Type&lt;/td&gt;&lt;td&gt;Value&lt;/td&gt;
-&lt;/tr&gt;
-&lt;cfoutoput query=&quot;getODBC&quot;&gt;
-&lt;tr&gt;
-&lt;td&gt;#Entry#&lt;/td&gt;&lt;td&gt;#Type#&lt;/td&gt;&lt;td&gt;#Value#&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/cfoutput&gt;
-&lt;/table&gt;
+<pre><code class="language-markup">&lt;bx:script&gt;
+	bx:execute
+		name="reg"
+		arguments='query "HKLM\SOFTWARE\MyCompany\MyApp" /v InstallPath'
+		variable="output"
+		timeout="10";
+	writeOutput( encodeForHTML( output ) );
+&lt;/bx:script&gt;
 </code></pre>
 
 <p>
-Setting registry keys and values is accomplished by setting the action attribute to set.  Note that the type attribute can be set to key, dWord, or string (default) depending on what type of registry data you need to set. The following code shows how to use &lt;cfregistry&gt; to set a registry value:
+The output is text, so you have to pick the value out of it.
 </p>
 
-<pre><code class="language-markup">&lt;cfregistry action=&quot;set&quot;
- branch=&quot;HKEY_LOCAL_MACHINE\Software\Macromedia\ColdFusion\CurrentVersion&quot;
- type=&quot;key&quot;
- entry=&quot;test&quot;&gt;
- </pre>
-Deleting registry key or values is accomplished by setting the action attribute to delete.  The following code shows how to use &lt;cfregistry&gt; to delete a registry value:
-<pre><code class="language-markup">&lt;cfregistry action=&quot;delete&quot;
- branch=&quot;HKEY_LOCAL_MACHINE\Software\Macromedia\ColdFusion\CurrentVersion&quot;
- entry=&quot;test&quot;&gt;
-</code></pre>
+<p>
+A wrong change to the registry can stop Windows from starting. Never build the branch or the command from text that a visitor sends, and run the server under an account that can only write to the keys it needs.
+</p>
 
+<h4>Engine notes</h4>
 
-
+<ul>
+<li><b>Adobe ColdFusion:</b> <code>&lt;cfregistry&gt;</code> is only available on Windows, and an administrator can switch it off in a sandbox.</li>
+<li><b>BoxLang:</b> there is no registry component in a standard install.</li>
+</ul>

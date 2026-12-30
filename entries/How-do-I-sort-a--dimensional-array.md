@@ -7,74 +7,50 @@ categories:
 - Data Structures
 permalink: entries/How-do-I-sort-a--dimensional-array.html
 entryid: 87
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I sort a 2 dimensional array?</h3>
 
 <p>
-ColdFusion does not provide a built-in way to sort a multi-dimensional array.  However, there 2 ways to accomplish this task.
+Use <code>arraySort()</code> with a function that compares two rows. Return a negative number if the first row comes first, a positive number if the second does, and 0 if they are equal:
 </p>
 
-<p>
-1) Turn the multi-dimensional array into a query and then use query of queries to sort it.
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<pre><code class="language-markup">&lt;!--- sample array ---&gt;
-&lt;cfset arr = arrayNew(2)&gt;
-&lt;cfset arr[1][1] = &quot;beta&quot;&gt;
-&lt;cfset arr[2][1]  = &quot;bar&quot;&gt;
-&lt;cfset arr[3][1]  = &quot;foo&quot;&gt;
-&lt;cfset arr[4][1]  = &quot;alpha&quot;&gt;
-&lt;cfset arr[1][2]  = &quot;car&quot;&gt;
-&lt;cfset arr[2][2] = &quot;boat&quot;&gt;
-&lt;cfset arr[3][2] = &quot;bike&quot;&gt;
-&lt;cfset arr[4][2] = &quot;car&quot;&gt;
-&lt;!--- convert array to CF query ---&gt;
-&lt;cfscript&gt;
-myQuery = QueryNew(&quot;one,two&quot;);
-for (i=1; i LTE ArrayLen(arr); i=i+1) {
-	newRow = QueryAddRow(myQuery);
-	QuerySetCell(myQuery, &quot;one&quot;, #arr[i][1]# );
-	QuerySetCell(myQuery, &quot;two&quot;, #arr[i][2]# );
-}
-&lt;/cfscript&gt;
-&lt;cfdump var= #myQuery#&gt;
-&lt;!--- Sort ---&gt;
-&lt;cfquery name=&quot;qSort&quot;
-dbtype = &quot;query&quot;&gt;
-SELECT *
-FROM myQuery
-ORDER BY one
-&lt;/cfquery&gt;
-&lt;cfdump var= #qSort#&gt;
-</pre> 
-2) You can sort single dimension arrays use the built in ColdFusion function arraySort().  So with this in mind, you can pull the array dimension you want to sort by into its own single dimension array and then use arraySort() on this single dimension array.  
-<pre><code class="language-markup">var sortArray = ArrayNew(1);
-for (i=1; i LTE ArrayLen(arrayToSort); i=i+1) {
-	ArrayAppend(sortArray, arrayToSort[i][sortColumn]);
-}
-</code></pre>
-
-<p>
-It is then a simple matter of reordering the rest of your multi-dimensional array based on the new sort order of the single dimension array.
-</p>
-
-<pre><code class="language-markup">	theList = ArrayToList(sortArray);
-	ArraySort(sortArray, type, order);
-	for (i=1; i LTE ArrayLen(sortArray); i=i+1) {
-		thePosition = ListFind(theList, sortArray[i]);
-		theList = ListDeleteAt(theList, thePosition);
-		for (j=1; j LTE ArrayLen(arrayToSort[thePosition]); j=j+1) {
-			arrayToReturn[counter][j] = arrayToSort[thePosition][j];
-		}
-		ArrayDeleteAt(arrayToSort, thePosition);
-		counter = counter + 1;
+<pre><code class="language-markup">&lt;cfscript&gt;
+	rows = [["beta", "car"], ["bar", "boat"], ["foo", "bike"], ["alpha", "car"]];
+	arraySort(rows, function(a, b) {
+		return compareNoCase(a[1], b[1]);
+	});
+	for (row in rows) {
+		writeOutput("#row[1]# #row[2]#&lt;br&gt;");
 	}
+&lt;/cfscript&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	rows = [ [ "beta", "car" ], [ "bar", "boat" ], [ "foo", "bike" ], [ "alpha", "car" ] ];
+	rows.sort( ( a, b ) =&gt; compareNoCase( a[ 1 ], b[ 1 ] ) );
+	for ( row in rows ) {
+		writeOutput( "#row[ 1 ]# #row[ 2 ]#&lt;br&gt;" );
+	}
+&lt;/bx:script&gt;
 </code></pre>
 
 <p>
-The above code was taken from Robert West's ArraySort2D() function  that can be found at: <a href="http://www.cflib.org/udf.cfm?ID=390">http://www.cflib.org/udf.cfm?ID=390</a> 
+Both print:
 </p>
 
+<pre><code class="language-markup">alpha car
+bar boat
+beta car
+foo bike
+</code></pre>
 
-
+<p>
+To sort by the second column, compare <code>a[2]</code> with <code>b[2]</code>. For numbers, subtract one from the other. The same approach sorts an array of structures: compare <code>a.name</code> with <code>b.name</code>.
+</p>

@@ -7,46 +7,53 @@ categories:
 - Dates/Times
 permalink: entries/You-want-to-add-to-or-subtract-from-a-datetime-object.html
 entryid: 10
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>You want to add to or subtract from a date/time object.</h3>
 
 <p>
-The DateAdd() function can be used to add or subtract various units of time from a date/time object.  For example, you can use DateAdd() to add or subtract an arbitrary number of seconds/minutes/days/months, etc. to a specific date/time.  DateAdd() takes the form:
+Use <code>dateAdd()</code>. It takes the unit, how many to add, and the date. Use a negative number to subtract:
 </p>
 
-<pre><code class="language-markup">DateAdd(datepart, number, date)
-</code></pre>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<p>
-Valid entries for datepart are: s (second), n (minute), h (hour), ww (week), w (weekday), d (day), y (day of year), m (month), q (quarter), and yyyy (year).  Number specifies the number of datepart units to add to date.  To subtract from the specified date, make number negative.  Here are some examples:
-</p>
-
-<pre><code class="language-markup">&lt;cfset mydatetime=now()&gt;
-&lt;cfoutput&gt;The original time and date is 
-#TimeFormat(MyDateTime,'hh:mm:ss tt')#, #DateFormat(MyDateTime,'mmmm dd, yyyy')#
-&lt;p&gt;&lt;b&gt;Add 30 Seconds:&lt;/b&gt; 
-#TimeFormat(DateAdd('s', 30, MyDateTime),'hh:mm:ss tt')#
-&lt;br&gt;&lt;b&gt;Subtract 10 minutes:&lt;/b&gt; 
-#TimeFormat(DateAdd('n', -10, MyDateTime),'hh:mm:ss tt')#
-&lt;br&gt;&lt;b&gt;Add 2 hours:&lt;/b&gt; 
-#TimeFormat(DateAdd('h', 2, MyDateTime),'hh:mm:ss tt')#
-&lt;br&gt;&lt;b&gt;Add 9 weeks:&lt;/b&gt; 
-#DateFormat(DateAdd('ww', 9, MyDateTime),'mmmm dd, yyyy')#
-&lt;br&gt;&lt;b&gt;Add 3 weekdays:&lt;/b&gt; 
-#DateFormat(DateAdd('w', 3, MyDateTime),'mmmm dd, yyyy')#
-&lt;br&gt;&lt;b&gt;Subtract 67 days:&lt;/b&gt; 
-#DateFormat(DateAdd('d', -67, MyDateTime),'mmmm dd, yyyy')#
-&lt;br&gt;&lt;b&gt;Add 45 days of the year:&lt;/b&gt; 
-#DateFormat(DateAdd('y', 45, MyDateTime),'mmmm dd, yyyy')#
-&lt;br&gt;&lt;b&gt;Subtract 7 months:&lt;/b&gt; 
-#DateFormat(DateAdd('m', -7, MyDateTime),'mmmm dd, yyyy')#
-&lt;br&gt;&lt;b&gt;Subtract 2 quarters:&lt;/b&gt; 
-#DateFormat(DateAdd('q', -2, MyDateTime),'mmmm dd, yyyy')#
-&lt;br&gt;&lt;b&gt;Subtract 5 years:&lt;/b&gt; 
-#DateFormat(DateAdd('yyyy', -5, MyDateTime),'mmmm dd, yyyy')#
+<pre><code class="language-markup">&lt;cfset theDate = createDateTime(2026, 1, 31, 12, 0, 0)&gt;
+&lt;cfoutput&gt;
+#dateFormat(dateAdd("d", 10, theDate), "yyyy-mm-dd")#&lt;br&gt;
+#dateFormat(dateAdd("m", 1, theDate), "yyyy-mm-dd")#&lt;br&gt;
+#timeFormat(dateAdd("n", -10, theDate), "HH:mm")#
 &lt;/cfoutput&gt;
 </code></pre>
 
+<h4>BoxLang</h4>
 
+<pre><code class="language-markup">&lt;bx:set theDate = createDateTime( 2026, 1, 31, 12, 0, 0 )&gt;
+&lt;bx:output&gt;
+#dateFormat( dateAdd( "d", 10, theDate ), "yyyy-MM-dd" )#&lt;br&gt;
+#dateFormat( dateAdd( "m", 1, theDate ), "yyyy-MM-dd" )#&lt;br&gt;
+#timeFormat( dateAdd( "n", -10, theDate ), "HH:mm" )#
+&lt;/bx:output&gt;
+</code></pre>
 
+<p>
+Both print:
+</p>
+
+<pre><code class="language-markup">2026-02-10
+2026-02-28
+11:50
+</code></pre>
+
+<p>
+One month after January 31 is February 28, because February has no 31st.
+</p>
+
+<p>
+The units are s (second), n (minute), h (hour), d (day), w (weekday), ww (week), m (month), q (quarter) and yyyy (year). Adding weekdays skips Saturdays and Sundays, but not public holidays.
+</p>
+
+<p>
+<code>dateAdd()</code> returns a new date and leaves the original as it was.
+</p>

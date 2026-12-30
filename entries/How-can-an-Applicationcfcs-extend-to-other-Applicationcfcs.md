@@ -7,33 +7,74 @@ categories:
 - Application Management
 permalink: entries/How-can-an-Applicationcfcs-extend-to-other-Applicationcfcs.html
 entryid: 116
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How can an Application.cfc's extend to other Application.cfc's?</h3>
 
 <p>
-One of the cool things you can do with Application.cfc is to extend it in subdirectories to override behavior for parts of your application. This <a href = "http://www.adobe.com/cfusion/knowledgebase/index.cfm?id=9ce734f4" target="nWin"> Tech Note tells you how.</a> 
+A folder below your application can have its own Application.cfc that takes over the settings and methods of the one above. You need a small file in between, because a component called Application cannot extend another one with the same name directly.
 </p>
 
 <p>
-<hr>
+Next to the main Application.cfc, create ProxyApplication.cfc. In BoxLang the files end in .bx:
 </p>
 
-<p>
-Update: there is a way to extend the root Application.cfc without using a mapping. In your root directory, alongside your root Application.cfc, create ProxyApplication.cfc that contains just these two lines: 
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<pre><code class="language-markup">&lt;cfcomponent extends=&quot;Application&quot;&gt;
-&lt;/cfcomponent&gt;
+<pre><code class="language-markup">component extends="Application" {
+}
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">class extends="Application" {
+}
 </code></pre>
 
 <p>
-Now, in your subdirectory's Application.cfc you simply extend ProxyApplication (which CFMX will find in your root directory). It doesn't need mappings so it should help people on shared hosts, as well as keeping your server configuration leaner. 
+In the subfolder, extend that file. Here the main application is in a folder called shop under the web root:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">component extends="shop.ProxyApplication" {
+	this.name = "shopAdmin";
+
+	function onRequestStart(targetPage) {
+		super.onRequestStart(targetPage);
+		request.area = "admin";
+		return true;
+	}
+}
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">class extends="shop.ProxyApplication" {
+	this.name = "shopAdmin";
+
+	function onRequestStart( targetPage ) {
+		super.onRequestStart( targetPage );
+		request.area = "admin";
+		return true;
+	}
+}
+</code></pre>
+
+<p>
+If the main Application.cfc is in the web root itself, use <code>extends="ProxyApplication"</code>.
 </p>
 
 <p>
-Taken from blog post: <a href="http://corfield.org/entry/Extending_Applicationcfc" target="nWin">http://corfield.org/entry/Extending_Applicationcfc</a>
+Methods that you leave out are taken from the main file. If you write your own, call the original with <code>super</code>, as here, unless you want to replace it.
 </p>
 
+<p>
+The name decides which application and session scope you get. With a new <code>this.name</code>, the subfolder has scopes of its own, and people who logged in to the main application are not logged in here. Leave the name out to share everything.
+</p>
 
-
+<p>
+Thanks to Sean Corfield, who wrote about this trick first.
+</p>

@@ -7,94 +7,54 @@ categories:
 - Numbers
 permalink: entries/How-do-I-perform-trigonometric-calculations.html
 entryid: 37
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I perform trigonometric calculations?</h3>
 
 <p>
-ColdFusion provides functions for all of the common trigonometric calculations.
+All three engines have the same functions, and they work in radians, not degrees:
 </p>
+
+<table>
+<tr><th>Function</th><th>Returns</th></tr>
+<tr><td><code>pi()</code></td><td>Pi</td></tr>
+<tr><td><code>sin(x)</code>, <code>cos(x)</code>, <code>tan(x)</code></td><td>The sine, cosine or tangent of an angle</td></tr>
+<tr><td><code>asin(x)</code>, <code>acos(x)</code></td><td>The angle for a sine or cosine between -1 and 1</td></tr>
+<tr><td><code>atn(x)</code></td><td>The angle for a tangent</td></tr>
+</table>
 
 <p>
-The pi() function returns the mathematical constant Pi, accurate up to 15 digits:
+To turn degrees into radians, multiply by pi/180. To go back, multiply by 180/pi:
 </p>
 
-<pre><code class="language-markup">&lt;cfset testVar = pi()&gt;
-&lt;cfoutput&gt;#testVar#&lt;/cfoutput&gt;
-3.14159265359
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset degrees = 30&gt;
+&lt;cfset radians = degrees * pi() / 180&gt;
+&lt;cfoutput&gt;
+Sine of #degrees# degrees: #numberFormat(sin(radians), "0.0000")#&lt;br&gt;
+Back to degrees: #numberFormat(asin(sin(radians)) * 180 / pi(), "0.00")#
+&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	degrees = 30;
+	radians = degrees * pi() / 180;
+	writeOutput( "Sine of #degrees# degrees: #numberFormat( sin( radians ), "0.0000" )#&lt;br&gt;" );
+	writeOutput( "Back to degrees: #numberFormat( asin( sin( radians ) ) * 180 / pi(), "0.00" )#" );
+&lt;/bx:script&gt;
 </code></pre>
 
 <p>
-The sin() function takes an angle (in radians), and returns the sine of the angle (in radians):
+Both print 0.5000 and 30.00.
 </p>
 
-<pre><code class="language-markup">&lt;cfset testVar = sin(100)&gt;
-&lt;cfoutput&gt;#testVar#&lt;/cfoutput&gt;
--0.50636564111
-</code></pre>
+<h4>Engine notes</h4>
 
-<p>
-The cos() function takes an angle (in radians), and returns the cosine of the angle (in radians):
-</p>
-
-<pre><code class="language-markup">&lt;cfset testVar = cos(100)&gt;
-&lt;cfoutput&gt;#testVar#&lt;/cfoutput&gt;
-0.862318872288
-</code></pre>
-
-<p>
-The tan() function takes an angle (in radians), and returns the tangent of the angle (in radians):
-</p>
-
-<pre><code class="language-markup">&lt;cfset testVar = tan(100)&gt;
-&lt;cfoutput&gt;#testVar#&lt;/cfoutput
--0.587213915157
-</code></pre>
-
-<p>
-The asin() function takes a number between -1 and 1, and then returns the arcsine of that number.
-</p>
-
-<pre><code class="language-markup">&lt;cfset testVar = asin(1)&gt;
-&lt;cfoutput&gt;#testVar#&lt;/cfoutput&gt;
-1.57079632679
-</code></pre>
-
-<p>
-The acos() function takes a number between -1 and 1, and then returns the arccosine of that number.
-</p>
-
-<pre><code class="language-markup">&lt;cfset testVar = acos(1)&gt;
-&lt;cfoutput&gt;#testVar#&lt;/cfoutput&gt;
-0
-</code></pre>
-
-<p>
-The atn() function takes a number, and then returns the arctangent of that number.
-</p>
-
-<pre><code class="language-markup">&lt;cfset testVar = atn(1)&gt;
-&lt;cfoutput&gt;#testVar#&lt;/cfoutput&gt;
-0.785398163397
-</code></pre>
-
-<p>
-To convert degrees to radians, multiply degrees by pi/180. 
-</p>
-
-<pre><code class="language-markup">&lt;cfset myDegreesVar = .5&gt;
-&lt;cfoutput&gt;Radians = #myDegreesVar * pi()/180#&lt;/cfoutput&gt;
-Radians = 0.00872664625997 
-</code></pre>
-
-<p>
-To convert radians to degrees, multiply radians by 180/pi.
-</p>
-
-<pre><code class="language-markup">&lt;cfset myRadiansVar = .5&gt;
-&lt;cfoutput&gt;Degrees = #myRadiansVar * 180/pi()#&lt;/cfoutput&gt;
-Degrees = 28.6478897565 
-</code></pre>
-
-
-
+<ul>
+<li><b>Digits shown:</b> Adobe ColdFusion and Lucee print about 12 decimal places of a result and BoxLang prints more, so use <code>numberFormat()</code> when the output must match.</li>
+</ul>

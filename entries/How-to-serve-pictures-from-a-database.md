@@ -7,46 +7,79 @@ categories:
 - Display and Layout
 permalink: entries/How-to-serve-pictures-from-a-database.html
 entryid: 130
+updated: December 30, 2026
+tested: sending the picture ran on Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20. The query was checked against documentation only
 ---
 
 <h3>How to serve pictures from a database</h3>
 
 <p>
-You are building a web application for a Human Resources department. One part of this application is the display of an employee profile, including a photograph. All this information is stored in a database. 
+Make a page that reads the picture and sends it as an image. This is picture.cfm, or picture.bxm in BoxLang:
 </p>
 
-<p>
-How do you extract the picture of an employee for display on a web page?
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfparam name="url.id" type="integer"&gt;
+&lt;cfquery name="employee" datasource="myDatasource"&gt;
+	SELECT picture
+	FROM employee
+	WHERE id = &lt;cfqueryparam value="#url.id#" cfsqltype="integer"&gt;
+&lt;/cfquery&gt;
+
+&lt;cfif employee.recordCount&gt;
+	&lt;cfcontent type="image/jpeg" variable="#employee.picture#"&gt;
+&lt;cfelse&gt;
+	&lt;cfheader statusCode="404"&gt;
+&lt;/cfif&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	param name="url.id" type="integer";
+	employee = queryExecute(
+		"SELECT picture FROM employee WHERE id = :id",
+		{ id: { value: url.id, sqltype: "integer" } },
+		{ datasource: "myDatasource" }
+	);
+
+	if ( employee.recordCount ) {
+		bx:content type="image/jpeg" variable=employee.picture;
+	} else {
+		bx:header statusCode="404";
+	}
+&lt;/bx:script&gt;
+</code></pre>
 
 <p>
-Listing 1 presents the script to create the employee table on a Sybase SQL Anywhere database.
+Use that page as the address of the image:
+</p>
+
+<pre><code class="language-markup">&lt;img src="picture.cfm?id=100" alt="Photo of Ann Lee"&gt;
+</code></pre>
+
+<p>
+A suitable table in SQL Server looks like this:
 </p>
 
 <pre><code class="language-markup">CREATE TABLE employee (
-   id          NUMERIC(12,0)  NOT NULL,
-   first_name  VARCHAR(50)    NULL,
-   last_name   VARCHAR(50)    NULL,
-   picture     LONGVARBINARY  NULL
+	id        INT IDENTITY PRIMARY KEY,
+	firstName VARCHAR(50) NOT NULL,
+	lastName  VARCHAR(50) NOT NULL,
+	picture   VARBINARY(MAX) NULL
 )
 </code></pre>
 
 <p>
-Listing 2 shows how to use the img tag at our advantage to call a dynamic web page as the source of the picture. Remember that the src attribute is not limited to static files. In fact, it can accept anything as long as it returns a valid picture.
+Never put <code>#url.id#</code> directly in the SQL. The parameter keeps attackers from adding their own SQL to it.
 </p>
-
-<pre><code class="language-markup">&lt;img src=&quot;picture.cfm?id=100&quot; /&gt;
-</code></pre>
 
 <p>
-Listing 3 shows how to use the &lt;cfcontent&gt; tag to send a different content type back to the browser than the default &lt;text/html&gt;. In this example, the response will be a bitmap image extracted from a BLOB field in a database.
+Every picture now costs a request to your engine and a query. For more than a few, keep the pictures as files and store only the name in the database.
 </p>
 
-<pre><code class="language-markup">&lt;cfquery name=&quot;MyPicture&quot; datasource=&quot;MyDataSource&quot;&gt;
-   select picture
-   from person
-   where id = #URL.id#
-&lt;/cfquery&gt;
-&lt;cfcontent type=&quot;image/x-ms-bmp&quot; variable=&quot;#MyPicture.picture#&quot;&gt; 
-</code></pre>
+<h4>Engine notes</h4>
 
+<ul>
+<li><b>Adobe ColdFusion:</b> if pictures arrive cut off, turn on "Enable binary large object retrieval (BLOB)" for the datasource in the administrator.</li>
+</ul>

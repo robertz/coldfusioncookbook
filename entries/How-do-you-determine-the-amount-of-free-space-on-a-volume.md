@@ -7,35 +7,40 @@ categories:
 - File and Directory Access
 permalink: entries/How-do-you-determine-the-amount-of-free-space-on-a-volume.html
 entryid: 57
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do you determine the amount of free space on a volume?</h3>
 
 <p>
-Currently there is no native ColdFusion functionality to accomplish this task. If ColdFusion can't do it natively, the next best option for this kind of task is usually calling a Java class directly from ColdFusion. Unfortunately, there does not seem to be any build-in way for current versions of Java to perform this task.  The good news on the Java front is that the Java 6 (Mustang) File class will have getUsableSpace() and getTotalSpace() methods.
+Ask Java. The <code>getUsableSpace()</code> method of a file or folder returns the number of free bytes on its disk, on any operating system:
 </p>
 
-<p>
-If you are in a Windows environment, you can use COM to accomplish this task. Rob Brooks-Bilson created a custom functional on <a href="http://www.cflib.org">CFLib</a> called <a href="http://www.cflib.org/udf.cfm?ID=105"> FreeSpace</a> that uses Windows COM.  
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<pre><code class="language-markup">&lt;cfscript&gt;
-/**
- * Returns the amount of free space (in bytes) available to the ColdFusion server for a specified drive or network share. (Windows only)
- * 
- * @param drvPath 	 Drive letter (c, c:, c:\) or network share (\\computer\share). 
- * @return Returns a simple value. 
- * @author Rob Brooks-Bilson (rbils@amkor.com) 
- * @version 1, July 19, 2001 
- */
-function FreeSpace(drvPath)
-{
-  Var fso  = CreateObject(&quot;COM&quot;, &quot;Scripting.FileSystemObject&quot;);
-  Var drive = fso.GetDrive(drvPath);
-  Return drive.FreeSpace;
-}
-&lt;/cfscript&gt;
+<pre><code class="language-markup">&lt;cfset disk = createObject("java", "java.io.File").init(expandPath("/"))&gt;
+&lt;cfoutput&gt;#numberFormat(disk.getUsableSpace() / 1024 ^ 3, ",.0")# GB free&lt;/cfoutput&gt;
 </code></pre>
 
+<h4>BoxLang</h4>
 
+<pre><code class="language-markup">&lt;bx:script&gt;
+	disk = createObject( "java", "java.io.File" ).init( expandPath( "/" ) );
+	writeOutput( numberFormat( disk.getUsableSpace() / 1024 ^ 3, ",.0" ) &amp; " GB free" );
+&lt;/bx:script&gt;
+</code></pre>
 
+<p>
+<code>getTotalSpace()</code> returns the size of the whole disk. To look at another disk, use a path on it, such as D:/ on Windows. A path that does not exist gives 0.
+</p>
+
+<h4>Engine notes</h4>
+
+<ul>
+<li><b>Adobe ColdFusion and Lucee:</b> <code>getFreeSpace(path)</code> and <code>getTotalSpace(path)</code> give the same numbers without the Java object. BoxLang does not have them.</li>
+</ul>
+
+<p>
+The Windows-only answer that used to be here, with a COM object, is no longer needed.
+</p>

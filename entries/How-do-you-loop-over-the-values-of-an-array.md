@@ -7,33 +7,49 @@ categories:
 - Data Structures
 permalink: entries/How-do-you-loop-over-the-values-of-an-array.html
 entryid: 26
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do you loop over the values of an array?</h3>
 
 <p>
-An array is a collection of data indexed by numbers. So for an example, an array of values may have data at position 1, 2, and 3. In order to loop over the items in an array, the arrayLen() function should be used:
+Loop over the array itself. You do not need to count positions:
 </p>
 
-<pre><code class="language-markup">&lt;!--- Arr is an array of values. ---&gt;
-&lt;cfloop index=&quot;x&quot; from=&quot;1&quot; to=&quot;#arrayLen(arr)#&quot;&gt;
-    &lt;cfoutput&gt;#arr[x]#&lt;/cfoutput&gt;
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset names = ["Jacob", "Lynn", "Noah"]&gt;
+&lt;cfloop array="#names#" index="name"&gt;
+	&lt;cfoutput&gt;#name#&lt;br&gt;&lt;/cfoutput&gt;
 &lt;/cfloop&gt;
 </code></pre>
 
 <p>
-Generally this is safe code to write. However, it is possible that an array may have a missing position. Consider this array:
+In script:
 </p>
 
-<pre><code class="language-markup">&lt;cfset arr = arrayNew(1)&gt;
-&lt;cfset arr[1] = &quot;Jacob&quot;&gt;
-&lt;cfset arr[3] = &quot;Lynn&quot;&gt;
-&lt;cfset arr[5] = &quot;Noah&quot;&gt;
+<pre><code class="language-markup">&lt;cfscript&gt;
+	for (name in names) {
+		writeOutput("#name#&lt;br&gt;");
+	}
+&lt;/cfscript&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	names = [ "Jacob", "Lynn", "Noah" ];
+	names.each( ( name, position ) =&gt; {
+		writeOutput( "#position#: #name#&lt;br&gt;" );
+	} );
+&lt;/bx:script&gt;
 </code></pre>
 
 <p>
-Even though there is clearly only three items in the array, ColdFusion's arrayLen() function will return five. 
+<code>each()</code> also gives you the position. In CFML, use <code>arrayEach()</code>, or a loop from 1 to <code>arrayLen(names)</code>.
 </p>
 
-
-
+<p>
+If some positions of the array were never filled, check each one with <a href="/entries/How-do-you-determine-if-an-array-position-exists.html">arrayIsDefined()</a> inside the loop.
+</p>

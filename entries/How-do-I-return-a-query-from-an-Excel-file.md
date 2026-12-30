@@ -8,63 +8,44 @@ categories:
 - File and Directory Access
 permalink: entries/How-do-I-return-a-query-from-an-Excel-file.html
 entryid: 114
+updated: December 30, 2026
+tested: no. The samples need add-ons that were not installed, and were checked against documentation only
 ---
 
 <h3>How do I return a query from an Excel file?</h3>
 
 <p>
-NOTE: To use the below solution, your ColdFusion server must allow you to create Java objects. Many shared hosts do not allow this.
+Use the spreadsheet support of your engine. The older way, a Java bridge to an ODBC driver, no longer works, because Java 8 removed the bridge.
 </p>
 
-<p>
-Java's JDBC ODBC allows you to connect to a Microsoft Excel file. Then using Java's SQL classes we are able to query this file and return certain tables to a ColdFusion query object.
-</p>
+<h4>Adobe ColdFusion</h4>
 
-<p>
-This function returns the ColdFusion query object so that you may use the methodology of "Query of Queries" to return the data that you need.
-</p>
-
-<p>
-A possible location for this function would be inside a CFC labeled MicrosoftUtil.cfc or something equally descriptive.
-</p>
-
-<pre><code class="language-markup">&lt;cffunction name=&quot;getExcelSheet&quot; access=&quot;public&quot; output=&quot;false&quot; returntype=&quot;query&quot;&gt;
-		&lt;cfargument name=&quot;filename&quot; required=&quot;true&quot; type=&quot;string&quot; /&gt;
-		&lt;cfargument name=&quot;sheetName&quot; required=&quot;true&quot; type=&quot;string&quot; /&gt;
-		&lt;cfscript&gt;
-			var c = &quot;&quot;;
-			var stmnt = &quot;&quot;;
-			var rs = &quot;&quot;;
-			var sql = &quot;Select * from [#sheetName#$]&quot;;
-			var myQuery = &quot;&quot;;
-			arguments.filename = expandPath(arguments.filename);
-			
-			if(len(trim(arguments.filename)) and fileExists(arguments.filename)){
-				try{
-					CreateObject(&quot;java&quot;,&quot;java.lang.Class&quot;).forName(&quot;sun.jdbc.odbc.JdbcOdbcDriver&quot;);	
-					c = CreateObject(&quot;java&quot;,&quot;java.sql.DriverManager&quot;).getConnection(&quot;jdbc:odbc:Driver={Microsoft Excel Driver (*.xls)};DBQ=&quot; &amp; arguments.filename );
-					stmnt = c.createStatement();
-					rs = stmnt.executeQuery(sql);
-					myQuery = CreateObject('java','coldfusion.sql.QueryTable').init(rs);
-				}catch(any e){
-					// error-handling code
-				}
-			}
-			return myQuery;
-		&lt;/cfscript&gt;
-	&lt;/cffunction&gt;
+<pre><code class="language-markup">&lt;cfspreadsheet action="read" src="#expandPath("products.xlsx")#" sheetname="Products" headerrow="1" excludeHeaderRow="true" query="products"&gt;
+&lt;cfoutput query="products"&gt;#encodeForHTML(products.name)#&lt;br&gt;&lt;/cfoutput&gt;
 </code></pre>
 
 <p>
-To use the function simply use the following syntax:
+The headerrow attribute takes the column names from the first row. Without it, the columns are called col_1, col_2 and so on.
 </p>
 
-<pre><code class="language-markup">getExcelSheet(&quot;myFile.xls&quot;,&quot;productsSheet&quot;)
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	products = Spreadsheet( expandPath( "products.xlsx" ) ).toQuery();
+	for ( product in products ) {
+		writeOutput( encodeForHTML( product.name ) &amp; "&lt;br&gt;" );
+	}
+&lt;/bx:script&gt;
 </code></pre>
 
+<h4>Engine notes</h4>
+
+<ul>
+<li><b>Adobe ColdFusion:</b> <code>&lt;cfspreadsheet&gt;</code> needs the spreadsheet package: <code>cfpm install spreadsheet</code>.</li>
+<li><b>Lucee:</b> use the open source <a href="https://github.com/cfsimplicity/spreadsheet-cfml">spreadsheet-cfml</a> library, which can read a file into a query. It also runs on Adobe ColdFusion.</li>
+<li><b>BoxLang:</b> the <a href="https://boxlang.ortusbooks.com/boxlang-+-++/modules/bx-spreadsheet">bx-spreadsheet</a> module needs a BoxLang+ subscription, with a limited trial.</li>
+</ul>
+
 <p>
-Where myFile.xls is a relative path to your Excel file and productsSheet is the name of the sheet inside the Excel file that you would like to return.
+If you control where the file comes from, ask for CSV instead. It can be read without any add-on.
 </p>
-
-
-

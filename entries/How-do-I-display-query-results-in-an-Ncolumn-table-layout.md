@@ -7,57 +7,73 @@ categories:
 - Display and Layout
 permalink: entries/How-do-I-display-query-results-in-an-Ncolumn-table-layout.html
 entryid: 62
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I display query results in an N-column table layout?</h3>
 
 <p>
-Displaying query information in a N-column table can be done with just a bit of logic. This first bit of code just creates a query object for the example, you don't need this if you have your own data to work with.
+Print one box per row and let CSS arrange the boxes in columns:
 </p>
 
-<pre><code class="language-markup">&lt;cfscript&gt;
-stateList = &quot;Alabama,Alaska,Arizona,Arkansas,California,Colorado,Connecticut,Delaware,Florida,Georgia,Hawaii,Idaho,Illinois,Indiana,Iowa,Kansas,Kentucky,Louisiana,Maine,Maryland,Massachusetts,Michigan,Minnesota,Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Jersey,New Mexico,New York,North Carolina,North Dakota,Ohio,Oklahoma,Oregon,Pennsylvania,Rhode Island,South Carolina,South Dakota,Tennessee,Texas,Utah,Vermont,Virginia,Washington,West Virginia,Wisconsin,Wyoming&quot;;
-myQuery = QueryNew(&quot;stateName&quot;);
-for(i=1;i LTE ListLen(stateList);i = i + 1) {
-	queryAddRow(myQuery);
-	querySetCell(myQuery,&quot;stateName&quot;,ListGetAt(stateList,i));
-}
-&lt;/cfscript&gt;
+<pre><code class="language-markup">&lt;style&gt;
+	.columns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+&lt;/style&gt;
+</code></pre>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;div class="columns"&gt;
+	&lt;cfoutput query="states"&gt;&lt;div&gt;#encodeForHTML(states.stateName)#&lt;/div&gt;&lt;/cfoutput&gt;
+&lt;/div&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;div class="columns"&gt;
+	&lt;bx:output query="states"&gt;&lt;div&gt;#encodeForHTML( states.stateName )#&lt;/div&gt;&lt;/bx:output&gt;
+&lt;/div&gt;
 </code></pre>
 
 <p>
-Here is where you set the number of columns you want your data to be outputted in, you can adjust it very easily:
+There is nothing to count, and a last row that is not full needs no empty cells. To fit as many columns as the screen allows, use <code>repeat(auto-fill, minmax(10rem, 1fr))</code>.
 </p>
 
-<pre><code class="language-markup">&lt;!--- adjust the number of columns to your needs ---&gt;
-&lt;cfset columnCount = 4&gt;
-</code></pre>
+<h4>With a table</h4>
 
 <p>
-Finally the table output:
+In an email, or anywhere else that needs a real table, loop over the rows and cells yourself:
 </p>
 
-<pre><code class="language-markup">&lt;table border=&quot;1&quot;&gt;
-&lt;tr&gt;
-&lt;cfoutput query=&quot;myQuery&quot;&gt;
-	&lt;td&gt;#stateName#&lt;/td&gt;
-	&lt;cfif currentRow MOD columnCount EQ false AND currentRow NEQ recordCount&gt;
-		&lt;/tr&gt;
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset columnCount = 4&gt;
+&lt;table&gt;
+	&lt;cfoutput&gt;
+	&lt;cfloop from="1" to="#states.recordCount#" step="#columnCount#" index="firstCell"&gt;
 		&lt;tr&gt;
-	&lt;cfelseif currentRow MOD columnCount EQ false AND currentRow EQ recordCount&gt;
+			&lt;cfloop from="#firstCell#" to="#firstCell + columnCount - 1#" index="cell"&gt;
+				&lt;td&gt;&lt;cfif cell lte states.recordCount&gt;#encodeForHTML(states.stateName[cell])#&lt;/cfif&gt;&lt;/td&gt;
+			&lt;/cfloop&gt;
 		&lt;/tr&gt;
-	&lt;cfelseif currentRow MOD columnCount AND currentRow EQ recordCount&gt;
-		&lt;cfset columnsLeft = (Ceiling(currentRow/columnCount)*columnCount) - currentRow&gt;
-		#RepeatString(&quot;&lt;td&gt;&amp;nbsp;&lt;/td&gt;&quot;,columnsLeft)#
-		&lt;/tr&gt;
-	&lt;/cfif&gt;
-&lt;/cfoutput&gt;
+	&lt;/cfloop&gt;
+	&lt;/cfoutput&gt;
 &lt;/table&gt;
 </code></pre>
 
-<p>
-Basically the main thing going on here is math, specifically, determining if we have completed a "row" based on our current query row and the number of columns we specified. Note at the end we "fill" the table with blank cells. This completes our table and will help it render properly.		
-</p>
+<h4>BoxLang</h4>
 
-
-
+<pre><code class="language-markup">&lt;bx:set columnCount = 4&gt;
+&lt;table&gt;
+	&lt;bx:output&gt;
+	&lt;bx:loop from="1" to="#states.recordCount#" step="#columnCount#" index="firstCell"&gt;
+		&lt;tr&gt;
+			&lt;bx:loop from="#firstCell#" to="#firstCell + columnCount - 1#" index="cell"&gt;
+				&lt;td&gt;&lt;bx:if cell &lt;= states.recordCount&gt;#encodeForHTML( states.stateName[ cell ] )#&lt;/bx:if&gt;&lt;/td&gt;
+			&lt;/bx:loop&gt;
+		&lt;/tr&gt;
+	&lt;/bx:loop&gt;
+	&lt;/bx:output&gt;
+&lt;/table&gt;
+</code></pre>

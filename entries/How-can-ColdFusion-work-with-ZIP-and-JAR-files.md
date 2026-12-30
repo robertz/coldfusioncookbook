@@ -7,56 +7,63 @@ categories:
 - File and Directory Access
 permalink: entries/How-can-ColdFusion-work-with-ZIP-and-JAR-files.html
 entryid: 137
+updated: December 30, 2026
+tested: Lucee 6.2 and BoxLang 1.20. Adobe ColdFusion was checked against documentation only, because its zip package was not installed
 ---
 
 <h3>How can ColdFusion work with ZIP and JAR files?</h3>
 
 <p>
-Use the &lt;cfzip&gt; and the &lt;cfzipparam&gt; tags.
+Use the zip tag. A JAR file is a ZIP file with another extension, so it works for both.
 </p>
 
-<p>
-&lt;cfzip&gt; provides access to ZIP and JAR files with the following actions: 
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<p>
-delete:  Deletes one or more files from the file. 
-</p>
+<pre><code class="language-markup">&lt;cfset archive = expandPath("backup.zip")&gt;
 
-<p>
-list: Lists the contents of the file. 
-</p>
+&lt;cfzip action="zip" file="#archive#" source="#expandPath("report.txt")#" overwrite="true"&gt;
+&lt;cfzip action="list" file="#archive#" name="contents"&gt;
+&lt;cfzip action="unzip" file="#archive#" destination="#expandPath("restored")#" overwrite="true" storePath="false"&gt;
 
-<p>
-read: Reads the contents of the file into a variable. 
-</p>
+&lt;cfoutput query="contents"&gt;#contents.name#&lt;br&gt;&lt;/cfoutput&gt;
+</code></pre>
 
-<p>
-readBinary:  Reads the contents of a binary archived file into a variable. 
-</p>
+<h4>BoxLang</h4>
 
-<p>
-unzip:  Extracts files from the ZIP or JAr file. 
-</p>
+<pre><code class="language-markup">&lt;bx:script&gt;
+	archive = expandPath( "backup.zip" );
 
-<p>
-zip: Compress files into a ZIP or JAR file. 
-</p>
+	bx:zip action="zip" file=archive source=expandPath( "report.txt" ) overwrite="true";
+	bx:zip action="list" file=archive result="contents";
+	bx:zip action="unzip" file=archive destination=expandPath( "restored" ) overwrite="true";
 
-<pre><code class="language-markup">&lt;cfzip file=&quot;c:/foo.jar&quot; action=&quot;list&quot; name=&quot;myVar&quot;&gt;
-&lt;cfdump var=&quot;#myVar#&quot;&gt;
+	for ( item in contents ) {
+		writeOutput( item.fullPath &amp; "&lt;br&gt;" );
+	}
+&lt;/bx:script&gt;
 </code></pre>
 
 <p>
-Use the &lt;cfzipparam&gt; tag with the &lt;cfzip&gt; tag to zip, extract, or delete multiple files or directories. For example:
+The other actions are <code>read</code> and <code>readBinary</code>, which put one file from the archive into a variable, and <code>delete</code>, which removes files from it.
 </p>
 
-<pre><code class="language-markup">&lt;!--- This example shows how to update a ZIP file with files from multiple locations, each with a different filter. ---&gt;
-&lt;cfzip file=&quot;c:\foo.jar&quot; action=&quot;zip&quot;&gt;
- &lt;cfzipparam source=&quot;c:\test1\file1.txt&quot;&gt;
- &lt;cfzipparam source=&quot;c:\test2\test3&quot; recurse=&quot;yes&quot;&gt;
+<p>
+To add files from several places in one go, put a <code>&lt;cfzipparam&gt;</code> for each inside the tag:
+</p>
+
+<pre><code class="language-markup">&lt;cfzip action="zip" file="#archive#" overwrite="true"&gt;
+	&lt;cfzipparam source="#expandPath("reports")#" recurse="true" filter="*.pdf"&gt;
+	&lt;cfzipparam source="#expandPath("readme.txt")#"&gt;
 &lt;/cfzip&gt;
 </code></pre>
 
+<p>
+Be careful with archives that visitors upload. File names inside them can point outside the folder you extract to, and a small archive can unpack to an enormous size. List the contents and check them first.
+</p>
 
+<h4>Engine notes</h4>
 
+<ul>
+<li><b>Adobe ColdFusion:</b> <code>&lt;cfzip&gt;</code> needs the zip package. If it is missing, install it with the ColdFusion package manager: <code>cfpm install zip</code>.</li>
+<li><b>BoxLang:</b> the list is an array of structures, and goes into the variable named by <code>result</code>. In CFML it is a query, and the attribute is <code>name</code>.</li>
+</ul>

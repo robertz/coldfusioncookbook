@@ -7,25 +7,74 @@ categories:
 - JavaScript
 permalink: entries/How-can-I-convert-ColdFusion-variables-into-JavaScript-variables.html
 entryid: 77
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How can I convert ColdFusion variables into JavaScript variables?</h3>
 
 <p>
-Use the toScript() function to create JavaScript variables from a ColdFusion variable. This function can convert ColdFusion strings, numbers, arrays, structures, and queries to JavaScript syntax that defines equivalent variables and values.
+Turn the value into JSON and put it in a data attribute. JavaScript then reads it with <code>JSON.parse()</code>. This works for strings, numbers, arrays and structures:
 </p>
 
-<pre><code class="language-markup">&lt;cfset thisString=&quot;hello world&quot;&gt;
-&lt;script type=&quot;text/javascript&quot; language=&quot;JavaScript&quot;&gt;
-   &lt;cfoutput&gt;
-      var #toScript(thisString, &quot;jsVar&quot;)#;
-   &lt;/cfoutput&gt;
-&lt;/script&gt;
-When ColdFusion runs this code, it sends the following to the client:
-&lt;script type=&quot;text/javascript&quot; language=&quot;JavaScript&quot;&gt;
-   var jsVar = &quot;hello world&quot;;
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset person = { "name": "Ann O'Brien", "scores": [ 8, 9 ] }&gt;
+&lt;cfoutput&gt;&lt;div id="profile" data-person="#encodeForHTMLAttribute(serializeJSON(person))#"&gt;&lt;/div&gt;&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:set person = { "name": "Ann O'Brien", "scores": [ 8, 9 ] }&gt;
+&lt;bx:output&gt;&lt;div id="profile" data-person="#encodeForHTML( jsonSerialize( person ) )#"&gt;&lt;/div&gt;&lt;/bx:output&gt;
+</code></pre>
+
+<p>
+In the page:
+</p>
+
+<pre><code class="language-markup">&lt;script&gt;
+	const person = JSON.parse(document.getElementById("profile").dataset.person);
+	console.log(person.name, person.scores[0]);
 &lt;/script&gt;
 </code></pre>
 
+<p>
+Encoding the JSON makes this safe. Without it, a text that contains a script tag could run its own code on your page.
+</p>
 
+<p>
+Put the names of the keys in quotation marks. Without them, Adobe ColdFusion and Lucee turn them into capitals, and JavaScript sees <code>person.NAME</code>.
+</p>
 
+<h4>With toScript</h4>
+
+<p>
+<code>toScript()</code> writes the JavaScript for you, and exists in all three engines:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset city = "Rome"&gt;
+&lt;script&gt;
+	&lt;cfoutput&gt;#toScript(city, "city")#&lt;/cfoutput&gt;
+&lt;/script&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:set city = "Rome"&gt;
+&lt;script&gt;
+	&lt;bx:output&gt;#toScript( city, "city" )#&lt;/bx:output&gt;
+&lt;/script&gt;
+</code></pre>
+
+<p>
+The result is <code>city = "Rome";</code>. Only use it for values of your own, not for text that visitors typed.
+</p>
+
+<h4>Data that changes while the page is open</h4>
+
+<p>
+Let JavaScript ask for it with <code>fetch()</code>, from a page or component that returns JSON.
+</p>

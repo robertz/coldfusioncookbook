@@ -7,30 +7,47 @@ categories:
 - File and Directory Access
 permalink: entries/How-can-I-read-and-write-ColdFusion-log-files.html
 entryid: 51
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How can I read and write ColdFusion .log files?</h3>
 
 <p>
-ColdFusion log files are a form of text files that end in the .log extension and must be saved inside of the ColdFusion log directory.  Although you can use &lt;cffile&gt; to read and write ColdFusion log files by hand, ColdFusion provides tools designed just for this specific task.  To read the files, use the ColdFuson administrator (under Debugging & Logging), and to write/update the files, use the &lt;cflog&gt; tag .  These handy shortcuts will save you most of the work associated with manipulating ColdFusion log files. 
+Write to a log with <code>writeLog()</code>, or with the log tag. Name a file of your own, without the .log extension, to keep your messages apart from those of the server:
 </p>
 
-<p>
- 
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<p>
-Using &lt;cflog&gt; is easy.  You set the contents of the message to be written to the log file by way of the required text attribute.  If you wish to use one of the default ColdFusion log files, you set the log attribute equal to either application or scheduler, depending on which of the two logs you wish to write to.  If you wish to write to a custom log file, then you set the file attribute to the name (not including the .log extension) of the log file you wish to use.  The type attribute is used to set the severity of the log entry.  Valid values for this attribute include: information (default), warning, error, and fatal Information.  Finally, the Optional application attribute can be set to either yes (default), or no.  If application is set to yes, then the application name will be added to the log file.
-</p>
-
-<p>
-The following sample code could be used to add a dynamic entry (based on form data) to a custom log file every time a new member registered on your site:
-</p>
-
-<pre><code class="language-markup">&lt;cflog file=&quot;newUserLog&quot; 
-       application=&quot;No&quot;
-       text=&quot;User #form.userName# joined the site.&quot;&gt;
+<pre><code class="language-markup">&lt;cfset writeLog(text = "User 42 joined the site", type = "information", file = "members")&gt;
 </code></pre>
 
+<h4>BoxLang</h4>
 
+<pre><code class="language-markup">&lt;bx:set writeLog( text = "User 42 joined the site", type = "information", file = "members" )&gt;
+</code></pre>
 
+<p>
+The type can be information, warning, error or fatal.
+</p>
+
+<p>
+Never write passwords, card numbers or session IDs to a log. If a message contains text from a visitor, remove line breaks from it first, so that nobody can fake a log entry:
+</p>
+
+<pre><code class="language-markup">&lt;cfset userName = "ann#chr(10)#fake entry"&gt;
+&lt;cfset safeName = reReplace(userName, "[\r\n]", " ", "all")&gt;
+&lt;cfoutput&gt;#encodeForHTML(safeName)#&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>Where the logs are</h4>
+
+<ul>
+<li><b>Adobe ColdFusion:</b> in cfusion/logs, and in the administrator under Debugging &amp; Logging.</li>
+<li><b>Lucee:</b> in the logs folder of the server or web context, and in the administrator.</li>
+<li><b>BoxLang:</b> in the logs folder of the BoxLang home, which is .boxlang in your home folder unless you changed it.</li>
+</ul>
+
+<p>
+Log files are plain text, so any program that shows text files can open them. To go through one in code, <a href="/entries/How-can-I-read-a-simple-text-file-processing-each-line-of-the-file.html">read it line by line</a>.
+</p>

@@ -8,27 +8,57 @@ categories:
 - Images
 permalink: entries/How-can-I-create-a-CAPTCHA-image-with-ColdFusion.html
 entryid: 134
+updated: December 30, 2026
+tested: Lucee 6.2, and BoxLang 1.20 with the bx-image module. Adobe ColdFusion was checked against documentation only, because its image package was not installed
 ---
 
 <h3>How can I create a CAPTCHA image with ColdFusion?</h3>
 
 <p>
-CAPTCHA images contain distorted text that is human-readable but not machine-readable.
+Use the captcha action of the image tag. It draws distorted text, which you keep in the session to compare with the answer:
 </p>
 
-<p>
-The &lt;cfimage&gt; tag allows you to create CAPTCHA images.  You can specify the text you want to distort, the height and width of the text area, font and font size, and the level of difficulty (affects readability).
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<p>
-Note: As per the ColdFusion docs, in order for the CAPTCHA image to display, the width value must be greater than: fontSize times the number of characters specified in text times 1.08.
-</p>
-
-<pre><code class="language-markup">&lt;!--- font size = 25, number of characters = 11, then required number 1.08 ---&gt;
-&lt;cfset size = 25 * 11 * 1.08/&gt;
-&lt;cfimage action=&quot;captcha&quot; fontSize=&quot;25&quot; width=&quot;#size#&quot; height=&quot;50&quot;
-text=&quot;ThisIsATest&quot; fonts=&quot;Verdana,Arial,Courier New,Courier&quot; difficulty=&quot;low&quot;&gt;
+<pre><code class="language-markup">&lt;cfset letters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"&gt;
+&lt;cfset session.captchaText = ""&gt;
+&lt;cfloop from="1" to="5" index="i"&gt;
+	&lt;cfset session.captchaText &amp;= mid(letters, randRange(1, len(letters), "SHA1PRNG"), 1)&gt;
+&lt;/cfloop&gt;
+&lt;cfimage action="captcha" text="#session.captchaText#" width="200" height="60" fontSize="28" difficulty="low"&gt;
 </code></pre>
 
+<h4>BoxLang</h4>
 
+<pre><code class="language-markup">&lt;bx:script&gt;
+	letters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+	session.captchaText = "";
+	for ( i = 1; i &lt;= 5; i++ ) {
+		session.captchaText &amp;= letters.mid( randRange( 1, letters.len(), "SHA1PRNG" ), 1 );
+	}
+	bx:image action="captcha" text=session.captchaText width="200" height="60" fontSize="28" difficulty="low";
+&lt;/bx:script&gt;
+</code></pre>
 
+<p>
+The letters leave out I, O, 0 and 1, because people mix them up. When the form comes back, compare the answer with the session and then clear it, so that each picture works only once.
+</p>
+
+<h4>Before you use one</h4>
+
+<p>
+Programs can now read most pictures like this, often better than people can. People who use a screen reader cannot get past them at all. These work better for most forms:
+</p>
+
+<ul>
+<li>a hidden field that people never see and that simple spam programs fill in</li>
+<li>a limit on how often one address can send the form</li>
+<li>a service that checks visitors, such as Cloudflare Turnstile, hCaptcha or reCAPTCHA</li>
+</ul>
+
+<h4>Engine notes</h4>
+
+<ul>
+<li><b>Adobe ColdFusion:</b> needs the image package (<code>cfpm install image</code>).</li>
+<li><b>BoxLang:</b> needs the bx-image module.</li>
+</ul>

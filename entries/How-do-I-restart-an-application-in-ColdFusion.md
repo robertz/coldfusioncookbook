@@ -7,37 +7,60 @@ categories:
 - Application Management
 permalink: entries/How-do-I-restart-an-application-in-ColdFusion.html
 entryid: 111
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I restart an application in ColdFusion?</h3>
 
 <p>
-There are a few answers to this question. ColdFusion will automatically run the onApplicationStart method the first time your application is accessed. You can run the method manually by inserting some code. The following code could be added to your onRequestStart method to allow for a URL variable to re-init the application.
+Call <code>applicationStop()</code>. It ends the application, and the next request starts it again and runs <code>onApplicationStart()</code>:
 </p>
 
-<pre><code class="language-markup">&lt;cfif structKeyExists(url, &quot;reinit&quot;)&gt;
-    &lt;cfset onApplicationStart()&gt;
-&lt;/cfif&gt;
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset applicationStop()&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:set applicationStop()&gt;
 </code></pre>
 
 <p>
-It is important to note though that this will <b>not</b> call the method in a single threaded manner. If that doesn't matter, then this provides a simple solution. 
+A common way to use it is a secret value in the address. This goes in <code>onRequestStart()</code>, and <code>application.reloadKey</code> comes from your settings:
 </p>
 
-<p>
-Another way to do this would be to set an application timeout of 0 seconds:
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<pre><code class="language-markup">&lt;cfset this.applicationtimeout = createTimeSpan(0,0,0,0)&gt;
+<pre><code class="language-markup">function onRequestStart(targetPage) {
+	if (structKeyExists(url, "reload") and url.reload eq application.reloadKey) {
+		applicationStop();
+		location(url = cgi.script_name, addToken = false);
+	}
+	return true;
+}
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">function onRequestStart( targetPage ) {
+	if ( url.keyExists( "reload" ) &amp;&amp; url.reload == application.reloadKey ) {
+		applicationStop();
+		location( url = cgi.script_name, addToken = false );
+	}
+	return true;
+}
 </code></pre>
 
 <p>
-Hit your application one more time and it will restart. You would then want to reset the timeout back to a good value.
+Do not use a simple <code>?reload=true</code>. Anybody could then restart your application again and again.
 </p>
 
 <p>
-However - in both cases, the active sessions will not be reset. 
+Older code calls <code>onApplicationStart()</code> itself. That is not the same. It runs the method while other requests are using the application variables, and variables you no longer set stay behind.
 </p>
 
-
-
+<p>
+If you use a framework, look at its own way to do this first. In ColdBox it is <code>?fwreinit=1</code> with a password.
+</p>

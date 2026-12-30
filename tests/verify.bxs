@@ -80,7 +80,16 @@ for ( built in builtFiles ) {
 }
 
 cachedQuery = "entries/How-can-ColdFusion-cache-a-database-query.html";
-contains( cachedQuery, "It was last updated on March 8, 2006." );
+
+updatedEntries = sourceEntries.filter( ( entry ) => len( entry.updated ?: "" ) );
+for ( entry in updatedEntries ) {
+	entryFile = entry.permalink.reReplace( "^/", "" );
+	contains( entryFile, "Originally published on #dateFormat( parseDateTime( entry.date ), "MMMM d, yyyy" )#." );
+	contains( entryFile, "Updated on #dateFormat( parseDateTime( entry.updated ), "MMMM d, yyyy" )#." );
+	contains( entryFile, "Tested: #entry.tested#." );
+	excludes( entryFile, "It was last updated on" );
+	contains( "sitemap.xml", "#entry.permalink#</loc>#char( 10 )##char( 9 )##char( 9 )#<lastmod>#dateFormat( parseDateTime( entry.updated ), "yyyy-MM-dd" )#</lastmod>" );
+}
 contains( cachedQuery, 'href="#pathPrefix#/category/Caching.html"' );
 contains( cachedQuery, "Jeremy Petersen" );
 
@@ -130,6 +139,7 @@ check( feedTitles == newestTitles, "Feed should have the 10 newest entries, has 
 contains( "feed.xml", '<link href="#baseUrl#/entries/' );
 contains( "feed.xml", "<name>Raymond Camden</name>" );
 excludes( "feed.xml", "raymondcamden@gmail.com" );
+excludes( "feed.xml", "&lt;a href=&quot;/" );
 
 urlCount = page( "sitemap.xml" ).listToArray( "<loc>", false, true ).len() - 1;
 // The 5 are home, categories, FAQ, submit and search.

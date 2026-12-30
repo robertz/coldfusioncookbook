@@ -7,76 +7,59 @@ categories:
 - Numbers
 permalink: entries/You-need-to-format-a-noncurrency-number-for-output.html
 entryid: 18
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>You need to format a non-currency number for output.</h3>
 
 <p>
-The decimalFormat() function is similar to the dollarFormat() function.  You pass in a number, and it will return a formatted string. However, the string will only be formatted with two decimal places and a thousandths separator.
+Use <code>numberFormat()</code> with a mask that describes the result. <code>decimalFormat()</code> is a shortcut for thousands separators and two decimal places:
 </p>
 
-<pre><code class="language-markup">&lt;cfset testNum = -537&gt;
-&lt;cfoutput&gt;#deciamalFormat(testNum)#&lt;/cfoutput&gt;
--537.00
-</code></pre>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<p>
-The numberFormat() function gives you much more control of your formatted output.  Along with passing it a number to format, you also pass in a formatting mask.  This mask can include information such as digit placeholders, commas, padding with 0?s, and many other options.  One common use for this extra formatting is to better organize display of different sized numbers.   
-</p>
-
-<p>
-Take the following example without numberFormat():
-</p>
-
-<pre><code class="language-markup">&lt;cfset testNum = -537&gt;
-&lt;cfset testNum2 = 5735&gt;
-&lt;cfset testNumTotal = testNum + testNum2&gt;
-&lt;cfoutput&gt;
-#testNum#&lt;br&gt;
-#testNum2#&lt;br&gt;
----------&lt;br&gt;
-#testNumTotal#
+<pre><code class="language-markup">&lt;cfoutput&gt;
+#numberFormat(1234567.891)#&lt;br&gt;
+#numberFormat(1234567.891, ",.00")#&lt;br&gt;
+#numberFormat(0.5, "0.000")#&lt;br&gt;
+#numberFormat(7, "000")#&lt;br&gt;
+#decimalFormat(-1537)#
 &lt;/cfoutput&gt;
 </code></pre>
 
-<p>
-Running this code produces this output:
-</p>
+<h4>BoxLang</h4>
 
-<pre><code class="language-markup">-537
-5735
----------
-5198
+<pre><code class="language-markup">&lt;bx:output&gt;
+#numberFormat( 1234567.891 )#&lt;br&gt;
+#numberFormat( 1234567.891, ",.00" )#&lt;br&gt;
+#numberFormat( 0.5, "0.000" )#&lt;br&gt;
+#numberFormat( 7, "000" )#&lt;br&gt;
+#decimalFormat( -1537 )#
+&lt;/bx:output&gt;
 </code></pre>
 
 <p>
-And with numberFormat():
+Both print:
 </p>
 
-<pre><code class="language-markup">&lt;cfset testNum = -537&gt;
-&lt;cfset testNum2 = 5735&gt;
-&lt;cfset testNumTotal = testNum + testNum2&gt;
-&lt;cfoutput&gt;
-#numberFormat(testNum,?-$_,____.__?)#&lt;br&gt;
-#numberFormat(testNum2,?-$_,____.__?)#&lt;br&gt;
-----------&lt;BR&gt;
-#numberFormat(testNumTotal,?-$_,____.__?)#
-&lt;/cfoutput&gt;
+<pre><code class="language-markup">1,234,568
+1,234,567.89
+0.500
+007
+-1,537.00
 </code></pre>
 
 <p>
-Running this code produces this output:
+Without a mask, <code>numberFormat()</code> rounds to a whole number. In a mask, a comma adds thousands separators, a 0 is a digit that is always shown, and the digits after the point set how many decimal places you get.
 </p>
-
-<pre><code class="language-markup">-$  537.00
- $5,735.00
-----------
- $5,198.00
-</code></pre>
 
 <p>
-As you can see, the output from the numberFormat() block is much easier to read.
+To line up numbers in a table, do not pad them with spaces as older code does. Use CSS: <code>text-align: right</code> with <code>font-variant-numeric: tabular-nums</code>.
 </p>
 
+<h4>Engine notes</h4>
 
-
+<ul>
+<li><b>Dollar signs in a mask:</b> a negative number comes out as -$537.00 on BoxLang and $-537.00 on Lucee. For money, see <a href="/entries/You-need-to-format-a-number-as-a-US-currency-for-output.html">how to format US currency</a>.</li>
+</ul>

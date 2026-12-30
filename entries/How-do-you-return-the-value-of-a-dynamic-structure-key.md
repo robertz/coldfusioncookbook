@@ -7,39 +7,42 @@ categories:
 - Data Structures
 permalink: entries/How-do-you-return-the-value-of-a-dynamic-structure-key.html
 entryid: 41
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do you return the value of a dynamic structure key?</h3>
 
 <p>
-If you need to return the value of a structure key where the key is dynamic, you must use bracket notation. Assume myStruct is a structure and you want to get the value of the key stored in a variable, keyname.
+Use bracket notation, with the variable that holds the key inside the brackets:
 </p>
 
-<pre><code class="language-markup">&lt;cfset keyname = &quot;foo&quot;&gt;
-&lt;cfset value = myStruct[keyname]&gt;
-</code></pre>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<p>
-If the value of mystruct.foo was "Jacob", the variable value will be "Jacob."
-</p>
-
-<p>
-Bracket notation should also be used when key names have a space or other invalid character. If myStruct have a key called "Raymond Camden", you would not be able to do this:
-</p>
-
-<pre><code class="language-markup">&lt;cfoutput&gt;
-#myStruct.raymond camden#
+<pre><code class="language-markup">&lt;cfset person = { "name": "Ann", "home town": "Paris" }&gt;
+&lt;cfset keyName = "name"&gt;
+&lt;cfoutput&gt;
+#person[keyName]#&lt;br&gt;
+#person["home town"]#
 &lt;/cfoutput&gt;
 </code></pre>
 
-<p>
-Instead, bracket notation must be used:
-</p>
+<h4>BoxLang</h4>
 
-<pre><code class="language-markup">&lt;cfoutput&gt;
-#myStruct[&quot;raymond camden&quot;]#
-&lt;/cfoutput&gt;
+<pre><code class="language-markup">&lt;bx:script&gt;
+	person  = { name : "Ann", "home town" : "Paris" };
+	keyName = "name";
+&lt;/bx:script&gt;
+&lt;bx:output&gt;
+#person[ keyName ]#&lt;br&gt;
+#person[ "home town" ]#
+&lt;/bx:output&gt;
 </code></pre>
 
+<p>
+Both print Ann and Paris. Brackets are also the only way to read a key with a space or another special character in it, as the second line shows.
+</p>
 
-
+<p>
+If the key may be missing, check it with <code>structKeyExists(person, keyName)</code> first, or give a default: <code>person[keyName] ?: "unknown"</code>.
+</p>

@@ -7,42 +7,81 @@ categories:
 - Display and Layout
 permalink: entries/How-can-I-easily-control-the-look-and-feel-of-my-site.html
 entryid: 142
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How can I easily control the look and feel of my site?</h3>
 
 <p>
-While non-ColdFusion techniques like an effective CSS file are one way to easily control layout across a site, you also want to consider using custom tags, and custom tag "wrappers" as a way to maintain a consistent look and feel across your site. Custom tags "wrappers" are simply custom tags that wrap content. As an example:
+Put the layout in one file, and wrap every page in it. A file used as a custom tag runs twice, once at the start tag and once at the end tag. This is layout.cfm, or layout.bxm in BoxLang:
 </p>
 
-<pre><code class="language-markup">&lt;cf_foo&gt;
-Stuff here
-&lt;/cf_foo&gt;
-</code></pre>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<p>
-When ColdFusion runs this file, it will execute the custom tag, foo, twice. Once before "Stuff here" and once after. You can programatically determine if foo is being run in the beginning or end of execution. This is done using the builtin thisTag scope and the executionMode value.
-</p>
-
-<pre><code class="language-markup">&lt;cfif thisTag.executionMode is &quot;start&quot;&gt;
-Code here to run in the beginning.
+<pre><code class="language-markup">&lt;cfif thisTag.executionMode eq "start"&gt;
+	&lt;cfparam name="attributes.title" default="My site"&gt;
+	&lt;!DOCTYPE html&gt;
+	&lt;html lang="en"&gt;
+	&lt;head&gt;
+		&lt;title&gt;&lt;cfoutput&gt;#encodeForHTML(attributes.title)#&lt;/cfoutput&gt;&lt;/title&gt;
+		&lt;link rel="stylesheet" href="/site.css"&gt;
+	&lt;/head&gt;
+	&lt;body&gt;
 &lt;cfelse&gt;
-Code here to run at the end.
+	&lt;footer&gt;Contact us at help@example.com&lt;/footer&gt;
+	&lt;/body&gt;
+	&lt;/html&gt;
 &lt;/cfif&gt;
 </code></pre>
 
-<p>
-This technique then is very useful for handling layout. You can easily use a layout custom tag that handles outputting a header and footer using the code above. Then wrap your pages with code like so:
-</p>
+<h4>BoxLang</h4>
 
-<pre><code class="language-markup">&lt;cf_layout&gt;
-This is my page!
-&lt;/cf_layout&gt;
+<pre><code class="language-markup">&lt;bx:if thisComponent.executionMode == "start"&gt;
+	&lt;bx:param name="attributes.title" default="My site"&gt;
+	&lt;!DOCTYPE html&gt;
+	&lt;html lang="en"&gt;
+	&lt;head&gt;
+		&lt;title&gt;&lt;bx:output&gt;#encodeForHTML( attributes.title )#&lt;/bx:output&gt;&lt;/title&gt;
+		&lt;link rel="stylesheet" href="/site.css"&gt;
+	&lt;/head&gt;
+	&lt;body&gt;
+&lt;bx:else&gt;
+	&lt;footer&gt;Contact us at help@example.com&lt;/footer&gt;
+	&lt;/body&gt;
+	&lt;/html&gt;
+&lt;/bx:if&gt;
 </code></pre>
 
 <p>
-This entry was based on a suggestion by Mat Evans.
+A page then looks like this:
 </p>
 
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
+<pre><code class="language-markup">&lt;cfmodule template="layout.cfm" title="About us"&gt;
+	&lt;p&gt;This is my page.&lt;/p&gt;
+&lt;/cfmodule&gt;
+</code></pre>
 
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:component template="layout.bxm" title="About us"&gt;
+	&lt;p&gt;This is my page.&lt;/p&gt;
+&lt;/bx:component&gt;
+</code></pre>
+
+<p>
+To change the header or footer of the whole site, you change one file. Keep colors, fonts and spacing in a style sheet.
+</p>
+
+<p>
+Frameworks such as <a href="https://coldbox.org/">ColdBox</a> have layouts built in. They are worth a look for anything larger than a few pages.
+</p>
+
+<h4>Engine notes</h4>
+
+<ul>
+<li><b>BoxLang:</b> the structure is called <code>thisComponent</code>. In CFML it is <code>thisTag</code>.</li>
+<li><b>Adobe ColdFusion and Lucee:</b> if layout.cfm is in the same folder or in a custom tag folder, you can also write <code>&lt;cf_layout title="About us"&gt;</code>.</li>
+</ul>

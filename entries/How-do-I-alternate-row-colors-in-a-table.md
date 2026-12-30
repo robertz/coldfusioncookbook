@@ -7,39 +7,67 @@ categories:
 - Display and Layout
 permalink: entries/How-do-I-alternate-row-colors-in-a-table.html
 entryid: 20
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I alternate row colors in a table?</h3>
 
 <p>
-Two functions are used in one expression which allow for a clean implementation of alternating row colors.  IIf() takes three parameters (condition,expression1,expression2) and evaluates either the first expression or the second expression depending if the current row is even or odd. DE() takes on parameter which is an expression and delays the evaluation of the expressions.
+Let the style sheet do it. You do not need any code on the server:
 </p>
 
-<p>
-The following example uses CSS to style the alternating rows of content:
-</p>
-
-<pre><code class="language-markup">&lt;cfquery name=&quot;myTest&quot; datasource=&quot;testDatasource&quot;&gt;
-	SELECT *
-	FROM table
-&lt;/cfquery&gt;
-&lt;style type=&quot;text/css&quot;&gt;
-   tr.lightrow td {
-      background-color: #FFFFFF;
-   }
-   tr.darkrow td {
-      background-color: #EFEFEF;
-   }
+<pre><code class="language-markup">&lt;style&gt;
+	.striped tr:nth-child(even) td { background-color: #efefef; }
 &lt;/style&gt;
-&lt;table&gt;
-&lt;cfoutput query=&quot;myTest&quot;&gt;
-	&lt;tr class=&quot;#iif(currentrow MOD 2,DE('lightrow'),DE('darkrow'))#&quot;&gt;
-		&lt;td&gt;1&lt;/td&gt;
-		&lt;td&gt;myField&lt;/td&gt;
-	&lt;/tr&gt;
-&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;table class="striped"&gt;
+	&lt;cfoutput query="employees"&gt;
+		&lt;tr&gt;
+			&lt;td&gt;#encodeForHTML(employees.firstName)#&lt;/td&gt;
+			&lt;td&gt;#encodeForHTML(employees.city)#&lt;/td&gt;
+		&lt;/tr&gt;
+	&lt;/cfoutput&gt;
 &lt;/table&gt;
 </code></pre>
 
+<h4>BoxLang</h4>
 
+<pre><code class="language-markup">&lt;table class="striped"&gt;
+	&lt;bx:output query="employees"&gt;
+		&lt;tr&gt;
+			&lt;td&gt;#encodeForHTML( employees.firstName )#&lt;/td&gt;
+			&lt;td&gt;#encodeForHTML( employees.city )#&lt;/td&gt;
+		&lt;/tr&gt;
+	&lt;/bx:output&gt;
+&lt;/table&gt;
+</code></pre>
 
+<p>
+In an email, where style sheets often do not work, use the row number to pick a color:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfoutput query="employees"&gt;
+	&lt;tr style="background-color: #(employees.currentRow mod 2 ? "##ffffff" : "##efefef")#"&gt;
+		&lt;td&gt;#encodeForHTML(employees.firstName)#&lt;/td&gt;
+	&lt;/tr&gt;
+&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:output query="employees"&gt;
+	&lt;tr style="background-color: #( employees.currentRow mod 2 ? "##ffffff" : "##efefef" )#"&gt;
+		&lt;td&gt;#encodeForHTML( employees.firstName )#&lt;/td&gt;
+	&lt;/tr&gt;
+&lt;/bx:output&gt;
+</code></pre>
+
+<p>
+The hash sign of the color is doubled, because a single one would start an expression.
+</p>

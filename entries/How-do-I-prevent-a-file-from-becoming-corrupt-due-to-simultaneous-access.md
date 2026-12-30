@@ -7,26 +7,50 @@ categories:
 - File and Directory Access
 permalink: entries/How-do-I-prevent-a-file-from-becoming-corrupt-due-to-simultaneous-access.html
 entryid: 47
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I prevent a file from becoming corrupt due to simultaneous access?</h3>
 
 <p>
-While working with files, it is important to lock them for single threaded access.   If you do not, it is possible that your application will try to perform simultaneous read or write operations on the file.  This could cause all kinds of undesirable results, including file corruption.  By wrapping all file access code in a &lt;cflock&gt; tag that is uniquely named for each file, you insure that your file data only be accessed by one process at a time.
+Put every piece of code that uses the file inside a lock with the same name. Only one request at a time can hold an exclusive lock, and the others wait for it:
 </p>
 
-<p>
-The following code shows a sample use of a &lt;cflock&gt; tag that could be used to protect a file transaction:
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<pre><code class="language-markup">&lt;cflock name=&quot;dataFileLock&quot; type=&quot;exclusive&quot; timeout=&quot;30&quot;&gt;
-&lt;!--- Insert file transaction ---&gt;
+<pre><code class="language-markup">&lt;cflock name="visitorCountFile" type="exclusive" timeout="10"&gt;
+	&lt;cfset countFile = expandPath("count.txt")&gt;
+	&lt;cfset visits = fileExists(countFile) ? val(fileRead(countFile)) + 1 : 1&gt;
+	&lt;cfset fileWrite(countFile, visits)&gt;
 &lt;/cflock&gt;
+&lt;cfoutput&gt;#visits gt 0#&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	lock name="visitorCountFile" type="exclusive" timeout="10" {
+		countFile = expandPath( "count.txt" );
+		visits    = fileExists( countFile ) ? val( fileRead( countFile ) ) + 1 : 1;
+		fileWrite( countFile, visits );
+	}
+	writeOutput( visits &gt; 0 );
+&lt;/bx:script&gt;
 </code></pre>
 
 <p>
-Note the name of the lock.  By setting this to something related to the particular file you will be working with, you can better insure that the next portion of code that will work with this file will use the same lock.
+Keep the reading and the writing in one lock, as here. With two separate locks, another request could change the file in between.
 </p>
 
+<p>
+The timeout is the number of seconds to wait for the lock. After that you get an error. Do as little as possible inside the lock, so that nobody waits long.
+</p>
 
+<p>
+If some code only reads the file, give that lock the type <code>readonly</code>. Several readers can then work at once, but not while somebody is writing.
+</p>
 
+<p>
+A lock only works inside one server. With several servers, or if another program uses the file too, keep the data in a database instead.
+</p>

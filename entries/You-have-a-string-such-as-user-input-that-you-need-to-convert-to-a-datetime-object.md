@@ -7,53 +7,56 @@ categories:
 - Dates/Times
 permalink: entries/You-have-a-string-such-as-user-input-that-you-need-to-convert-to-a-datetime-object.html
 entryid: 8
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>You have a string, such as user input, that you need to convert to a date/time object.</h3>
 
 <p>
-The ParseDateTime() function, and its locale specific sibling LSParseDateTime() can be used to convert an arbitrary date/time string into a date/time object.  Additionally, ParseDateTime() (but not LSParseDateTime()) can be used to convert the supplied date/time from local time to GMT (Greenwich Mean Time).  
+Use <code>parseDateTime()</code>, and tell it which format to expect. Without a format, the engine has to guess, and 05/03/2026 can mean either May 3 or 5 March.
 </p>
 
-<p>
-As developers, we don't always get to choose the format that dates and times make their way into our applications.  This is especially true for web applications that involve user input.  If you have a form that allows a user to freely input a date/time, chances are not all of those dates are going to come in the same form (unless perhaps you use JavaScript to validate the input or design your form to accept the date time values as individual form fields for each date/time part).  In any case, there will be situations where it's desirable to convert an arbitrarily formatted date/time value into a date/time object.  When this need arises, you can accomplish this using the ParseDateTime() function:
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<pre><code class="language-markup">&lt;cfoutput&gt;
-#ParseDateTime(&quot;12/31/2002&quot;)#&lt;br&gt;
-#ParseDateTime(&quot;12/31/2002 23:59:59&quot;, &quot;Standard&quot;)#
-&lt;/cfoutput&gt;
+<pre><code class="language-markup">&lt;cfset theDate = parseDateTime("05/03/2026", "dd/MM/yyyy")&gt;
+&lt;cfoutput&gt;#dateFormat(theDate, "mmmm d, yyyy")#&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:set theDate = parseDateTime( "05/03/2026", "dd/MM/yyyy" )&gt;
+&lt;bx:output&gt;#dateFormat( theDate, "MMMM d, yyyy" )#&lt;/bx:output&gt;
 </code></pre>
 
 <p>
-Results in:
+Both print March 5, 2026. The format uses Java's letters in all three engines, so months are a capital M and minutes are a small m.
 </p>
 
-<pre><code class="language-markup">{ts '2002-12-31 00:00:00'}
-{ts '2002-12-31 23:59:59'}
+<p>
+If the text does not fit the format, <code>parseDateTime()</code> throws an error. Put it in a try block when the text comes from a user:
+</p>
+
+<pre><code class="language-markup">&lt;cfset answer = "banana"&gt;
+&lt;cftry&gt;
+	&lt;cfset theDate = parseDateTime(answer, "yyyy-MM-dd")&gt;
+	&lt;cfcatch&gt;
+		Please enter a date such as 2026-03-05.
+	&lt;/cfcatch&gt;
+&lt;/cftry&gt;
 </code></pre>
 
 <p>
-The ParseDateTime() function accepts an optional parameter that allows you to specify whether the date you supplied is in "Standard" (the default) or "POP" format.  POP format is for use with date/time values associated with SMTP generated email messages.  If POP is specified, the date/time string is automatically converted to GMT time using the English (US) locale.  No conversion is performed if the conversion type is Standard:
+In a web form, <code>&lt;input type="date"&gt;</code> avoids the problem. The browser shows a date picker and always sends yyyy-MM-dd.
 </p>
 
-<pre><code class="language-markup">&lt;cfoutput&gt;
-#ParseDateTime(&quot;Tue, 31 Dec 2002 23:59:29 +0400 (EDT)&quot;, &quot;POP&quot;)#&lt;br&gt;
-#ParseDateTime(&quot;Tue, 31 Dec 2002 23:59:29 -0400&quot;, &quot;POP&quot;)#
-&lt;/cfoutput&gt;
-</code></pre>
+<h4>Engine notes</h4>
 
-<p>
-Results in:
-</p>
+<ul>
+<li><b>Without a format:</b> all three engines read 12/31/2002 the US way, and also accept 2002-12-31.</li>
+<li><b>Email dates:</b> Lucee and Adobe ColdFusion can read a date such as Tue, 31 Dec 2002 23:59:29 -0400, but Adobe ColdFusion ignores the time zone. BoxLang needs the format "EEE, dd MMM yyyy HH:mm:ss Z".</li>
+</ul>
 
-<pre><code class="language-markup">{ts '2002-12-31 19:59:29'}
-{ts '2003-01-01 03:59:29'}
-</code></pre>
-
-<p>
-LSParseDateTime() can be used to parse locale specific date strings and works in the same way as ParseDateTime() function except there is no optional parameter for handling POP dates.
-</p>
-
-
-
+<ul>
+<li><b>By locale:</b> CFML also has <code>lsParseDateTime("31/12/2002", "en_GB")</code>. BoxLang does not have it without the bx-compat-cfml module.</li>
+</ul>

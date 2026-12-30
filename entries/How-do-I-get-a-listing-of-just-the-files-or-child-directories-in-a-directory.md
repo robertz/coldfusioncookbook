@@ -7,41 +7,46 @@ categories:
 - File and Directory Access
 permalink: entries/How-do-I-get-a-listing-of-just-the-files-or-child-directories-in-a-directory.html
 entryid: 110
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I get a listing of just the files or child directories in a directory?</h3>
 
 <p>
-You can use the cfdirectory tag with the list option, and then there are 
+<code>directoryList()</code> has a type argument. Use <code>dir</code> for directories or <code>file</code> for files. Named arguments make the call easier to read:
 </p>
 
-<p>
-two ways to only display the directories.  The first option is to use 
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<p>
-&lt;cfif&gt; to filter on 'type':
-</p>
-
-<pre><code class="language-markup">&lt;cfdirectory directory=&quot;C:/Apache2/htdocs&quot; action=&quot;list&quot; name=&quot;dirResults&quot;&gt;
-&lt;cfoutput query=&quot;dirResults&quot;&gt;
-	&lt;cfif dirResults.type eq &quot;dir&quot;&gt;#dirResults.name#&lt;br /&gt;&lt;/cfif&gt;
+<pre><code class="language-markup">&lt;cfset folders = directoryList(path = expandPath("/fx"), recurse = false, listInfo = "name", type = "dir")&gt;
+&lt;cfset files = directoryList(path = expandPath("/fx"), recurse = false, listInfo = "name", type = "file")&gt;
+&lt;cfoutput&gt;
+Folders: #arrayToList(folders)#&lt;br&gt;
+Files: #arrayToList(files)#
 &lt;/cfoutput&gt;
 </code></pre>
 
-<p>
-The second option is to do a query of queries to filter the results:
-</p>
+<h4>BoxLang</h4>
 
-<pre><code class="language-markup">&lt;cfdirectory directory=&quot;C:/Apache2/htdocs&quot; action=&quot;list&quot; name=&quot;dirResults&quot;&gt;
-&lt;cfquery name=&quot;dirFilter&quot; dbtype=&quot;query&quot;&gt;
-	select name from dirResults
-	where lower(type) = 'dir'
-&lt;/cfquery&gt;
-&lt;cfoutput query=&quot;dirFilter&quot;&gt;
-	#name#&lt;br /&gt;
-&lt;/cfoutput&gt;
+<pre><code class="language-markup">&lt;bx:script&gt;
+	folders = directoryList( path = expandPath( "/fx" ), recurse = false, listInfo = "name", type = "dir" );
+	files   = directoryList( path = expandPath( "/fx" ), recurse = false, listInfo = "name", type = "file" );
+&lt;/bx:script&gt;
+&lt;bx:output&gt;
+Folders: #folders.toList()#&lt;br&gt;
+Files: #files.toList()#
+&lt;/bx:output&gt;
 </code></pre>
 
+<p>
+The tags have a type attribute that does the same:
+</p>
 
+<pre><code class="language-markup">&lt;cfdirectory action="list" directory="#expandPath("/fx")#" type="dir" name="folders"&gt;
+&lt;cfoutput query="folders"&gt;#folders.name#&lt;br&gt;&lt;/cfoutput&gt;
+</code></pre>
 
+<p>
+Older code gets the full list and filters it with a query of queries. That is no longer needed.
+</p>

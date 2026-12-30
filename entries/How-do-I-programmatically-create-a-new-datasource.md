@@ -8,63 +8,75 @@ categories:
 - Miscellaneous
 permalink: entries/How-do-I-programmatically-create-a-new-datasource.html
 entryid: 128
+updated: December 30, 2026
+tested: no. The samples need a database server and were checked against documentation only
 ---
 
 <h3>How do I programmatically create a new datasource?</h3>
 
 <p>
-The short answer is to use the Coldfusion Administrator API.
+The simplest way is to define the datasource in your application file. It travels with your code, and no administrator password is needed:
 </p>
 
-<p>
-The following is taken directly from the ColdFusion documentation:
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<p>
-You can perform most ColdFusion MX Administrator tasks programmatically using the Administrator API. The Administrator API consists of a set of ColdFusion components (CFCs) that contain methods you call to perform Administrator tasks. For example, you use the setMSQL method of datasource.cfc to add a SQL Server data source. 
-</p>
-
-<pre><code class="language-markup">&lt;cfscript&gt;
-   // Login is always required. This example uses a single line of code.
-   createObject(&quot;component&quot;,&quot;cfide.adminapi.administrator&quot;).login(&quot;admin&quot;);
-   // Instantiate the data source object.
-   myObj = createObject(&quot;component&quot;,&quot;cfide.adminapi.datasource&quot;);
-   // Required arguments for a data source.
-   stDSN = structNew();
-   stDSN.driver = &quot;MSSQLServer&quot;;
-   stDSN.name=&quot;northwind_MSSQL&quot;;
-   stDSN.host = &quot;10.1.147.73&quot;;
-   stDSN.port = &quot;1433&quot;;
-   stDSN.database = &quot;northwind&quot;;
-   stDSN.username = &quot;sa&quot;;
-   // Optional and advanced arguments.
-   stDSN.login_timeout = &quot;29&quot;;
-   stDSN.timeout = &quot;23&quot;;
-   stDSN.interval = 6;
-   stDSN.buffer = &quot;64000&quot;;
-   stDSN.blob_buffer = &quot;64000&quot;;
-   stDSN.setStringParameterAsUnicode = &quot;false&quot;;
-   stDSN.description = &quot;Northwind SQL Server&quot;;
-   stDSN.pooling = true;
-   stDSN.maxpooledstatements = 999;
-   stDSN.enableMaxConnections = &quot;true&quot;;
-   stDSN.maxConnections = &quot;299&quot;;
-   stDSN.enable_clob = true;
-   stDSN.enable_blob = true;
-   stDSN.disable = false;
-   stDSN.storedProc = true;
-   stDSN.alter = false;
-   stDSN.grant = true;
-   stDSN.select = true;
-   stDSN.update = true;
-   stDSN.create = true;
-   stDSN.delete = true;
-   stDSN.drop = false;
-   stDSN.revoke = false;
-   //Create a DSN.
-   myObj.setMSSQL(argumentCollection=stDSN);
-&lt;/cfscript&gt;
+<pre><code class="language-markup">component {
+	this.name = "store";
+	this.datasources["store"] = {
+		driver: "MSSQLServer",
+		host: "dbserver",
+		port: 1433,
+		database: "store",
+		username: "webuser",
+		password: server.system.environment.STORE_DB_PASSWORD
+	};
+	this.datasource = "store";
+}
 </code></pre>
 
+<p>
+This is the Adobe ColdFusion form, in Application.cfc. Lucee uses a Java class and a connection string instead:
+</p>
 
+<pre><code class="language-markup">	this.datasources["store"] = {
+		class: "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+		connectionString: "jdbc:sqlserver://dbserver:1433;databaseName=store",
+		username: "webuser",
+		password: server.system.environment.STORE_DB_PASSWORD
+	};
+</code></pre>
 
+<h4>BoxLang</h4>
+
+<p>
+In Application.bx:
+</p>
+
+<pre><code class="language-markup">class {
+	this.name = "store";
+	this.datasources[ "store" ] = {
+		driver   : "mssql",
+		host     : "dbserver",
+		port     : 1433,
+		database : "store",
+		username : "webuser",
+		password : getSystemSetting( "STORE_DB_PASSWORD" )
+	};
+	this.datasource = "store";
+}
+</code></pre>
+
+<p>
+Keep the password out of the code, as these samples do by reading it from an environment variable. Use a database account that can only do what the application needs, not sa.
+</p>
+
+<p>
+To create a datasource for the whole server in Adobe ColdFusion, use its Administrator API, the component CFIDE.adminapi.datasource, which needs the administrator password. For repeatable servers, <a href="https://cfconfig.ortusbooks.com/">CFConfig</a> can write the settings of all three engines from one JSON file.
+</p>
+
+<h4>Engine notes</h4>
+
+<ul>
+<li><b>Lucee:</b> its administrator shows the code to copy into Application.cfc when you save a datasource.</li>
+<li><b>BoxLang:</b> install the module for your database first, such as bx-mssql or bx-mysql.</li>
+</ul>

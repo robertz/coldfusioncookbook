@@ -24,7 +24,7 @@ excludeFromCollections: true
 		<link href="#xmlFormat( entry.absoluteUrl )#" rel="alternate" type="text/html"/>
 		<id>#xmlFormat( entry.absoluteUrl )#</id>
 		<updated>#atomDate( entry.date )#</updated>
-		<content type="html">#xmlFormat( entry.content )#</content>
+		<content type="html">#xmlFormat( linkEntries( entry.content, absUrl( '/' ) ) )#</content>
 	</entry>
 	</bx:loop>
 </feed>

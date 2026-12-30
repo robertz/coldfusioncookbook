@@ -37,6 +37,10 @@ function closeCodeTags( required string html ) {
 	return reReplace( html, "(<code[^>]*>[^<]*)</pre>", "\1</code></pre>", "all" );
 }
 
+function linkEntries( required string html, required string root ) {
+	return replace( html, '<a href="/entries/', '<a href="' & root & 'entries/', "all" );
+}
+
 function plainText( required string html ) {
 	return htmlParse( html ).text();
 }
