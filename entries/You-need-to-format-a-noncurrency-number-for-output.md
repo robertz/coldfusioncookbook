@@ -1,9 +1,10 @@
 ---
 title: You need to format a non-currency number for output.
-published: January 9, 2006
+date: January 9, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Numbers
+categories:
+- Numbers
 permalink: entries/You-need-to-format-a-noncurrency-number-for-output.html
 entryid: 18
 ---

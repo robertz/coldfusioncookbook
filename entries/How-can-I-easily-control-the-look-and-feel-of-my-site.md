@@ -1,9 +1,10 @@
 ---
 title: How can I easily control the look and feel of my site?
-published: July 3, 2008
+date: July 3, 2008
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: Display and Layout
+categories:
+- Display and Layout
 permalink: entries/How-can-I-easily-control-the-look-and-feel-of-my-site.html
 entryid: 142
 ---

@@ -1,9 +1,10 @@
 ---
 title: How can I prevent SQL injection attacks?
-published: January 19, 2006
+date: January 19, 2006
 author: James Holmes
 authorwebsite: http://jr-holmes.coldfusionjournal.com/
-categories: Database / SQL
+categories:
+- Database / SQL
 permalink: entries/How-can-I-prevent-SQL-injection-attacks.html
 entryid: 36
 ---

@@ -1,9 +1,10 @@
 ---
 title: How do I get the primary key of a record added to the database?
-published: July 15, 2008
+date: July 15, 2008
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: Database / SQL
+categories:
+- Database / SQL
 permalink: entries/How-do-I-get-the-primary-key-of-a-record-added-to-the-database.html
 entryid: 146
 ---

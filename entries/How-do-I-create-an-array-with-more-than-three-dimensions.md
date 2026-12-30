@@ -1,9 +1,10 @@
 ---
 title: How do I create an array with more than three dimensions?
-published: May 15, 2006
+date: May 15, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Data Structures
+categories:
+- Data Structures
 permalink: entries/How-do-I-create-an-array-with-more-than-three-dimensions.html
 entryid: 89
 ---

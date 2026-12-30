@@ -1,9 +1,10 @@
 ---
 title: How do I monitor a file directory for added/deleted/ changed files?
-published: July 21, 2008
+date: July 21, 2008
 author: Stefan le Roux
 authorwebsite: http://www.coldfury.us
-categories: File and Directory Access
+categories:
+- File and Directory Access
 permalink: entries/How-do-I-monitor-a-file-directory-for-addeddeleted-changed-files.html
 entryid: 150
 ---

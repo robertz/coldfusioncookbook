@@ -1,0 +1,149 @@
+testsDir = getDirectoryFromPath( getCurrentTemplatePath() );
+siteDir = getCanonicalPath( testsDir & "../_site" ).reReplace( "/$", "" );
+baseUrl = jsonDeserialize( fileRead( testsDir & "../ssg-config.json" ) ).baseUrl.reReplace( "/$", "" );
+pathPrefix = baseUrl.reReplace( "^https?://[^/]+", "" );
+failures = [];
+
+function check( required boolean passed, required string message ) {
+	if ( !passed ) {
+		failures.append( message );
+	}
+}
+
+function page( required string path ) {
+	var fullPath = siteDir & "/" & path;
+	return fileExists( fullPath ) ? fileRead( fullPath, "utf-8" ) : "";
+}
+
+function contains( required string path, required string text ) {
+	check( page( path ).find( text ) > 0, "#path# should contain #text#" );
+}
+
+function excludes( required string path, required string text ) {
+	check( page( path ).len() > 0 && !page( path ).findNoCase( text ), "#path# should exist and not contain #text#" );
+}
+
+function mainColumn( required string path ) {
+	var html = page( path );
+	return htmlParse( html.len() ? html : "<html></html>" ).select( "##main" );
+}
+
+function linkTexts( required string path, required string hrefPrefix ) {
+	return mainColumn( path )
+		.select( "a[href^='" & pathPrefix & hrefPrefix & "']" )
+		.eachText()
+		.toArray();
+}
+
+function readEntry( required string fullPath ) {
+	var frontMatter = fileRead( fullPath, "utf-8" ).listToArray( "---", false, true )[ 1 ];
+	return yamlDeserialize( frontMatter );
+}
+
+function titles( required array entries ) {
+	return entries.map( ( entry ) => entry.title );
+}
+
+sourceEntries = directoryList( testsDir & "../entries", false, "path", "*.md" )
+	.map( readEntry )
+	.filter( ( entry ) => ( entry.published ?: true ) && parseDateTime( entry.date ) <= now() );
+newestTitles = titles(
+	sourceEntries
+		.map( ( entry ) => entry )
+		.sort( ( a, b ) => {
+			var byDate = dateCompare( parseDateTime( b.date ), parseDateTime( a.date ) );
+			return byDate != 0 ? byDate : compareNoCase( a.title, b.title );
+		} )
+).slice( 1, 10 ).toList( "|" );
+stringsTitles = titles( sourceEntries.filter( ( entry ) => entry.categories.contains( "Strings" ) ) )
+	.sort( "textnocase" )
+	.toList( "|" );
+categoryCount = directoryList( testsDir & "../category", false, "name", "*.md" ).len();
+
+builtFiles = directoryList( siteDir, true, "path", "", "", "file" )
+	.map( ( fullPath ) => fullPath.replace( siteDir & "/", "" ) );
+
+// find() on the listing, not fileExists(): macOS would accept the wrong letter case.
+expectedFiles = fileRead( testsDir & "expected-urls.txt" ).listToArray( char( 10 ) );
+for ( expected in expectedFiles ) {
+	check( builtFiles.find( expected ) > 0, "missing #expected#" );
+}
+
+removedServices = [ "googlesyndication", "google-analytics", "disqus.com", "algolia" ];
+for ( built in builtFiles ) {
+	if ( !reFindNoCase( "\.(html|xml|json|txt|js)$", built ) ) {
+		continue;
+	}
+	for ( service in removedServices ) {
+		check( !page( built ).findNoCase( service ), "#built# mentions #service#" );
+	}
+}
+
+cachedQuery = "entries/How-can-ColdFusion-cache-a-database-query.html";
+contains( cachedQuery, "It was last updated on March 8, 2006." );
+contains( cachedQuery, 'href="#pathPrefix#/category/Caching.html"' );
+contains( cachedQuery, "Jeremy Petersen" );
+
+noAuthorSite = "entries/How-do-I-alternate-row-colors-in-a-table.html";
+contains( noAuthorSite, "This question was written by Cory Toth<br/>" );
+excludes( noAuthorSite, 'href=""' );
+
+contains( "entries/How-can-I-clear-the-cache-of-a-recordset-created-with-ltcfquerygt.html", "<title>How can I clear the cache of a recordset created with &lt;cfquery&gt;?</title>" );
+contains( "category/Caching.html", "created with &lt;cfquery&gt;" );
+contains( "category/Dates-Times.html", "<h2>Dates/Times</h2>" );
+
+stringsLinks = linkTexts( "category/Strings.html", "/entries/" ).toList( "|" );
+check( stringsLinks == stringsTitles, "Strings should list its entries by title, lists #stringsLinks#" );
+
+check( linkTexts( "categories/index.html", "/category/" ).len() == categoryCount, "Categories page should link to #categoryCount# categories" );
+contains( "category/index.html", "/categories/" );
+
+contains( "index.html", "<b>#sourceEntries.len()#</b>" );
+recentLinks = linkTexts( "index.html", "/entries/" ).toList( "|" );
+check( recentLinks == newestTitles, "Home should list the 10 newest entries, lists #recentLinks#" );
+
+excludes( "faq/index.html", "http://www.coldfusioncookbook.com/submit" );
+check( linkTexts( "faq/index.html", "/submit/" ).len() == 2, "FAQ should link to the submit page twice" );
+
+contains( "submit/index.html", "https://github.com/robertz/coldfusioncookbook" );
+contains( "submit/index.html", "<li>date:" );
+excludes( "submit/index.html", "Disqus" );
+excludes( "submit/index.html", "published:" );
+
+contains( "404.html", "Page not found" );
+
+for ( xmlFile in [ "feed.xml", "sitemap.xml" ] ) {
+	try {
+		xmlParse( page( xmlFile ) );
+	} catch ( any e ) {
+		check( false, "#xmlFile# is not valid XML: #e.message#" );
+	}
+}
+feedTitles = htmlParse( page( "feed.xml" ).len() ? page( "feed.xml" ) : "<html></html>" ).select( "entry > title" ).eachText().toArray().toList( "|" );
+check( feedTitles == newestTitles, "Feed should have the 10 newest entries, has #feedTitles#" );
+contains( "feed.xml", '<link href="#baseUrl#/entries/' );
+contains( "feed.xml", "<name>Raymond Camden</name>" );
+excludes( "feed.xml", "raymondcamden@gmail.com" );
+
+urlCount = page( "sitemap.xml" ).listToArray( "<loc>", false, true ).len() - 1;
+// The 5 are home, categories, FAQ, submit and search.
+pageCount = sourceEntries.len() + categoryCount + 5;
+check( urlCount == pageCount, "Sitemap should list #pageCount# pages, lists #urlCount#" );
+contains( "robots.txt", "Sitemap: #baseUrl#/sitemap.xml" );
+check( page( "llms.txt" ).left( 21 ) == char( 35 ) & " ColdFusion Cookbook", "llms.txt should start with the site title" );
+
+indexJson = page( "search-index.json" );
+searchRows = indexJson.len() ? jsonDeserialize( indexJson ) : [];
+check( searchRows.len() == sourceEntries.len(), "Search index should have #sourceEntries.len()# records, has #searchRows.len()#" );
+check( searchRows.every( ( row ) => row.title.len() && row.url.len() && row.text.len() && isArray( row.categories ) ), "Search index has incomplete records" );
+check( searchRows.some( ( row ) => row.text.find( "<cfquery" ) > 0 ), "Search index should hold decoded code samples" );
+check( !indexJson.find( "&lt;" ), "Search index should not hold encoded tags" );
+contains( "search/index.html", "/js/search.js" );
+
+for ( failure in failures ) {
+	println( "FAIL: " & failure );
+}
+if ( failures.len() ) {
+	throw( type = "cookbook.VerifyFailed", message = "#failures.len()# check(s) failed" );
+}
+println( "All checks passed" );

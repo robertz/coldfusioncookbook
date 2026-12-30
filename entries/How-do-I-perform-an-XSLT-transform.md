@@ -1,9 +1,10 @@
 ---
 title: How do I perform an XSLT transform?
-published: June 13, 2006
+date: June 13, 2006
 author: Bif
 authorwebsite: http://www.biff.org
-categories: XML
+categories:
+- XML
 permalink: entries/How-do-I-perform-an-XSLT-transform.html
 entryid: 102
 ---

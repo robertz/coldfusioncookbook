@@ -1,9 +1,10 @@
 ---
 title: How can I use session variables to determine the date of a user's last visit?
-published: June 30, 2006
+date: June 30, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Application Management
+categories:
+- Application Management
 permalink: entries/How-can-I-use-session-variables-to-determine-the-date-of-a-users-last-visit.html
 entryid: 96
 ---

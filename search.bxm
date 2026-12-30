@@ -1,0 +1,15 @@
+<!---
+title: Search
+description: Search for content here!
+--->
+<h3>Search</h3>
+
+<bx:output>
+<p>
+<input type="search" id="searchField" data-index="#relUrl( '/search-index.json' )#"> <input type="button" id="searchButton" value="Search">
+</p>
+
+<div id="resultsDiv"></div>
+
+<script src="#assetUrl( '/js/search.js' )#"></script>
+</bx:output>

@@ -1,9 +1,10 @@
 ---
 title: How do I alternate row colors in a table?
-published: January 9, 2006
+date: January 9, 2006
 author: Cory Toth
 authorwebsite: 
-categories: Display and Layout
+categories:
+- Display and Layout
 permalink: entries/How-do-I-alternate-row-colors-in-a-table.html
 entryid: 20
 ---

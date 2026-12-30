@@ -1,9 +1,10 @@
 ---
 title: How do I sort a 2 dimensional array?
-published: May 8, 2006
+date: May 8, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Data Structures
+categories:
+- Data Structures
 permalink: entries/How-do-I-sort-a--dimensional-array.html
 entryid: 87
 ---

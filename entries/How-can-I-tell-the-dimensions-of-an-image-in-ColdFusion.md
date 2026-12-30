@@ -1,9 +1,10 @@
 ---
 title: How can I tell the dimensions of an image in ColdFusion?
-published: December 26, 2006
+date: December 26, 2006
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: Miscellaneous
+categories:
+- Miscellaneous
 permalink: entries/How-can-I-tell-the-dimensions-of-an-image-in-ColdFusion.html
 entryid: 123
 ---

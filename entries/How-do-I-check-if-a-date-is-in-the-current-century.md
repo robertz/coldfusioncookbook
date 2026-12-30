@@ -1,9 +1,10 @@
 ---
 title: How do I check if a date is in the current century?
-published: May 29, 2008
+date: May 29, 2008
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: Dates/Times
+categories:
+- Dates/Times
 permalink: entries/How-do-I-check-if-a-date-is-in-the-current-century.html
 entryid: 139
 ---

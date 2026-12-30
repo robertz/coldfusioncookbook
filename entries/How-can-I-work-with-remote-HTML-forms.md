@@ -1,9 +1,10 @@
 ---
 title: How can I work with remote HTML forms?
-published: February 1, 2006
+date: February 1, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Forms
+categories:
+- Forms
 permalink: entries/How-can-I-work-with-remote-HTML-forms.html
 entryid: 48
 ---

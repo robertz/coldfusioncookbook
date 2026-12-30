@@ -1,9 +1,10 @@
 ---
 title: How can I limit the size of a file when uploading with cffile?
-published: January 30, 2006
+date: January 30, 2006
 author: Stan Winchester
 authorwebsite: http://www.aftershockweb.com/
-categories: File and Directory Access
+categories:
+- File and Directory Access
 permalink: entries/How-can-I-limit-the-size-of-a-file-when-uploading-with-cffile.html
 entryid: 46
 ---

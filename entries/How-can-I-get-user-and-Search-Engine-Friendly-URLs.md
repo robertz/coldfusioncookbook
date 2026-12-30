@@ -1,9 +1,10 @@
 ---
 title: How can I get user and Search Engine Friendly URLs?
-published: July 6, 2006
+date: July 6, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Miscellaneous
+categories:
+- Miscellaneous
 permalink: entries/How-can-I-get-user-and-Search-Engine-Friendly-URLs.html
 entryid: 104
 ---

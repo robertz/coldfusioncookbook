@@ -1,9 +1,10 @@
 ---
 title: How do you stop users from clicking the submit button more than once?
-published: January 11, 2006
+date: January 11, 2006
 author: Larry C. Lyons
 authorwebsite: http://www.lyonsmorris.com/lyons/
-categories: Forms
+categories:
+- Forms
 permalink: entries/How-do-you-stop-users-from-clicking-the-submit-button-more-than-once.html
 entryid: 25
 ---

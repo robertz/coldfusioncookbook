@@ -1,8 +1,7 @@
----
-layout: main
+<!---
 title: FAQ
-headertext: Have a question? Check here for the most frequently asked questions about the cookbook.
----
+description: "Have a question? Check here for the most frequently asked questions about the cookbook."
+--->
 
 <h3>Questions</h3>
 <p>
@@ -30,14 +29,14 @@ This site was written to support ColdFusion 10, the latest version of the produc
 <p>
 <h3>Can I submit content?</h3>
 <p>
-Yes! Please go to our <a href="http://www.coldfusioncookbook.com/submit.html">submit</a> page. Your submission will be checked sometime soon after your submission. It will most likely be edited. You will be credited for your submission. In general - problems and answers should be very atomic. This would be a bad entry: How do I build a CMS? This too: What is "good" ColdFusion coding? These are good entries: How do I display the current time? How do I prevent forms from being submitted twice?
+Yes! Please go to our <a href="<bx:output>#relUrl( '/submit/' )#</bx:output>">submit</a> page. Your submission will be checked sometime soon after your submission. It will most likely be edited. You will be credited for your submission. In general - problems and answers should be very atomic. This would be a bad entry: How do I build a CMS? This too: What is "good" ColdFusion coding? These are good entries: How do I display the current time? How do I prevent forms from being submitted twice?
 </p>
 
 <a name="3"></a>
 <p>
 <h3>Can I submit just a question?</h3>
 <p>
-Yes! Please go to our <a href="http://www.coldfusioncookbook.com/submit">submit</a> page. You 
+Yes! Please go to our <a href="<bx:output>#relUrl( '/submit/' )#</bx:output>">submit</a> page. You 
 do not need to submit an answer. If we feel your question is appropriate, we will try to answer it
 as soon as possible. In this case, the writer of the answer will be credited for the entry.
 </p>

@@ -1,9 +1,10 @@
 ---
 title: How can ColdFusion cache a database query?
-published: March 8, 2006
+date: March 8, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Caching
+categories:
+- Caching
 permalink: entries/How-can-ColdFusion-cache-a-database-query.html
 entryid: 71
 ---

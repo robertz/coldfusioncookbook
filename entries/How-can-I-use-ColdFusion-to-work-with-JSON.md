@@ -1,9 +1,11 @@
 ---
 title: How can I use ColdFusion to work with JSON?
-published: July 1, 2008
+date: July 1, 2008
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: Strings,JavaScript
+categories:
+- Strings
+- JavaScript
 permalink: entries/How-can-I-use-ColdFusion-to-work-with-JSON.html
 entryid: 140
 ---

@@ -1,9 +1,10 @@
 ---
 title: How can I make a form submit to itself without hardcoding the file name?
-published: January 9, 2006
+date: January 9, 2006
 author: Ben Forta
 authorwebsite: http://www.forta.com
-categories: Forms
+categories:
+- Forms
 permalink: entries/How-can-I-make-a-form-submit-to-itself-without-hardcoding-the-file-name.html
 entryid: 22
 ---

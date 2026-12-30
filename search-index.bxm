@@ -1,0 +1,16 @@
+<!---
+layout: none
+permalink: /search-index.json
+excludeFromCollections: true
+--->
+<bx:script>
+	rows = collections.post.map( ( entry ) => {
+		return {
+			"title": entry.title,
+			"url": entry.permalink,
+			"categories": entryCategories( entry ),
+			"text": plainText( entry.content )
+		};
+	} );
+</bx:script>
+<bx:output>#jsonSerialize( rows )#</bx:output>

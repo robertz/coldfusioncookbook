@@ -1,9 +1,10 @@
 ---
 title: How can I create page navigation that dynamically highlights the current page?
-published: November 24, 2006
+date: November 24, 2006
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: Miscellaneous
+categories:
+- Miscellaneous
 permalink: entries/How-can-I-create-page-navigation-that-dynamically-highlights-the-current-page.html
 entryid: 120
 ---

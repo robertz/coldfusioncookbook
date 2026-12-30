@@ -1,9 +1,10 @@
 ---
 title: How do I re-sort a query?
-published: March 23, 2006
+date: March 23, 2006
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: Queries
+categories:
+- Queries
 permalink: entries/How-do-I-resort-a-query.html
 entryid: 75
 ---

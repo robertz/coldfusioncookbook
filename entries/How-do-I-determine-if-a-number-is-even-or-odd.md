@@ -1,9 +1,10 @@
 ---
 title: How do I determine if a number is even or odd?
-published: February 3, 2006
+date: February 3, 2006
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: Numbers
+categories:
+- Numbers
 permalink: entries/How-do-I-determine-if-a-number-is-even-or-odd.html
 entryid: 53
 ---

@@ -1,9 +1,10 @@
 ---
 title: How do I format an Active Directory Timestamp?
-published: July 12, 2006
+date: July 12, 2006
 author: Tariq Ahmed
 authorwebsite: http://www.cflex.net/
-categories: Dates/Times
+categories:
+- Dates/Times
 permalink: entries/How-do-I-format-an-Active-Directory-Timestamp.html
 entryid: 105
 ---

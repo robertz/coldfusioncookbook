@@ -1,0 +1,17 @@
+<!---
+title: Categories
+description: The following page lists the categories of questions here at the ColdFusion Cookbook. Use this to begin your search...
+permalink: /categories/
+redirectFrom: /category/
+--->
+<bx:script>
+	categoryDocs = sortByTitle( collections.category );
+</bx:script>
+<bx:output>
+<bx:loop array="#categoryDocs#" item="category">
+	<h3><a href="#category.permalink#">#htmlEditFormat( category.title )#</a></h3>
+	<p>
+		#htmlEditFormat( category.description )#
+	</p>
+</bx:loop>
+</bx:output>

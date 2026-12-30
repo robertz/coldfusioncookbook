@@ -1,9 +1,10 @@
 ---
 title: How do I convert a list of files into links?
-published: January 21, 2007
+date: January 21, 2007
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: File and Directory Access
+categories:
+- File and Directory Access
 permalink: entries/How-do-I-convert-a-list-of-files-into-links.html
 entryid: 126
 ---

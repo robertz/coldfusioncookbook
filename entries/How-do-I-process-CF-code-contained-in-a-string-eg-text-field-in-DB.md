@@ -1,9 +1,11 @@
 ---
 title: How do I process CF code contained in a string (eg. text field in DB)?
-published: May 31, 2006
+date: May 31, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Caching,Miscellaneous
+categories:
+- Caching
+- Miscellaneous
 permalink: entries/How-do-I-process-CF-code-contained-in-a-string-eg-text-field-in-DB.html
 entryid: 94
 ---

@@ -1,9 +1,10 @@
 ---
 title: How do I sort a single dimension array?
-published: May 8, 2006
+date: May 8, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Data Structures
+categories:
+- Data Structures
 permalink: entries/How-do-I-sort-a-single-dimension-array.html
 entryid: 86
 ---

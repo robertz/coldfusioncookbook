@@ -1,9 +1,10 @@
 ---
 title: How can I detect if the browser accepts cookies?
-published: May 22, 2006
+date: May 22, 2006
 author: Massimo Foti
 authorwebsite: http://www.massimocorner.com
-categories: Application Management
+categories:
+- Application Management
 permalink: entries/How-can-I-detect-if-the-browser-accepts-cookies.html
 entryid: 91
 ---

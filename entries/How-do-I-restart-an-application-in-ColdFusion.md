@@ -1,9 +1,10 @@
 ---
 title: How do I restart an application in ColdFusion?
-published: September 15, 2006
+date: September 15, 2006
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: Application Management
+categories:
+- Application Management
 permalink: entries/How-do-I-restart-an-application-in-ColdFusion.html
 entryid: 111
 ---

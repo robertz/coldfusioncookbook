@@ -1,9 +1,11 @@
 ---
 title: How do you highlight searched words in results?
-published: June 30, 2006
+date: June 30, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Strings,Full-Text Searching
+categories:
+- Strings
+- Full-Text Searching
 permalink: entries/How-do-you-highlight-searched-words-in-results.html
 entryid: 92
 ---

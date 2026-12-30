@@ -1,9 +1,10 @@
 ---
 title: How can an Application.cfc's extend to other Application.cfc's?
-published: October 19, 2006
+date: October 19, 2006
 author: Sean Corfield
 authorwebsite: http://corfield.org/
-categories: Application Management
+categories:
+- Application Management
 permalink: entries/How-can-an-Applicationcfcs-extend-to-other-Applicationcfcs.html
 entryid: 116
 ---

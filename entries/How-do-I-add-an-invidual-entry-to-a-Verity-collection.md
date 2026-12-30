@@ -1,9 +1,10 @@
 ---
 title: How do I add an invidual entry to a Verity collection?
-published: April 18, 2006
+date: April 18, 2006
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: Full-Text Searching
+categories:
+- Full-Text Searching
 permalink: entries/How-do-I-add-an-invidual-entry-to-a-Verity-collection.html
 entryid: 84
 ---

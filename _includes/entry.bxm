@@ -1,0 +1,22 @@
+<bx:output>#prc.content#
+
+<p>
+This question was written by <bx:if len( prc.authorwebsite ?: "" )><a href="#htmlEditFormat( prc.authorwebsite )#">#htmlEditFormat( prc.author )#</a><bx:else>#htmlEditFormat( prc.author )#</bx:if><br/>
+It was last updated on #dateFormat( prc.date, "MMMM d, yyyy" )#.
+</p>
+
+<h3>Categories</h3>
+<p>
+<bx:loop array="#entryCategories( prc )#" item="term">
+	<a href="#categoryUrl( term, collections.category, prc.inFile )#">#htmlEditFormat( term )#</a><br/>
+</bx:loop>
+</p>
+
+<p>
+<bx:if !prc.previous.isEmpty()>
+	<a href="#prc.previous.permalink#">&larr; #htmlEditFormat( prc.previous.title )#</a><br/>
+</bx:if>
+<bx:if !prc.next.isEmpty()>
+	<a href="#prc.next.permalink#">#htmlEditFormat( prc.next.title )# &rarr;</a>
+</bx:if>
+</p></bx:output>

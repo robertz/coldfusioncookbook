@@ -1,9 +1,10 @@
 ---
 title: How do I perform trigonometric calculations?
-published: January 24, 2006
+date: January 24, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Numbers
+categories:
+- Numbers
 permalink: entries/How-do-I-perform-trigonometric-calculations.html
 entryid: 37
 ---

@@ -1,9 +1,10 @@
 ---
 title: Is it possible to connect to an Access database on another server?
-published: June 19, 2007
+date: June 19, 2007
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Database / SQL
+categories:
+- Database / SQL
 permalink: entries/Is-it-possible-to-connect-to-an-Access-database-on-another-server.html
 entryid: 131
 ---

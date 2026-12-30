@@ -1,9 +1,10 @@
 ---
 title: How can I cache the results of a block of ColdFusion code?
-published: February 8, 2006
+date: February 8, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Caching
+categories:
+- Caching
 permalink: entries/How-can-I-cache-the-results-of-a-block-of-ColdFusion-code.html
 entryid: 55
 ---

@@ -1,9 +1,10 @@
 ---
 title: How can I tell if a user has JavaScript enabled?
-published: June 13, 2006
+date: June 13, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: JavaScript
+categories:
+- JavaScript
 permalink: entries/How-can-I-tell-if-a-user-has-JavaScript-enabled.html
 entryid: 99
 ---

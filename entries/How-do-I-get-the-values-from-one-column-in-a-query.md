@@ -1,9 +1,10 @@
 ---
 title: How do I get the values from one column in a query?
-published: March 23, 2006
+date: March 23, 2006
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: Queries
+categories:
+- Queries
 permalink: entries/How-do-I-get-the-values-from-one-column-in-a-query.html
 entryid: 76
 ---

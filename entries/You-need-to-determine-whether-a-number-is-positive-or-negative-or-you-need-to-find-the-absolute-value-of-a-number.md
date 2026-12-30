@@ -1,9 +1,10 @@
 ---
 title: You need to determine whether a number is positive or negative, or you need to find the absolute value of a number.
-published: January 9, 2006
+date: January 9, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Numbers
+categories:
+- Numbers
 permalink: entries/You-need-to-determine-whether-a-number-is-positive-or-negative-or-you-need-to-find-the-absolute-value-of-a-number.html
 entryid: 16
 ---

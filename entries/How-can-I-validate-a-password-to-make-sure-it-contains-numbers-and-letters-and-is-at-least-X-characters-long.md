@@ -1,9 +1,11 @@
 ---
 title: How can I validate a password to make sure it contains numbers and letters and is at least X characters long?
-published: October 19, 2006
+date: October 19, 2006
 author: Christopher Legge
 authorwebsite: 
-categories: Forms,Strings
+categories:
+- Forms
+- Strings
 permalink: entries/How-can-I-validate-a-password-to-make-sure-it-contains-numbers-and-letters-and-is-at-least-X-characters-long.html
 entryid: 115
 ---

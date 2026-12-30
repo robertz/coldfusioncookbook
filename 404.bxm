@@ -1,0 +1,7 @@
+<!---
+title: Page not found
+description: The page you asked for is not here.
+--->
+<bx:output>
+<p>Try the <a href="#relUrl( '/categories/' )#">categories</a> or <a href="#relUrl( '/search/' )#">search</a> for what you need.</p>
+</bx:output>

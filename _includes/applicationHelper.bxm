@@ -1,0 +1,38 @@
+<bx:script>
+function entryCategories( required struct entry ) {
+	if ( !isArray( entry.categories ?: "" ) ) {
+		throw( type = "cookbook.InvalidCategories", message = "#entry.inFile#: categories must be a YAML list, with each category on its own line starting with ""- """ );
+	}
+	return entry.categories;
+}
+
+function categoryUrl( required string term, required array categoryDocs, required string entryFile ) {
+	for ( var category in categoryDocs ) {
+		if ( category.title == term ) {
+			return category.permalink;
+		}
+	}
+	throw( type = "cookbook.UnknownCategory", message = "#entryFile#: unknown category [#term#]" );
+}
+
+// map() copies the array, because sort() would reorder the shared collection.
+function sortByTitle( required array docs ) {
+	return docs.map( ( doc ) => doc ).sort( ( a, b ) => compareNoCase( a.title, b.title ) );
+}
+
+function newestEntries( required array docs, required numeric count ) {
+	var sorted = docs.map( ( doc ) => doc ).sort( ( a, b ) => {
+		var byDate = dateCompare( b.date, a.date );
+		return byDate != 0 ? byDate : compareNoCase( a.title, b.title );
+	} );
+	return sorted.slice( 1, min( count, sorted.len() ) );
+}
+
+function atomDate( required date value ) {
+	return dateTimeFormat( value, "yyyy-MM-dd'T'HH:mm:ssXXX" );
+}
+
+function plainText( required string html ) {
+	return htmlParse( html ).text();
+}
+</bx:script>

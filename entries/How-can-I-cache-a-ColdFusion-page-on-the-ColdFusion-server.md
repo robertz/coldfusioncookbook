@@ -1,9 +1,10 @@
 ---
 title: How can I cache a ColdFusion page on the ColdFusion server?
-published: March 2, 2006
+date: March 2, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Caching
+categories:
+- Caching
 permalink: entries/How-can-I-cache-a-ColdFusion-page-on-the-ColdFusion-server.html
 entryid: 65
 ---

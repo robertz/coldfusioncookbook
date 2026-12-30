@@ -1,9 +1,10 @@
 ---
 title: How do I get a random image from a directory?
-published: July 10, 2008
+date: July 10, 2008
 author: John Whish
 authorwebsite: http://www.aliaspooryorik.com/blog/
-categories: Images
+categories:
+- Images
 permalink: entries/How-do-I-get-a-random-image-from-a-directory.html
 entryid: 145
 ---

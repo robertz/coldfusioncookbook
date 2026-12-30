@@ -1,9 +1,10 @@
 ---
 title: How can I read a simple text file, processing each line of the file?
-published: July 1, 2008
+date: July 1, 2008
 author: Hal Helms
 authorwebsite: http://halhelms.com/
-categories: File and Directory Access
+categories:
+- File and Directory Access
 permalink: entries/How-can-I-read-a-simple-text-file-processing-each-line-of-the-file.html
 entryid: 60
 ---

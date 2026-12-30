@@ -1,9 +1,10 @@
 ---
 title: How do you force an application to use SSL?
-published: January 27, 2006
+date: January 27, 2006
 author: Terrence Ryan
 authorwebsite: http://www.numtopia.com/terry
-categories: Security
+categories:
+- Security
 permalink: entries/How-do-you-force-an-application-to-use-SSL.html
 entryid: 45
 ---

@@ -1,9 +1,10 @@
 ---
 title: How do I remove repeated values from a list?
-published: December 12, 2006
+date: December 12, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Lists
+categories:
+- Lists
 permalink: entries/How-do-I-remove-repeated-values-from-a-list.html
 entryid: 121
 ---

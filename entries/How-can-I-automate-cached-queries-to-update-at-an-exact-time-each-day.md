@@ -1,9 +1,10 @@
 ---
 title: How can I automate cached queries to update at an exact time each day?
-published: March 15, 2006
+date: March 15, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Caching
+categories:
+- Caching
 permalink: entries/How-can-I-automate-cached-queries-to-update-at-an-exact-time-each-day.html
 entryid: 73
 ---

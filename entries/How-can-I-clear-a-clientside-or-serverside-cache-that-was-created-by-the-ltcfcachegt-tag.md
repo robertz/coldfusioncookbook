@@ -1,9 +1,10 @@
 ---
 title: How can I clear a client-side or server-side cache that was created by the <cfcache> tag?
-published: March 7, 2006
+date: March 7, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Caching
+categories:
+- Caching
 permalink: entries/How-can-I-clear-a-clientside-or-serverside-cache-that-was-created-by-the-ltcfcachegt-tag.html
 entryid: 70
 ---

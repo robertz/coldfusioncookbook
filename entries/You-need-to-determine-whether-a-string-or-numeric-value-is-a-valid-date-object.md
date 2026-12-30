@@ -1,9 +1,10 @@
 ---
 title: You need to determine whether a string or numeric value is a valid date object.
-published: January 5, 2006
+date: January 5, 2006
 author: Rob Brooks-Bilson
 authorwebsite: http://www.brooks-bilson.com/blogs/rob/
-categories: Dates/Times
+categories:
+- Dates/Times
 permalink: entries/You-need-to-determine-whether-a-string-or-numeric-value-is-a-valid-date-object.html
 entryid: 4
 ---

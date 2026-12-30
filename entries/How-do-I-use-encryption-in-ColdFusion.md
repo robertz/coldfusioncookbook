@@ -1,9 +1,10 @@
 ---
 title: How do I use encryption in ColdFusion?
-published: August 6, 2007
+date: August 6, 2007
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: Security
+categories:
+- Security
 permalink: entries/How-do-I-use-encryption-in-ColdFusion.html
 entryid: 132
 ---

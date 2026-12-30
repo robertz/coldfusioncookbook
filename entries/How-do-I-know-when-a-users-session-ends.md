@@ -1,9 +1,10 @@
 ---
 title: How do I know when a user's session ends?
-published: January 16, 2006
+date: January 16, 2006
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: Application Management
+categories:
+- Application Management
 permalink: entries/How-do-I-know-when-a-users-session-ends.html
 entryid: 30
 ---

@@ -1,0 +1,13 @@
+{
+	"outputDir": "_site",
+	"baseUrl": "https://www.coldfusioncookbook.com/",
+	"passthru": [ "stylesheets", "images", "js" ],
+	"ignore": [ "docs", "tests" ],
+	"taxonomies": [ "categories" ],
+	"permalinks": { "category": "/:dir/:name.html" },
+	"site": {
+		"title": "ColdFusion Cookbook",
+		"description": "A resource for ColdFusion developers",
+		"author": "Raymond Camden"
+	}
+}

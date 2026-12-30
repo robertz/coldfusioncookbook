@@ -1,9 +1,10 @@
 ---
 title: How do you return the value of a dynamic structure key?
-published: January 25, 2006
+date: January 25, 2006
 author: Ben Forta
 authorwebsite: http://www.forta.com
-categories: Data Structures
+categories:
+- Data Structures
 permalink: entries/How-do-you-return-the-value-of-a-dynamic-structure-key.html
 entryid: 41
 ---

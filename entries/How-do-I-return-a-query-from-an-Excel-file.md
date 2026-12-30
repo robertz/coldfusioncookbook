@@ -1,9 +1,11 @@
 ---
 title: How do I return a query from an Excel file?
-published: February 9, 2007
+date: February 9, 2007
 author: Kyle Hayes
 authorwebsite: http://www.kylehayes.info/
-categories: Database / SQL,File and Directory Access
+categories:
+- Database / SQL
+- File and Directory Access
 permalink: entries/How-do-I-return-a-query-from-an-Excel-file.html
 entryid: 114
 ---

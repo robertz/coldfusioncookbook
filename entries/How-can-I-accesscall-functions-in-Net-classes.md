@@ -1,9 +1,10 @@
 ---
 title: How can I access/call functions in .Net classes?
-published: December 19, 2007
+date: December 19, 2007
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Miscellaneous
+categories:
+- Miscellaneous
 permalink: entries/How-can-I-accesscall-functions-in-Net-classes.html
 entryid: 138
 ---

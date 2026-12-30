@@ -1,9 +1,10 @@
 ---
 title: How do I display query results in an N-column table layout?
-published: February 22, 2006
+date: February 22, 2006
 author: Erik Goodlad
 authorwebsite: http://www.errorik.com/
-categories: Display and Layout
+categories:
+- Display and Layout
 permalink: entries/How-do-I-display-query-results-in-an-Ncolumn-table-layout.html
 entryid: 62
 ---

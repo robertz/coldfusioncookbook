@@ -1,9 +1,10 @@
 ---
 title: How do I get the directory for the current template?
-published: January 26, 2006
+date: January 26, 2006
 author: Stan Winchester
 authorwebsite: http://www.aftershockweb.com/
-categories: File and Directory Access
+categories:
+- File and Directory Access
 permalink: entries/How-do-I-get-the-directory-for-the-current-template.html
 entryid: 42
 ---

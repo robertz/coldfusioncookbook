@@ -1,9 +1,10 @@
 ---
 title: How do I create a vCard/ vCalender link and have it download to MS Outlook?
-published: June 2, 2006
+date: June 2, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Miscellaneous
+categories:
+- Miscellaneous
 permalink: entries/How-do-I-create-a-vCard-vCalender-link-and-have-it-download-to-MS-Outlook.html
 entryid: 95
 ---

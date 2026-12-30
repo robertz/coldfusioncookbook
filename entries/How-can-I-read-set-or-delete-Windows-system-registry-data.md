@@ -1,9 +1,10 @@
 ---
 title: How can I read, set, or delete Windows system registry data?
-published: February 2, 2006
+date: February 2, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: File and Directory Access
+categories:
+- File and Directory Access
 permalink: entries/How-can-I-read-set-or-delete-Windows-system-registry-data.html
 entryid: 52
 ---
