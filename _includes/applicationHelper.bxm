@@ -32,6 +32,11 @@ function atomDate( required date value ) {
 	return dateTimeFormat( value, "yyyy-MM-dd'T'HH:mm:ssXXX" );
 }
 
+// A few old entries never close <code>, which turns the rest of the page into code.
+function closeCodeTags( required string html ) {
+	return reReplace( html, "(<code[^>]*>[^<]*)</pre>", "\1</code></pre>", "all" );
+}
+
 function plainText( required string html ) {
 	return htmlParse( html ).text();
 }

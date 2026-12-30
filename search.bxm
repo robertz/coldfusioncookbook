@@ -2,14 +2,14 @@
 title: Search
 description: Search for content here!
 --->
-<h3>Search</h3>
-
 <bx:output>
-<p>
-<input type="search" id="searchField" data-index="#relUrl( '/search-index.json' )#"> <input type="button" id="searchButton" value="Search">
-</p>
+<div class="search-form" role="search">
+	<label class="visually-hidden" for="searchField">Search the cookbook</label>
+	<input type="search" id="searchField" data-index="#relUrl( '/search-index.json' )#">
+	<button type="button" id="searchButton">Search</button>
+</div>
 
-<div id="resultsDiv"></div>
+<div id="resultsDiv" aria-live="polite"></div>
 
 <script src="#assetUrl( '/js/search.js' )#"></script>
 </bx:output>

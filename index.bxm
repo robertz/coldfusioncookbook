@@ -21,9 +21,9 @@ There are currently <b>#collections.post.len()#</b> entries released!
 
 <h3>Recent Entries</h3>
 
-<p>
+<ul class="entry-list">
 <bx:loop array="#recentEntries#" item="entry">
-	<a href="#entry.permalink#">#htmlEditFormat( entry.title )#</a><br/>
+	<li><a href="#entry.permalink#">#htmlEditFormat( entry.title )#</a> <time datetime="#dateFormat( entry.date, 'yyyy-MM-dd' )#">#dateFormat( entry.date, "MMM yyyy" )#</time></li>
 </bx:loop>
-</p>
+</ul>
 </bx:output>

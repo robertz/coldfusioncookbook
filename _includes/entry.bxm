@@ -1,22 +1,26 @@
-<bx:output>#prc.content#
+<bx:output><article>
+#closeCodeTags( prc.content )#
+</article>
 
+<div class="entry-meta">
 <p>
 This question was written by <bx:if len( prc.authorwebsite ?: "" )><a href="#htmlEditFormat( prc.authorwebsite )#">#htmlEditFormat( prc.author )#</a><bx:else>#htmlEditFormat( prc.author )#</bx:if><br/>
 It was last updated on #dateFormat( prc.date, "MMMM d, yyyy" )#.
 </p>
 
 <h3>Categories</h3>
-<p>
+<ul class="chips">
 <bx:loop array="#entryCategories( prc )#" item="term">
-	<a href="#categoryUrl( term, collections.category, prc.inFile )#">#htmlEditFormat( term )#</a><br/>
+	<li><a href="#categoryUrl( term, collections.category, prc.inFile )#">#htmlEditFormat( term )#</a></li>
 </bx:loop>
-</p>
+</ul>
 
-<p>
+<nav class="pager" aria-label="More entries">
 <bx:if !prc.previous.isEmpty()>
-	<a href="#prc.previous.permalink#">&larr; #htmlEditFormat( prc.previous.title )#</a><br/>
+	<a href="#prc.previous.permalink#"><span>&larr; Older</span>#htmlEditFormat( prc.previous.title )#</a>
 </bx:if>
 <bx:if !prc.next.isEmpty()>
-	<a href="#prc.next.permalink#">#htmlEditFormat( prc.next.title )# &rarr;</a>
+	<a class="newer" href="#prc.next.permalink#"><span>Newer &rarr;</span>#htmlEditFormat( prc.next.title )#</a>
 </bx:if>
-</p></bx:output>
+</nav>
+</div></bx:output>

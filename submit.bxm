@@ -7,15 +7,15 @@ description: "Help the cookbook grow! Please use the form below to submit your q
 
 <p>
 Please follow the following guidelines when submitting your entry:
-<ul>
-<li>The topic should be very simple and direct. It should cover one topic only. 
-<li>Your code should use latest ColdFusion functionality whenever possible.
-<li>For blocks of code, surround them with &lt;code&gt; and &lt;/code&gt; tags.
-<li>Tags should include a &lt; and &gt; and be in camel case. Example: &lt;cfdirectory newDirectory="...." &gt;)
-<li>Functions should also be in camel case and should include (). Example: result = fileExists(...)
-<li>Yes, some entries here do not follow the standard. We will fix it... soon.
-</ul>
 </p>
+<ul>
+<li>The topic should be very simple and direct. It should cover one topic only.</li>
+<li>Your code should use latest ColdFusion functionality whenever possible.</li>
+<li>For blocks of code, surround them with &lt;code&gt; and &lt;/code&gt; tags.</li>
+<li>Tags should include a &lt; and &gt; and be in camel case. Example: &lt;cfdirectory newDirectory="...." &gt;)</li>
+<li>Functions should also be in camel case and should include (). Example: result = fileExists(...)</li>
+<li>Yes, some entries here do not follow the standard. We will fix it... soon.</li>
+</ul>
 
 <p>
 To submit new content, file a PR against the repository at <a href="https://github.com/robertz/coldfusioncookbook">https://github.com/robertz/coldfusioncookbook</a>. Entries are in Markdown
@@ -23,13 +23,13 @@ and have the following items in the front matter:
 </p>
 
 <ul>
-<li>title: The title of your entry</li>
-<li>date: The current date in the form, "October 19, 2021"</li>
-<li>author: Your name</li> 
-<li>authorwebsite: URL for your homepage/blog/etc</li>
-<li>categories: A YAML list of one or more existing <a href="<bx:output>#relUrl( '/categories/' )#</bx:output>">category</a> titles, one per line, each starting with "- "</li>
-<li>permalink: Of the form: entries/"file safe version of the title".html</li>
-<li>entryid: A unique ID. Use the file name from the permalink</li>
+<li><code>title</code>: The title of your entry</li>
+<li><code>date</code>: The current date in the form, "October 19, 2021"</li>
+<li><code>author</code>: Your name</li> 
+<li><code>authorwebsite</code>: URL for your homepage/blog/etc</li>
+<li><code>categories</code>: A YAML list of one or more existing <a href="<bx:output>#relUrl( '/categories/' )#</bx:output>">category</a> titles, one per line, each starting with "- "</li>
+<li><code>permalink</code>: Of the form: entries/"file safe version of the title".html</li>
+<li><code>entryid</code>: A unique ID. Use the file name from the permalink</li>
 </ul>
 
 <p>
