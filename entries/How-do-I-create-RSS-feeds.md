@@ -8,7 +8,7 @@ categories:
 permalink: entries/How-do-I-create-RSS-feeds.html
 entryid: 155
 updated: December 30, 2026
-tested: XML samples on Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20, and cffeed on Lucee. The Adobe ColdFusion and BoxLang feed add-ons were checked against documentation only
+tested: XML samples on Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20, and cffeed on Adobe ColdFusion 2023 and Lucee 6.2. The BoxLang feed module was checked against documentation only
 ---
 
 <h3>How do I create RSS feeds?</h3>

@@ -9,7 +9,7 @@ categories:
 permalink: entries/How-can-I-store-an-image-in-a-database.html
 entryid: 144
 updated: December 30, 2026
-tested: not run against a database server. The samples follow each engine's documentation
+tested: the CFML sample ran on Adobe ColdFusion 2023 with a Derby database. The BoxLang sample was checked against documentation only
 ---
 
 <h3>How can I store an image in a database?</h3>

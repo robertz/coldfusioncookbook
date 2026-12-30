@@ -8,7 +8,7 @@ categories:
 permalink: entries/How-can-I-automate-cached-queries-to-update-at-an-exact-time-each-day.html
 entryid: 73
 updated: December 30, 2026
-tested: the BoxLang scheduler ran on BoxLang 1.20. The scheduled task for Adobe ColdFusion and Lucee was checked against documentation only
+tested: the scheduled task ran on Lucee 6.2, and the BoxLang scheduler on BoxLang 1.20. Adobe ColdFusion 2023 created and started the task, but its security rules blocked the local address of the test
 ---
 
 <h3>How can I automate cached queries to update at an exact time each day?</h3>
@@ -87,3 +87,9 @@ The time is that of the server, which may not be your own time zone.
 <p>
 Protect the page of the task, so that not everybody can call it. Allow only the address of the server, or ask for a secret value.
 </p>
+
+<h4>Engine notes</h4>
+
+<ul>
+<li><b>Adobe ColdFusion:</b> <code>&lt;cfschedule&gt;</code> needs the scheduler package (<code>cfpm install scheduler</code>). An updated ColdFusion 2023 can refuse to call an address on your own network. The reason is then in scheduler.log. Add the address to <code>this.security.outboundNetwork.allowList</code> in Application.cfc, or to security-settings.json.</li>
+</ul>

@@ -9,7 +9,7 @@ categories:
 permalink: entries/How-can-I-create-a-CAPTCHA-image-with-ColdFusion.html
 entryid: 134
 updated: December 30, 2026
-tested: Lucee 6.2, and BoxLang 1.20 with the bx-image module. Adobe ColdFusion was checked against documentation only, because its image package was not installed
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20, with the image add-ons of Adobe ColdFusion and BoxLang
 ---
 
 <h3>How can I create a CAPTCHA image with ColdFusion?</h3>

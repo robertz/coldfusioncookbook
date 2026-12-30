@@ -8,7 +8,7 @@ categories:
 permalink: entries/How-can-I-clear-a-clientside-or-serverside-cache-that-was-created-by-the-ltcfcachegt-tag.html
 entryid: 70
 updated: December 30, 2026
-tested: the flush action ran on Lucee 6.2 and BoxLang 1.20. Adobe ColdFusion was checked against documentation only, because its caching package was not installed
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How can I clear a client-side or server-side cache that was created by the &lt;cfcache&gt; tag?</h3>
@@ -35,7 +35,7 @@ The next visitor makes the engine build the page again.
 In CFML you can limit it to some pages with <code>expireURL</code>. The star stands for any text:
 </p>
 
-<pre><code class="language-markup">&lt;cfcache action="flush" expireURL="*recipe.cfm?id=5*"&gt;
+<pre><code class="language-markup">&lt;cfcache action="flush" expireURL="*recipe.cfm*"&gt;
 </code></pre>
 
 <p>
@@ -57,5 +57,7 @@ You cannot clear that from the server. The browser does not ask you again until 
 <h4>Engine notes</h4>
 
 <ul>
-<li><b>Adobe ColdFusion:</b> needs the caching package (<code>cfpm install caching</code>).</li>
+<li><b>Adobe ColdFusion:</b> needs the caching package (<code>cfpm install caching</code>). The plain flush does not remove a copy that was stored with a <code>key</code>. Name the key for that, as in <code>&lt;cfcache action="flush" key="recipe5"&gt;</code>.</li>
+<li><b>Lucee:</b> a flush with a <code>key</code> removed every stored page in our test, and not only that one. <code>expireURL</code> does not find copies that were stored with a key.</li>
+<li><b>BoxLang:</b> 1.20 ignores the pattern in <code>expireURL</code> and removes everything.</li>
 </ul>

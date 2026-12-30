@@ -8,7 +8,7 @@ categories:
 permalink: entries/How-do-I-get-the-primary-key-of-a-record-added-to-the-database.html
 entryid: 146
 updated: December 30, 2026
-tested: no. The samples need a database server and were checked against documentation only
+tested: the CFML sample ran on Adobe ColdFusion 2023 with a Derby database. The others were checked against documentation only, or did not return a key with Derby
 ---
 
 <h3>How do I get the primary key of a record added to the database?</h3>
