@@ -113,6 +113,14 @@ check( urlCount == 176, "Sitemap should list 176 pages, lists #urlCount#" );
 contains( "robots.txt", "Sitemap: https://www.coldfusioncookbook.com/sitemap.xml" );
 check( page( "llms.txt" ).left( 21 ) == char( 35 ) & " ColdFusion Cookbook", "llms.txt should start with the site title" );
 
+indexJson = page( "search-index.json" );
+searchRows = indexJson.len() ? jsonDeserialize( indexJson ) : [];
+check( searchRows.len() == 151, "Search index should have 151 records, has #searchRows.len()#" );
+check( searchRows.every( ( row ) => row.title.len() && row.url.len() && row.text.len() && isArray( row.categories ) ), "Search index has incomplete records" );
+check( searchRows.some( ( row ) => row.text.find( "<cfquery" ) > 0 ), "Search index should hold decoded code samples" );
+check( !indexJson.find( "&lt;" ), "Search index should not hold encoded tags" );
+contains( "search/index.html", "/js/search.js" );
+
 for ( failure in failures ) {
 	println( "FAIL: " & failure );
 }
