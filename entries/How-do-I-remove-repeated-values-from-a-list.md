@@ -44,5 +44,9 @@ apples,oranges,bananas
 </code></pre>
 
 <p>
+Older code often uses the function <code>ListDeleteDuplicates()</code> from cflib.org, which the first version of this entry showed. It gives the same result as the first line. You can replace it with the built-in function.
+</p>
+
+<p>
 The first copy of each value is kept, and the order does not change.
 </p>

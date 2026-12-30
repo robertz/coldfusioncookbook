@@ -8,7 +8,7 @@ categories:
 permalink: entries/How-can-I-generate-static-HTML-from-a-dynamic-ColdFusion-page.html
 entryid: 56
 updated: December 30, 2026
-tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20. The publish option of the scheduled task was checked against documentation only
 ---
 
 <h3>How can I generate static HTML from a dynamic ColdFusion page?</h3>
@@ -69,6 +69,14 @@ If the page already exists, you do not have to change it. Ask for it over HTTP a
 
 <p>
 The check of the status matters. Without it, an error page could replace your good copy.
+</p>
+
+<p>
+Links such as <code>images/logo.png</code> only work if you save the file in the same folder as the original page. Otherwise use links that start with a slash.
+</p>
+
+<p>
+In Adobe ColdFusion and Lucee, a scheduled task can also save the page without any code of yours. Set <code>publish="true"</code> with <code>path</code> and <code>file</code> in <code>&lt;cfschedule&gt;</code>. The <code>resolveURL</code> option then turns the links into full addresses. The sample above does the same job on every engine, and it lets you check the status first.
 </p>
 
 <p>

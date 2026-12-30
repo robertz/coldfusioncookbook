@@ -48,6 +48,10 @@ You need the second request. The server only sees a cookie when the browser send
 </p>
 
 <p>
+The first version of this entry used <code>getPageContext().forward()</code> to avoid the redirect. That cannot work, because a forward stays on the server. The browser gets no chance to send the cookie back.
+</p>
+
+<p>
 If you only want to show a message, one line of JavaScript is enough and saves the redirect:
 </p>
 

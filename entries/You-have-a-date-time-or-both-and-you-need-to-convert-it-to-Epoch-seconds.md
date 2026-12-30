@@ -37,6 +37,34 @@ Epoch seconds, also called Unix time, count the seconds since midnight UTC on Ja
 The date is read in the time zone of the server. On a server in New York, both print 1041379200.
 </p>
 
+<h4>A date that is already in UTC</h4>
+
+<p>
+If the year, month, day and time are in UTC, do not use the sample above. It would read them in the time zone of the server. Say that they are UTC:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset instant = createObject("java", "java.time.Instant")&gt;
+&lt;cfset epochSeconds = instant.parse("2026-07-01T12:00:00Z").getEpochSecond()&gt;
+&lt;cfoutput&gt;#epochSeconds#&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	theDate      = createDateTime( 2026, 7, 1, 12, 0, 0, 0, "UTC" );
+	epochSeconds = int( theDate.getTime() / 1000 );
+	writeOutput( epochSeconds );
+&lt;/bx:script&gt;
+</code></pre>
+
+<p>
+Both print 1782907200 on every server. If you have a date object in CFML, make the text with <code>dateFormat(theDate, "yyyy-mm-dd") &amp; "T" &amp; timeFormat(theDate, "HH:mm:ss") &amp; "Z"</code>.
+</p>
+
+<h4>Good to know</h4>
+
 <p>
 For the current time, <code>int(getTickCount() / 1000)</code> is shorter.
 </p>

@@ -36,6 +36,17 @@ The name does not change while the server runs, so read it once in <code>onAppli
 </p>
 
 <p>
+If you run several instances of Adobe ColdFusion on one machine, this gives the name of the instance, such as cfusion:
+</p>
+
+<pre><code class="language-markup">&lt;cfoutput&gt;#getFileFromPath(server.coldfusion.rootDir)#&lt;/cfoutput&gt;
+</code></pre>
+
+<p>
+Older code used the Java class <code>jrunx.kernel.JRun</code> for that. ColdFusion has not contained it since version 10, so the code gives an error.
+</p>
+
+<p>
 In a container the name is only a random ID.
 </p>
 

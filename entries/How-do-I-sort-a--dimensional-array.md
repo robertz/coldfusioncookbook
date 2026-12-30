@@ -52,5 +52,15 @@ foo bike
 </code></pre>
 
 <p>
+<code>arraySort()</code> changes the array itself. If you still need the old order, sort a copy that you made with <code>duplicate(rows)</code>.
+</p>
+
+<p>
 To sort by the second column, compare <code>a[2]</code> with <code>b[2]</code>. For numbers, subtract one from the other. The same approach sorts an array of structures: compare <code>a.name</code> with <code>b.name</code>.
+</p>
+
+<h4>Older ways</h4>
+
+<p>
+Before <code>arraySort()</code> accepted a function, there were two ways to do this. You could copy the array into a query and sort that with a query of queries, or use the function <code>ArraySort2D()</code> by Robert West from <a href="https://cflib.org">cflib.org</a>. Both still work, but they need more code.
 </p>

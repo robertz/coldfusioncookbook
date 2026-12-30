@@ -39,6 +39,10 @@ Read the names of the files, then print a link for each. The folder must be one 
 </code></pre>
 
 <p>
+The list only contains PDF files. For every file, use <code>"*"</code> in place of <code>"*.pdf"</code>. Be careful with that, because it can show files that you did not mean to publish.
+</p>
+
+<p>
 The name is encoded in the link, because a file name can contain spaces and characters such as # or ?. A space must become %20 in a path, not a plus sign.
 </p>
 

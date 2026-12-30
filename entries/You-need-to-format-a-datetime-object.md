@@ -53,6 +53,10 @@ Thursday, March 5, 2026
 2026-03-05 21:07:09
 </code></pre>
 
+<p>
+Without a mask, <code>dateFormat(theDate)</code> gives 05-Mar-26 and <code>timeFormat(theDate)</code> gives 09:07 PM on all three engines.
+</p>
+
 <h4>Common masks</h4>
 
 <table>
@@ -62,10 +66,11 @@ Thursday, March 5, 2026
 <tr><td>Month: 3, 03, Mar, March</td><td><code>m</code>, <code>mm</code>, <code>mmm</code>, <code>mmmm</code></td><td><code>M</code>, <code>MM</code>, <code>MMM</code>, <code>MMMM</code></td></tr>
 <tr><td>Year: 26, 2026</td><td><code>yy</code>, <code>yyyy</code></td><td><code>yy</code>, <code>yyyy</code></td></tr>
 <tr><td>Hour, 12-hour clock: 9, 09</td><td><code>h</code>, <code>hh</code></td><td><code>h</code>, <code>hh</code></td></tr>
-<tr><td>Hour, 24-hour clock: 21</td><td><code>HH</code></td><td><code>HH</code></td></tr>
-<tr><td>Minutes: 07</td><td><code>mm</code> in <code>timeFormat()</code>, <code>nn</code> in <code>dateTimeFormat()</code></td><td><code>mm</code></td></tr>
-<tr><td>Seconds: 09</td><td><code>ss</code></td><td><code>ss</code></td></tr>
+<tr><td>Hour, 24-hour clock: 9, 09</td><td><code>H</code>, <code>HH</code></td><td><code>H</code>, <code>HH</code></td></tr>
+<tr><td>Minutes: 7, 07</td><td><code>m</code>, <code>mm</code> in <code>timeFormat()</code>, and <code>n</code>, <code>nn</code> in <code>dateTimeFormat()</code></td><td><code>m</code>, <code>mm</code></td></tr>
+<tr><td>Seconds: 9, 09</td><td><code>s</code>, <code>ss</code></td><td><code>s</code>, <code>ss</code></td></tr>
 <tr><td>AM or PM</td><td><code>tt</code></td><td><code>a</code></td></tr>
+<tr><td>A or P</td><td><code>t</code></td><td>none</td></tr>
 <tr><td>A standard format</td><td><code>short</code>, <code>medium</code>, <code>long</code>, <code>full</code></td><td><code>short</code>, <code>medium</code>, <code>long</code>, <code>full</code></td></tr>
 </table>
 

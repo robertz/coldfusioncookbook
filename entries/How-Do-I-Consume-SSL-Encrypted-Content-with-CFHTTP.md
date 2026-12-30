@@ -41,6 +41,10 @@ Copy the block from BEGIN CERTIFICATE to END CERTIFICATE into a file called serv
 </p>
 
 <p>
+Without OpenSSL, you can use a browser. Open the site, click the icon to the left of the address and look for the certificate. Its Details tab has a button to export or copy it to a file. Safari has no such button, but you can drag the picture of the certificate to a folder. Keytool can read .pem, .cer, .crt and .der files.
+</p>
+
+<p>
 Then import it with keytool, which comes with Java:
 </p>
 

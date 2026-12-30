@@ -43,6 +43,10 @@ Check the size of the request before you save the file. <code>cgi.content_length
 </code></pre>
 
 <p>
+With <code>makeUnique</code>, a second file with the same name gets a new name. Use <code>overwrite</code> if it should replace the first one, as in earlier versions of this entry. To allow GIF files too, add <code>image/gif</code> to the list.
+</p>
+
+<p>
 By the time your page runs, the server has already received the whole file and put it in a temporary folder. This check keeps a large file out of your application, but it does not save the bandwidth.
 </p>
 

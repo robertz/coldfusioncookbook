@@ -46,6 +46,14 @@ The page that receives it moves the file to a folder of yours:
 <code>nameConflict</code> says what to do if the name is taken. <code>makeUnique</code> picks another name, and <code>upload.serverFile</code> tells you which. The original name is in <code>upload.clientFile</code>.
 </p>
 
+<p>
+With <code>overwrite</code>, a second file with the same name replaces the first, as in the first version of this entry. That lets one visitor replace the file of another, so only use it if you choose the names yourself.
+</p>
+
+<p>
+The sample only takes JPEG and PNG pictures. For other files, change the list in both places, for example to <code>application/pdf</code>.
+</p>
+
 <h4>Keep it safe</h4>
 
 <p>

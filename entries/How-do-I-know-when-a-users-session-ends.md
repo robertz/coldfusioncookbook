@@ -46,6 +46,10 @@ Add an <code>onSessionEnd()</code> method to Application.cfc, or Application.bx 
 </code></pre>
 
 <p>
+The check for <code>userID</code> skips visitors who never logged in. Put your own variable there, or leave the check out to write a line for every session, as the first version of this entry did.
+</p>
+
+<p>
 There is no request and no visitor at that moment. You cannot use the session and application scopes directly, only the two arguments, and nothing you print is shown to anybody.
 </p>
 

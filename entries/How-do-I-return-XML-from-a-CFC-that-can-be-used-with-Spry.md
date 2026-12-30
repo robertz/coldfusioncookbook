@@ -64,12 +64,17 @@ Some other program may still want it. Set the content type and return a string i
 
 <pre><code class="language-markup">component {
 	remote string function listXML() returnFormat="plain" output="false" {
+		var teams = queryNew("team,mascot", "varchar,varchar", [
+			["Boston", "Red Sox"],
+			["Toronto", "Blue Jays"]
+		]);
+		var result = "&lt;baseball&gt;";
 		cfheader(name = "Content-Type", value = "application/xml; charset=utf-8");
-		var result = "&lt;teams&gt;";
-		for (var name in ["Boston", "Toronto"]) {
-			result &amp;= "&lt;team&gt;#encodeForXML(name)#&lt;/team&gt;";
+		for (var row in teams) {
+			result &amp;= "&lt;teams&gt;&lt;team&gt;#encodeForXML(row.team)#&lt;/team&gt;";
+			result &amp;= "&lt;mascot&gt;#encodeForXML(row.mascot)#&lt;/mascot&gt;&lt;/teams&gt;";
 		}
-		return result &amp; "&lt;/teams&gt;";
+		return result &amp; "&lt;/baseball&gt;";
 	}
 }
 </code></pre>
@@ -78,15 +83,24 @@ Some other program may still want it. Set the content type and return a string i
 
 <pre><code class="language-markup">class {
 	remote string function listXML() returnFormat="plain" output="false" {
+		var teams = queryNew( "team,mascot", "varchar,varchar", [
+			[ "Boston", "Red Sox" ],
+			[ "Toronto", "Blue Jays" ]
+		] );
+		var result = "&lt;baseball&gt;";
 		bx:content type="application/xml; charset=utf-8";
-		var result = "&lt;teams&gt;";
-		for ( var name in [ "Boston", "Toronto" ] ) {
-			result &amp;= "&lt;team&gt;#xmlFormat( name )#&lt;/team&gt;";
+		for ( var row in teams ) {
+			result &amp;= "&lt;teams&gt;&lt;team&gt;#xmlFormat( row.team )#&lt;/team&gt;";
+			result &amp;= "&lt;mascot&gt;#xmlFormat( row.mascot )#&lt;/mascot&gt;&lt;/teams&gt;";
 		}
-		return result &amp; "&lt;/teams&gt;";
+		return result &amp; "&lt;/baseball&gt;";
 	}
 }
 </code></pre>
+
+<p>
+The result has the same structure as in the first version of this entry, so older code that reads it still works. In real code, the query comes from your database.
+</p>
 
 <p>
 Encode every value, as here. A name with an ampersand would otherwise make the XML invalid.

@@ -79,6 +79,16 @@ Do not call the session variable <code>lastVisit</code>. Lucee and BoxLang alrea
 The sample shows the date on which the last visit started. It works per browser, and visitors can change or delete the cookie, so do not use it for anything important.
 </p>
 
+<h4>Other ways</h4>
+
 <p>
-If people log in, add a column such as <code>lastLogin</code> to your table of users. Read it when they log in, and then update it.
+The first version of this entry set the date in <code>onRequestStart()</code>. That replaces it on every request, so you only ever see the time of the current visit.
+</p>
+
+<p>
+In CFML, the client scope keeps <code>client.lastVisit</code> for you if you set <code>this.clientManagement = true</code>. It only suits you if you already use that scope.
+</p>
+
+<p>
+If people log in, add a column such as <code>lastLogin</code> to your table of users. Read it when they log in, and then update it. This is safer than saving the date in <code>onSessionEnd()</code>, which does not run if the server stops.
 </p>

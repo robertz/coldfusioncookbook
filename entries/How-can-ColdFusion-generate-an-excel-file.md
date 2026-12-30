@@ -8,7 +8,7 @@ categories:
 permalink: entries/How-can-ColdFusion-generate-an-excel-file.html
 entryid: 107
 updated: December 30, 2026
-tested: CSV samples on Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20. The spreadsheet samples were checked against documentation only
+tested: CSV samples on Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20, and the first spreadsheet sample on Adobe ColdFusion 2023. The BoxLang spreadsheet sample was checked against documentation only
 ---
 
 <h3>How can ColdFusion generate an excel file?</h3>
@@ -69,8 +69,15 @@ Adobe ColdFusion has spreadsheet functions:
 <pre><code class="language-markup">&lt;cfset sheet = spreadsheetNew(&quot;Sales&quot;, true)&gt;
 &lt;cfset spreadsheetAddRow(sheet, &quot;Month,Quantity,Sales&quot;)&gt;
 &lt;cfset spreadsheetAddRows(sheet, report)&gt;
+&lt;cfset spreadsheetAddRow(sheet, &quot;Total&quot;)&gt;
+&lt;cfset spreadsheetSetCellFormula(sheet, &quot;SUM(B2:B3)&quot;, 4, 2)&gt;
+&lt;cfset spreadsheetSetCellFormula(sheet, &quot;SUM(C2:C3)&quot;, 4, 3)&gt;
 &lt;cfset spreadsheetWrite(sheet, expandPath(&quot;sales.xlsx&quot;), true)&gt;
 </code></pre>
+
+<p>
+The last row holds formulas, so Excel adds up the columns itself. The two numbers after each formula are the row and the column.
+</p>
 
 <p>
 BoxLang has a spreadsheet module:

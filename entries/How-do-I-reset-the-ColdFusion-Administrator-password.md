@@ -31,6 +31,10 @@ On Linux or macOS it is called passwordreset.sh. It asks for the new password. R
 </p>
 
 <p>
+Older instructions, such as the first version of this entry, tell you to set <code>admin.security.enabled</code> to false in neo-security.xml. Do not do that. Until you set a new password, anyone who can reach the administrator can use it without one.
+</p>
+
+<p>
 If you have several instances, each one has its own bin folder and its own password.
 </p>
 
