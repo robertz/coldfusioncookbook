@@ -36,6 +36,27 @@ On Windows, <code>&lt;cfregistry&gt;</code> can read, set and delete values:
 	entry="LastRun"&gt;
 </code></pre>
 
+<p>
+To read everything under a branch, use <code>getAll</code>. It returns a query with the columns entry, type and value:
+</p>
+
+<pre><code class="language-markup">&lt;cfregistry action="getAll"
+	branch="HKEY_LOCAL_MACHINE\SOFTWARE\MyCompany\MyApp"
+	name="entries" type="any" sort="entry asc"&gt;
+&lt;cfoutput query="entries"&gt;
+	#encodeForHTML(entries.entry)# (#entries.type#): #encodeForHTML(entries.value)#&lt;br&gt;
+&lt;/cfoutput&gt;
+</code></pre>
+
+<p>
+The type can be <code>string</code>, <code>dWord</code> or <code>key</code>. A key is a branch, like a folder. This creates one:
+</p>
+
+<pre><code class="language-markup">&lt;cfregistry action="set"
+	branch="HKEY_LOCAL_MACHINE\SOFTWARE\MyCompany\MyApp"
+	entry="Reports" type="key"&gt;
+</code></pre>
+
 <h4>Using the Windows reg command</h4>
 
 <p>
@@ -51,6 +72,10 @@ This works from any engine, because it only runs a program that comes with Windo
 	writeOutput( encodeForHTML( output ) );
 &lt;/bx:script&gt;
 </code></pre>
+
+<p>
+To read a whole branch, leave out /v and its name, and add /s to include the branches below it.
+</p>
 
 <p>
 The output is text, so you have to pick the value out of it.

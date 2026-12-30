@@ -77,9 +77,38 @@ The same function in BoxLang:
 Printing the date again and comparing it catches days that do not exist, such as February 30.
 </p>
 
+<h4>Numeric values</h4>
+
+<p>
+Engines also store dates as a number, the days since the end of 1899. <code>isNumericDate()</code> tells you whether a number can be such a date:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfoutput&gt;
+#isNumericDate(37621.79167)#&lt;br&gt;
+#isNumericDate(-1)#&lt;br&gt;
+#isNumericDate("banana")#
+&lt;/cfoutput&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:output&gt;
+#isNumericDate( 37621.79167 )#&lt;br&gt;
+#isNumericDate( -1 )#&lt;br&gt;
+#isNumericDate( "banana" )#
+&lt;/bx:output&gt;
+</code></pre>
+
+<p>
+The first two are true and the last is false. In CFML, 37621.79167 is 7 in the evening on December 31, 2002. Almost any number is a valid date, so this does not tell you whether the date makes sense. <code>isDate()</code> is false for these numbers in Adobe ColdFusion and Lucee.
+</p>
+
 <h4>Engine notes</h4>
 
 <ul>
+<li><b>Numbers as dates:</b> BoxLang 1.20 says that the number is valid, but <code>dateTimeFormat()</code> gives an error for it.</li>
 <li><b>Impossible dates:</b> <code>isDate("2026-02-30")</code> is false in Adobe ColdFusion and Lucee, but true in BoxLang.</li>
 <li><b>Short times:</b> <code>isDate("7pm")</code> is true in Adobe ColdFusion only.</li>
 <li><b>By locale:</b> CFML also has <code>lsIsDate("31/12/2026", "en_GB")</code>. BoxLang does not have it without the bx-compat-cfml module.</li>

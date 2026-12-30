@@ -52,14 +52,18 @@ The other actions are <code>read</code> and <code>readBinary</code>, which put o
 </p>
 
 <p>
-To add files from several places in one go, put a <code>&lt;cfzipparam&gt;</code> for each inside the tag:
+To add files from several places to an archive, put a <code>&lt;cfzipparam&gt;</code> for each inside the tag:
 </p>
 
-<pre><code class="language-markup">&lt;cfzip action="zip" file="#archive#" overwrite="true"&gt;
+<pre><code class="language-markup">&lt;cfzip action="zip" file="#archive#"&gt;
 	&lt;cfzipparam source="#expandPath("reports")#" recurse="true" filter="*.pdf"&gt;
 	&lt;cfzipparam source="#expandPath("readme.txt")#"&gt;
 &lt;/cfzip&gt;
 </code></pre>
+
+<p>
+Files that are already in the archive stay there. With <code>overwrite="true"</code>, as in the first sample, you start with an empty archive instead.
+</p>
 
 <p>
 Be careful with archives that visitors upload. File names inside them can point outside the folder you extract to, and a small archive can unpack to an enormous size. List the contents and check them first.
@@ -69,5 +73,6 @@ Be careful with archives that visitors upload. File names inside them can point 
 
 <ul>
 <li><b>Adobe ColdFusion:</b> <code>&lt;cfzip&gt;</code> needs the zip package. If it is missing, install it with the ColdFusion package manager: <code>cfpm install zip</code>. The folder you unzip to must exist already, or you get an error.</li>
+<li><b>BoxLang:</b> 1.20 gives an error if the archive exists already and <code>overwrite</code> is not true, so you cannot add to it this way.</li>
 <li><b>BoxLang:</b> the list is an array of structures, and goes into the variable named by <code>result</code>. In CFML it is a query, and the attribute is <code>name</code>.</li>
 </ul>

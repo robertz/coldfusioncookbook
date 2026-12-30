@@ -64,6 +64,52 @@ For other characters, use <code>repeatString()</code>. Add enough of them, and c
 The first line prints name...... and the second prints 000042. Text that is longer than the length you ask for is cut off.
 </p>
 
+<h4>Without cutting</h4>
+
 <p>
-For numbers, <code>numberFormat(42, "000000")</code> gives the same result as the second line.
+This function leaves longer text as it is:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfscript&gt;
+	function printWithPad(required string text, required numeric size, string padCharacter = "-") {
+		if (len(arguments.text) &gt;= arguments.size) {
+			return arguments.text;
+		}
+		return arguments.text &amp; repeatString(arguments.padCharacter, arguments.size - len(arguments.text));
+	}
+
+	writeOutput(printWithPad("name:", 10) &amp; "Ann&lt;br&gt;");
+	writeOutput(printWithPad("international:", 10) &amp; "yes");
+&lt;/cfscript&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	function printWithPad( required string text, required numeric size, string padCharacter = "-" ) {
+		if ( arguments.text.len() &gt;= arguments.size ) {
+			return arguments.text;
+		}
+		return arguments.text &amp; repeatString( arguments.padCharacter, arguments.size - arguments.text.len() );
+	}
+
+	writeOutput( printWithPad( "name:", 10 ) &amp; "Ann&lt;br&gt;" );
+	writeOutput( printWithPad( "international:", 10 ) &amp; "yes" );
+&lt;/bx:script&gt;
+</code></pre>
+
+<p>
+This prints name:-----Ann and international:yes.
+</p>
+
+<h4>Other cases</h4>
+
+<p>
+To add a fixed number of characters, whatever the length, use <code>"name" &amp; repeatString("-", 5)</code>.
+</p>
+
+<p>
+For numbers, <code>numberFormat(42, "000000")</code> puts zeros in front, and prints 000042.
 </p>
