@@ -7,33 +7,72 @@ categories:
 - Display and Layout
 permalink: entries/How-can-I-display-a-message-on-a-longrunning-page.html
 entryid: 64
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How can I display a message on a long-running page?</h3>
 
 <p>
-By default, ColdFusion will not return any HTML until the entire page has rendered. For a long-running page, this may make the user think nothing is happening, resulting in the user hitting reload multiple times. 
+Use the flush tag. It sends what the page has produced so far to the browser, while the rest is still running:
 </p>
 
-<p>
-ColdFusion provides a tag that will flush out the current data to the screen: &lt;cfflush&gt;. For example:
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<pre><code class="language-markup">&lt;p&gt;
-This is a slow page, please stand by...
-&lt;/p&gt;
+<pre><code class="language-markup">&lt;p&gt;This takes a moment, please wait...&lt;/p&gt;
 &lt;cfflush&gt;
-&lt;cfloop index=&quot;x&quot; from=&quot;1&quot; to=&quot;999999&quot;&gt;
-	&lt;cfset doNothing = x*2/3&gt;
-&lt;/cfloop&gt;
-&lt;p&gt;
-I'm finally done.
-&lt;/p&gt;
+
+&lt;cfset sleep(500)&gt;
+
+&lt;p&gt;Done.&lt;/p&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;p&gt;This takes a moment, please wait...&lt;/p&gt;
+&lt;bx:flush&gt;
+
+&lt;bx:set sleep( 500 )&gt;
+
+&lt;p&gt;Done.&lt;/p&gt;
 </code></pre>
 
 <p>
-In this example, the user will see the "please stand by" warning immediately. After the page has processed they will then see the final message. A few warnings about &lt;cfflush&gt;. When used - the following tags and functions may no longer be used: &lt;cfcontent&gt;, &lt;cfcookie&gt;, &lt;cfform&gt;, &lt;cfheader&gt;, &lt;cfhtmlhead&gt;, &lt;cflocation&gt;, and SetLocale(). Also, some browsers, like the wonderful Internet Explorer, will ignore your text unless you have "enough" text. If you see nothing in Internet Explorer, you can simply pad your output by adding: repeatString(" ", 100). This fools the browser into thinking enough text has been sent to render.
+After the first flush, the headers have been sent. You can no longer redirect, set a cookie or change the content type.
 </p>
 
+<p>
+The message may still arrive late. A web server or proxy in front of the engine can collect the page before it passes it on, and compression has the same effect.
+</p>
 
+<h4>A better way for long tasks</h4>
 
+<p>
+If the work takes more than a few seconds, do not make the browser wait for it. Start it in a thread, show a page at once, and let that page ask now and then whether the work is done:
+</p>
+
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
+
+<pre><code class="language-markup">&lt;cfset application.reportReady = false&gt;
+&lt;cfthread action="run" name="buildReport"&gt;
+	&lt;cfset sleep(500)&gt;
+	&lt;cfset application.reportReady = true&gt;
+&lt;/cfthread&gt;
+&lt;p&gt;We are building your report.&lt;/p&gt;
+</code></pre>
+
+<h4>BoxLang</h4>
+
+<pre><code class="language-markup">&lt;bx:script&gt;
+	application.reportReady = false;
+	thread name="buildReport" {
+		sleep( 500 );
+		application.reportReady = true;
+	}
+&lt;/bx:script&gt;
+&lt;p&gt;We are building your report.&lt;/p&gt;
+</code></pre>
+
+<p>
+In real code, keep the state for each user or each task, not one value for the whole application.
+</p>

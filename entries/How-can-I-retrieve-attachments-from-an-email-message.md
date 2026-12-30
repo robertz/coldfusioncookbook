@@ -7,38 +7,48 @@ categories:
 - Email
 permalink: entries/How-can-I-retrieve-attachments-from-an-email-message.html
 entryid: 148
+updated: December 30, 2026
+tested: Lucee 6.2, against a local test mail server. Adobe ColdFusion was checked against documentation only, because its mail package was not installed
 ---
 
 <h3>How can I retrieve attachments from an email message?</h3>
 
 <p>
-Use &lt;cfpop&gt; with the action attribute set to 'getall' and the attachmentpath attribute set to the directory on your server that you want to save any attachments. 
+In CFML, use <code>&lt;cfpop&gt;</code> with the action <code>getAll</code> and tell it where to save the attachments:
 </p>
 
-<p>
-You can then loop over the resulting query object to perform any other required logic such as logging the attachment information
-</p>
+<pre><code class="language-markup">&lt;cfpop action="getAll" name="messages"
+	server="pop.example.com" secure="true" port="995"
+	username="#mailUser#" password="#mailPassword#"
+	attachmentPath="#attachmentFolder#" generateUniqueFilenames="true"&gt;
 
-<pre><code class="language-markup">&lt;!--- open mailbox ---&gt;
-&lt;cfpop
-  action=&quot;getall&quot;
-  name=&quot;Q_emailGetAll&quot;
-  server=&quot;SERVER_NAME&quot;
-  username=&quot;USERNAME&quot;
-  password=&quot;PASSWORD&quot;
-  attachmentpath=&quot;\\SERVER_NAME\FOLDER\&quot;&gt;
-&lt;!--- result set is a query object ---&gt;
-&lt;cfloop query=&quot;Q_emailGetAll&quot;&gt;
-     &lt;cfoutput&gt;
-     #Q_emailGetAll.attachments#
-     #Q_emailGetAll.attachmentfiles#
-     &lt;/cfoutput&gt;
-&lt;/cfloop&gt;		 
+&lt;cfoutput query="messages"&gt;
+	&lt;h3&gt;#encodeForHTML(messages.subject)#&lt;/h3&gt;
+	&lt;cfloop list="#messages.attachments#" index="fileName" delimiters="#chr(9)#"&gt;
+		#encodeForHTML(fileName)#&lt;br&gt;
+	&lt;/cfloop&gt;
+&lt;/cfoutput&gt;
 </code></pre>
 
 <p>
-This entry was based on a suggestion by Stefan Leroux
+The query has two columns about attachments. <code>attachments</code> has the original names, and <code>attachmentFiles</code> has the full paths of the saved files. Both are lists with a tab between the items.
 </p>
 
+<p>
+<code>generateUniqueFilenames</code> stops two files with the same name from replacing each other.
+</p>
 
+<p>
+Save attachments outside the web root, and do not trust them. Anybody can send you a file. Check the type and scan it before you let people open it.
+</p>
 
+<p>
+<code>&lt;cfimap&gt;</code> has the same attributes, for IMAP mailboxes.
+</p>
+
+<h4>Engine notes</h4>
+
+<ul>
+<li><b>Adobe ColdFusion:</b> needs the mail package (<code>cfpm install mail</code>).</li>
+<li><b>BoxLang:</b> has no component for reading mail. Its bx-mail module only sends. Use a Java mail library, or the web API of your mail provider.</li>
+</ul>

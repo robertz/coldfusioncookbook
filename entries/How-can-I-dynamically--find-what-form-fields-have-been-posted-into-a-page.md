@@ -7,30 +7,58 @@ categories:
 - Forms
 permalink: entries/How-can-I-dynamically--find-what-form-fields-have-been-posted-into-a-page.html
 entryid: 82
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20, with a posted test form
 ---
 
 <h3>How can I dynamically  find what form fields have been posted into a page?</h3>
 
 <p>
-ColdFusion provides two easy ways to obtain a list of all form variables that have been posted to a page. 
+The form scope is a structure, so you can loop over it. Skip <code>fieldNames</code>, which the engine adds itself:
 </p>
 
-<p>
-The first way is to use the form.fieldNames variable. The form.fieldNames variable is automatically available to any ColdFusion template that has received a form post and contains a comma-delimited list of form-field names that have been posted to the current template. 
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<p>
-The second way is to use the form structure. The form structure is a special ColdFusion structure that contains each form-field name and its associated value. The following is a code sample for displaying the content of the form structure.  Note how the form.fieldNames is filtered out of the result set:
-</p>
-
-<pre><code class="language-markup">&lt;cfloop collection=&quot;#form#&quot; item=&quot;theField&quot;&gt;
-&lt;cfif theField is not &quot;fieldNames&quot;&gt;
-&lt;cfoutput&gt;
-#theField# = #form[theField]#&lt;br&gt;
+<pre><code class="language-markup">&lt;cfoutput&gt;
+	&lt;cfloop collection="#form#" item="fieldName"&gt;
+		&lt;cfif fieldName neq "fieldNames"&gt;
+			#encodeForHTML(fieldName)#: #encodeForHTML(form[fieldName])#&lt;br&gt;
+		&lt;/cfif&gt;
+	&lt;/cfloop&gt;
 &lt;/cfoutput&gt;
-&lt;/cfif&gt;
-&lt;/cfloop&gt;
 </code></pre>
 
+<h4>BoxLang</h4>
 
+<pre><code class="language-markup">&lt;bx:script&gt;
+	form.each( ( fieldName, fieldValue ) =&gt; {
+		if ( fieldName != "fieldNames" ) {
+			writeOutput( "#encodeForHTML( fieldName )#: #encodeForHTML( fieldValue )#&lt;br&gt;" );
+		}
+	} );
+&lt;/bx:script&gt;
+</code></pre>
 
+<p>
+<code>form.fieldNames</code> itself is a list of the names, but it only exists after a form was posted.
+</p>
+
+<p>
+Two things to remember:
+</p>
+
+<ul>
+<li>A checkbox or radio button that is not selected is not sent at all. Give it a default with <code>&lt;cfparam&gt;</code> or <code>&lt;bx:param&gt;</code>.</li>
+<li>Several fields with the same name arrive as one value, with commas between them.</li>
+</ul>
+
+<p>
+Anyone can send any field to your page. Never copy all the fields into a database without a list of the ones you allow.
+</p>
+
+<h4>Engine notes</h4>
+
+<ul>
+<li><b>Adobe ColdFusion:</b> shows the field names in capitals.</li>
+<li><b>All engines:</b> the fields may come in another order than in the form. Use <code>form.fieldNames</code> if the order matters.</li>
+</ul>

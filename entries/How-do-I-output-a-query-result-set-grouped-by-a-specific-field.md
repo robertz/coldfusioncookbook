@@ -7,49 +7,61 @@ categories:
 - Display and Layout
 permalink: entries/How-do-I-output-a-query-result-set-grouped-by-a-specific-field.html
 entryid: 100
+updated: December 30, 2026
+tested: Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20
 ---
 
 <h3>How do I output a query result set grouped by a specific field?</h3>
 
 <p>
-To generate this type of display, there are two key things to note in  the code sample below. First, the field you wish to group by must appear  in the ORDER BY clause of your query and this same field must be used as  the "group" attribute for the first &lt;cfoutput&gt; tag in addition to the  "query" attribute which tells the tag to loop.
+Sort the query by the field, and name that field in the <code>group</code> attribute of the output tag. The outer tag runs once for each group, and the inner one for every row in it:
 </p>
 
-<p>
-Sample Code:
-</p>
+<h4>CFML (Adobe ColdFusion and Lucee)</h4>
 
-<pre><code class="language-markup">&lt;cfquery datasource=&quot;bluedragon&quot; name=&quot;q_getemployees&quot;&gt;
-SELECT  employee.employeefirstname, employee.employeelastname,  department.departmentname
-FROM employee INNER JOIN department ON employee.departmentid = 
-department.departmentid
-ORDER BY department.departmentname
-&lt;/cfquery&gt;
-&lt;cfoutput query=&quot;q_getemployees&quot; group=&quot;departmentname&quot;&gt;
- &lt;h1&gt;#q_getemployees.departmentname#&lt;/h1&gt;
-  &lt;cfoutput&gt;
-  #q_getemployees.employeefirstname# #q_getemployees.employeelastname#&lt;br /&gt;
-  &lt;/cfoutput&gt;
+<pre><code class="language-markup">&lt;cfoutput query="employees" group="department"&gt;
+	&lt;h2&gt;#encodeForHTML(employees.department)#&lt;/h2&gt;
+	&lt;cfoutput&gt;
+		#encodeForHTML(employees.firstName)#&lt;br&gt;
+	&lt;/cfoutput&gt;
 &lt;/cfoutput&gt;
 </code></pre>
 
-<p>
-Output:
-</p>
+<h4>BoxLang</h4>
 
-<pre><code class="language-markup">&lt;h1&gt;SAMPLE RESULT:&lt;/h1&gt;
-&lt;h2&gt;Development&lt;/h2&gt;
-	Darin Kohles&lt;br /&gt;
-	Eric Jones&lt;br /&gt;
-	Colleen Cox&lt;br /&gt;
-	
-&lt;h2&gt;Management&lt;/h2&gt;
-	Steve Nation&lt;br /&gt;
-	Ben Wakeman&lt;br /&gt;
-&lt;h2&gt;Sales&lt;/h2&gt;
-	David Taylor-Klaus&lt;br /&gt;
-	Beth Cooper&lt;br /&gt;
+<pre><code class="language-markup">&lt;bx:output query="employees" group="department"&gt;
+	&lt;h2&gt;#encodeForHTML( employees.department )#&lt;/h2&gt;
+	&lt;bx:output&gt;
+		#encodeForHTML( employees.firstName )#&lt;br&gt;
+	&lt;/bx:output&gt;
+&lt;/bx:output&gt;
 </code></pre>
 
+<p>
+The query for this could be:
+</p>
 
+<pre><code class="language-markup">SELECT d.department, e.firstName
+FROM employees e
+INNER JOIN departments d ON d.departmentID = e.departmentID
+ORDER BY d.department, e.firstName
+</code></pre>
 
+<p>
+The result has a heading for each department with its people below:
+</p>
+
+<pre><code class="language-markup">&lt;h2&gt;Development&lt;/h2&gt;
+Darin&lt;br&gt;
+Eric&lt;br&gt;
+&lt;h2&gt;Sales&lt;/h2&gt;
+Beth&lt;br&gt;
+</code></pre>
+
+<p>
+The ORDER BY is not optional. The tag starts a new group whenever the value changes, so an unsorted query gives you the same heading several times.
+</p>
+
+<p>
+You can go deeper by adding another output tag with a <code>group</code> of its own between the two. Sort by that field as well.
+</p>
