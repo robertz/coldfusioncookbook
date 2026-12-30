@@ -1,9 +1,10 @@
 ---
 title: How do I create a query by hand?
-published: August 14, 2008
+date: August 14, 2008
 author: Stefan le Roux
 authorwebsite: http://www.coldfury.us
-categories: Database / SQL
+categories:
+- Database / SQL
 permalink: entries/How-do-I-create-a-query-by-hand.html
 entryid: 153
 ---

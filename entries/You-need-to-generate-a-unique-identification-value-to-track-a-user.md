@@ -1,9 +1,10 @@
 ---
 title: You need to generate a unique identification value to track a user.
-published: January 13, 2006
+date: January 13, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Numbers
+categories:
+- Numbers
 permalink: entries/You-need-to-generate-a-unique-identification-value-to-track-a-user.html
 entryid: 29
 ---

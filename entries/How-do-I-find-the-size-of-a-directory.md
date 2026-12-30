@@ -1,9 +1,10 @@
 ---
 title: How do I find the size of a directory?
-published: March 31, 2006
+date: March 31, 2006
 author: Jacob Munson
 authorwebsite: http://www.techfeed.net/blog/
-categories: File and Directory Access
+categories:
+- File and Directory Access
 permalink: entries/How-do-I-find-the-size-of-a-directory.html
 entryid: 79
 ---

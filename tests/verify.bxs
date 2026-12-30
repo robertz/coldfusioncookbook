@@ -1,0 +1,41 @@
+testsDir = getDirectoryFromPath( getCurrentTemplatePath() );
+siteDir = getCanonicalPath( testsDir & "../_site" ).reReplace( "/$", "" );
+failures = [];
+
+function check( required boolean passed, required string message ) {
+	if ( !passed ) {
+		failures.append( message );
+	}
+}
+
+function page( required string path ) {
+	var fullPath = siteDir & "/" & path;
+	return fileExists( fullPath ) ? fileRead( fullPath, "utf-8" ) : "";
+}
+
+builtFiles = directoryList( siteDir, true, "path", "", "", "file" )
+	.map( ( fullPath ) => fullPath.replace( siteDir & "/", "" ) );
+
+// find() on the listing, not fileExists(): macOS would accept the wrong letter case.
+expectedFiles = fileRead( testsDir & "expected-urls.txt" ).listToArray( char( 10 ) );
+for ( expected in expectedFiles ) {
+	check( builtFiles.find( expected ) > 0, "missing #expected#" );
+}
+
+removedServices = [ "googlesyndication", "google-analytics", "disqus.com", "algolia" ];
+for ( built in builtFiles ) {
+	if ( !reFindNoCase( "\.(html|xml|json|txt|js)$", built ) ) {
+		continue;
+	}
+	for ( service in removedServices ) {
+		check( !page( built ).findNoCase( service ), "#built# mentions #service#" );
+	}
+}
+
+for ( failure in failures ) {
+	println( "FAIL: " & failure );
+}
+if ( failures.len() ) {
+	throw( type = "cookbook.VerifyFailed", message = "#failures.len()# check(s) failed" );
+}
+println( "All checks passed" );

@@ -1,9 +1,10 @@
 ---
 title: How can I delete email messages from a mail server?
-published: July 17, 2008
+date: July 17, 2008
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Email
+categories:
+- Email
 permalink: entries/How-can-I-delete-email-messages-from-a-mail-server.html
 entryid: 147
 ---

@@ -1,9 +1,10 @@
 ---
 title: How can I access/call functions in a C++ dll?
-published: August 30, 2006
+date: August 30, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Miscellaneous
+categories:
+- Miscellaneous
 permalink: entries/How-can-I-accesscall-functions-in-a-C-dll.html
 entryid: 109
 ---

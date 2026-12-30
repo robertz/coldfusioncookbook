@@ -1,9 +1,10 @@
 ---
 title: You need to format a number as a US currency for output.
-published: January 9, 2006
+date: January 9, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Numbers
+categories:
+- Numbers
 permalink: entries/You-need-to-format-a-number-as-a-US-currency-for-output.html
 entryid: 17
 ---

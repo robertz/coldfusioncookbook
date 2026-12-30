@@ -1,9 +1,10 @@
 ---
 title: What's the most effective way to clean text pasted from Microsoft Word?
-published: March 21, 2006
+date: March 21, 2006
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: Strings
+categories:
+- Strings
 permalink: entries/Whats-the-most-effective-way-to-clean-text-pasted-from-Microsoft-Word.html
 entryid: 74
 ---

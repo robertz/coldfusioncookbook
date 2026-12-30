@@ -1,9 +1,10 @@
 ---
 title: How can I convert ColdFusion variables into JavaScript variables?
-published: March 23, 2006
+date: March 23, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: JavaScript
+categories:
+- JavaScript
 permalink: entries/How-can-I-convert-ColdFusion-variables-into-JavaScript-variables.html
 entryid: 77
 ---

@@ -1,9 +1,10 @@
 ---
 title: How can I find what machine/server my code is running on?
-published: July 3, 2008
+date: July 3, 2008
 author: J.C. Overgaard
 authorwebsite: http://yougiveloveabad.name
-categories: Miscellaneous
+categories:
+- Miscellaneous
 permalink: entries/How-can-I-find-what-machineserver-my-code-is-running-on.html
 entryid: 141
 ---

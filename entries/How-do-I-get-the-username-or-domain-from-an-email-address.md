@@ -1,9 +1,11 @@
 ---
 title: How do I get the username or domain from an email address?
-published: February 2, 2006
+date: February 2, 2006
 author: Tariq Ahmed
 authorwebsite: http://www.cflex.net/
-categories: Strings,Lists
+categories:
+- Strings
+- Lists
 permalink: entries/How-do-I-get-the-username-or-domain-from-an-email-address.html
 entryid: 49
 ---

@@ -1,9 +1,10 @@
 ---
 title: How do I return XML from a CFC that can be used with Spry?
-published: March 5, 2007
+date: March 5, 2007
 author: Steve Milburn
 authorwebsite: 
-categories: XML
+categories:
+- XML
 permalink: entries/How-do-I-return-XML-from-a-CFC-that-can-be-used-with-Spry.html
 entryid: 129
 ---

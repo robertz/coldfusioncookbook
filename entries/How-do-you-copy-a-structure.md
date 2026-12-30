@@ -1,9 +1,10 @@
 ---
 title: How do you copy a structure?
-published: January 17, 2006
+date: January 17, 2006
 author: Charlie Griefer
 authorwebsite: http://charlie.griefer.com/
-categories: Data Structures
+categories:
+- Data Structures
 permalink: entries/How-do-you-copy-a-structure.html
 entryid: 31
 ---

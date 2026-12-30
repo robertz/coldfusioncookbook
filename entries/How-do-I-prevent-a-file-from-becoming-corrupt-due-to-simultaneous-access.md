@@ -1,9 +1,10 @@
 ---
 title: How do I prevent a file from becoming corrupt due to simultaneous access?
-published: January 31, 2006
+date: January 31, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: File and Directory Access
+categories:
+- File and Directory Access
 permalink: entries/How-do-I-prevent-a-file-from-becoming-corrupt-due-to-simultaneous-access.html
 entryid: 47
 ---

@@ -1,9 +1,10 @@
 ---
 title: How do you dynamically set a variable and its value?
-published: March 2, 2006
+date: March 2, 2006
 author: Martin Thorpe
 authorwebsite: http://www.nonstoploop.co.uk
-categories: Data Structures
+categories:
+- Data Structures
 permalink: entries/How-do-you-dynamically-set-a-variable-and-its-value.html
 entryid: 67
 ---

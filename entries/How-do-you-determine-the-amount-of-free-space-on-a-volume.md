@@ -1,9 +1,10 @@
 ---
 title: How do you determine the amount of free space on a volume?
-published: March 1, 2006
+date: March 1, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: File and Directory Access
+categories:
+- File and Directory Access
 permalink: entries/How-do-you-determine-the-amount-of-free-space-on-a-volume.html
 entryid: 57
 ---

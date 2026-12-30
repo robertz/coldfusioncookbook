@@ -1,9 +1,10 @@
 ---
 title: How do I consume SSL encrypted content with CFHTTP?
-published: June 30, 2013
+date: June 30, 2013
 author: Joshua Miller
 authorwebsite: http://www.jo5h.com
-categories: Security
+categories:
+- Security
 permalink: entries/How-Do-I-Consume-SSL-Encrypted-Content-with-CFHTTP.html
 entryid: 156
 ---

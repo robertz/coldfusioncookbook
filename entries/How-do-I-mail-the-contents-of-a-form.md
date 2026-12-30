@@ -1,9 +1,11 @@
 ---
 title: How do I mail the contents of a form?
-published: July 7, 2008
+date: July 7, 2008
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: Forms,Email
+categories:
+- Forms
+- Email
 permalink: entries/How-do-I-mail-the-contents-of-a-form.html
 entryid: 1
 ---

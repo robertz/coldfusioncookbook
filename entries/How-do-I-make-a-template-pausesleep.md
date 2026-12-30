@@ -1,9 +1,10 @@
 ---
 title: How do I make a template pause(sleep)?
-published: February 22, 2006
+date: February 22, 2006
 author: Steve Gustafson
 authorwebsite: http://blog.geopoly.com/
-categories: Miscellaneous
+categories:
+- Miscellaneous
 permalink: entries/How-do-I-make-a-template-pausesleep.html
 entryid: 61
 ---

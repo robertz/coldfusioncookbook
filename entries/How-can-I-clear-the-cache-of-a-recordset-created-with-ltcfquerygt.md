@@ -1,9 +1,10 @@
 ---
 title: How can I clear the cache of a recordset created with <cfquery>?
-published: March 9, 2006
+date: March 9, 2006
 author: Brian Moss
 authorwebsite: 
-categories: Caching
+categories:
+- Caching
 permalink: entries/How-can-I-clear-the-cache-of-a-recordset-created-with-ltcfquerygt.html
 entryid: 72
 ---

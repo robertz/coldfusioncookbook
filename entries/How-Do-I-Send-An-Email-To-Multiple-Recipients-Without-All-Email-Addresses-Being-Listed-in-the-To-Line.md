@@ -1,9 +1,10 @@
 ---
 title: How Do I Send An Email To Multiple Recipients Without All Email Addresses Being Listed in the To Line?
-published: July 7, 2008
+date: July 7, 2008
 author: Todd Sharp
 authorwebsite: http://cfsilence.com
-categories: Email
+categories:
+- Email
 permalink: entries/How-Do-I-Send-An-Email-To-Multiple-Recipients-Without-All-Email-Addresses-Being-Listed-in-the-To-Line.html
 entryid: 122
 ---

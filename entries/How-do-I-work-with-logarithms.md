@@ -1,9 +1,10 @@
 ---
 title: How do I work with logarithms?
-published: January 23, 2006
+date: January 23, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Numbers
+categories:
+- Numbers
 permalink: entries/How-do-I-work-with-logarithms.html
 entryid: 38
 ---

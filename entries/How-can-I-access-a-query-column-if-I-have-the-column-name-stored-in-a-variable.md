@@ -1,9 +1,10 @@
 ---
 title: How can I access a query column if I have the column name stored in a variable?
-published: March 23, 2006
+date: March 23, 2006
 author: Christoph Schmitz
 authorwebsite: 
-categories: Queries
+categories:
+- Queries
 permalink: entries/How-can-I-access-a-query-column-if-I-have-the-column-name-stored-in-a-variable.html
 entryid: 33
 ---

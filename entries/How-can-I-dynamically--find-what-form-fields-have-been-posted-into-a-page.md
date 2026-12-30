@@ -1,9 +1,10 @@
 ---
 title: How can I dynamically  find what form fields have been posted into a page?
-published: April 17, 2006
+date: April 17, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Forms
+categories:
+- Forms
 permalink: entries/How-can-I-dynamically--find-what-form-fields-have-been-posted-into-a-page.html
 entryid: 82
 ---

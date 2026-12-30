@@ -1,9 +1,10 @@
 ---
 title: You need to get the current date/time from the server.
-published: January 5, 2006
+date: January 5, 2006
 author: Rob Brooks-Bilson
 authorwebsite: http://www.brooks-bilson.com/blogs/rob/
-categories: Dates/Times
+categories:
+- Dates/Times
 permalink: entries/You-need-to-get-the-current-datetime-from-the-server.html
 entryid: 2
 ---

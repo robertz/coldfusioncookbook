@@ -1,9 +1,10 @@
 ---
 title: How do you loop over the values of an array?
-published: January 12, 2006
+date: January 12, 2006
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: Data Structures
+categories:
+- Data Structures
 permalink: entries/How-do-you-loop-over-the-values-of-an-array.html
 entryid: 26
 ---

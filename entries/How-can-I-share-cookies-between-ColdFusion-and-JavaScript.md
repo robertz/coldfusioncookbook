@@ -1,9 +1,10 @@
 ---
 title: How can I share cookies between ColdFusion and JavaScript?
-published: April 3, 2006
+date: April 3, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: JavaScript
+categories:
+- JavaScript
 permalink: entries/How-can-I-share-cookies-between-ColdFusion-and-JavaScript.html
 entryid: 80
 ---

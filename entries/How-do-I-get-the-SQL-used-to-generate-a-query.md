@@ -1,9 +1,10 @@
 ---
 title: How do I get the SQL used to generate a query?
-published: May 20, 2006
+date: May 20, 2006
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: Database / SQL
+categories:
+- Database / SQL
 permalink: entries/How-do-I-get-the-SQL-used-to-generate-a-query.html
 entryid: 90
 ---

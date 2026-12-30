@@ -1,9 +1,10 @@
 ---
 title: How can I use ColdFusion to watermark an image?
-published: December 7, 2007
+date: December 7, 2007
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Images
+categories:
+- Images
 permalink: entries/How-can-I-use-ColdFusion-to-watermark-an-image.html
 entryid: 135
 ---

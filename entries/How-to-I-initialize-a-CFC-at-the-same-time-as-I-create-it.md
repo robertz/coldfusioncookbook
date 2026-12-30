@@ -1,9 +1,10 @@
 ---
 title: How to I initialize a CFC at the same time as I create it?
-published: April 17, 2006
+date: April 17, 2006
 author: Michael Dinowitz
 authorwebsite: http://www.houseoffusion.com/
-categories: Components
+categories:
+- Components
 permalink: entries/How-to-I-initialize-a-CFC-at-the-same-time-as-I-create-it.html
 entryid: 83
 ---

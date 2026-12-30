@@ -1,9 +1,10 @@
 ---
 title: How can I generate static HTML from a dynamic ColdFusion page?
-published: February 13, 2006
+date: February 13, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Caching
+categories:
+- Caching
 permalink: entries/How-can-I-generate-static-HTML-from-a-dynamic-ColdFusion-page.html
 entryid: 56
 ---

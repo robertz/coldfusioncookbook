@@ -1,9 +1,10 @@
 ---
 title: How do I do a server-side relocation?
-published: February 19, 2006
+date: February 19, 2006
 author: Hal Helms
 authorwebsite: http://halhelms.com/
-categories: Miscellaneous
+categories:
+- Miscellaneous
 permalink: entries/How-do-I-do-a-serverside-relocation.html
 entryid: 59
 ---

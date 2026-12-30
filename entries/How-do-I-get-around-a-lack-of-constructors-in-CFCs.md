@@ -1,9 +1,10 @@
 ---
 title: How do I get around a lack of constructors in CFCs?
-published: June 12, 2006
+date: June 12, 2006
 author: Hal Helms
 authorwebsite: http://halhelms.com/
-categories: Components
+categories:
+- Components
 permalink: entries/How-do-I-get-around-a-lack-of-constructors-in-CFCs.html
 entryid: 98
 ---

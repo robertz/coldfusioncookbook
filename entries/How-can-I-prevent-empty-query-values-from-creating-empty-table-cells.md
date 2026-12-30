@@ -1,9 +1,10 @@
 ---
 title: How can I prevent empty query values from creating empty table cells?
-published: May 23, 2006
+date: May 23, 2006
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: Strings
+categories:
+- Strings
 permalink: entries/How-can-I-prevent-empty-query-values-from-creating-empty-table-cells.html
 entryid: 93
 ---

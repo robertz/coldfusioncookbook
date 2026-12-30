@@ -1,9 +1,10 @@
 ---
 title: How do I remove HTML from a string?
-published: May 7, 2006
+date: May 7, 2006
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: Strings
+categories:
+- Strings
 permalink: entries/How-do-I-remove-HTML-from-a-string.html
 entryid: 85
 ---

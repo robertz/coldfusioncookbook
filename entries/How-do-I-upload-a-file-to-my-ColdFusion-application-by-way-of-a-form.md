@@ -1,9 +1,10 @@
 ---
 title: How do I upload a file to my ColdFusion application by way of a form?
-published: January 26, 2006
+date: January 26, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Forms
+categories:
+- Forms
 permalink: entries/How-do-I-upload-a-file-to-my-ColdFusion-application-by-way-of-a-form.html
 entryid: 43
 ---

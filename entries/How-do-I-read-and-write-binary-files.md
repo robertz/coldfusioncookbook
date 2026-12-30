@@ -1,9 +1,10 @@
 ---
 title: How do I read and write binary files?
-published: February 2, 2006
+date: February 2, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: File and Directory Access
+categories:
+- File and Directory Access
 permalink: entries/How-do-I-read-and-write-binary-files.html
 entryid: 50
 ---

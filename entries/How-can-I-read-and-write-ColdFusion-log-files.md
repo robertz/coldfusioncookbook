@@ -1,9 +1,10 @@
 ---
 title: How can I read and write ColdFusion .log files?
-published: February 2, 2006
+date: February 2, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: File and Directory Access
+categories:
+- File and Directory Access
 permalink: entries/How-can-I-read-and-write-ColdFusion-log-files.html
 entryid: 51
 ---

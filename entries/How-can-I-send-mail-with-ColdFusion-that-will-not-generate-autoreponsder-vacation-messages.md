@@ -1,9 +1,10 @@
 ---
 title: How can I send mail with ColdFusion that will not generate auto-reponsder (vacation) messages?
-published: July 7, 2008
+date: July 7, 2008
 author: Kamru Miah
 authorwebsite: 
-categories: Email
+categories:
+- Email
 permalink: entries/How-can-I-send-mail-with-ColdFusion-that-will-not-generate-autoreponsder-vacation-messages.html
 entryid: 143
 ---

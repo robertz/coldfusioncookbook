@@ -1,9 +1,10 @@
 ---
 title: How do I make a 301 redirect (permanently) from url1 to url2?
-published: June 19, 2006
+date: June 19, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Miscellaneous
+categories:
+- Miscellaneous
 permalink: entries/How-do-I-make-a--redirect-permanently-from-url-to-url.html
 entryid: 103
 ---

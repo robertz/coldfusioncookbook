@@ -1,9 +1,10 @@
 ---
 title: How can ColdFusion generate an excel file?
-published: July 28, 2006
+date: July 28, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Miscellaneous
+categories:
+- Miscellaneous
 permalink: entries/How-can-ColdFusion-generate-an-excel-file.html
 entryid: 107
 ---

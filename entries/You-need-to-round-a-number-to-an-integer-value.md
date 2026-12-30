@@ -1,9 +1,10 @@
 ---
 title: You need to round a number to an integer value.
-published: January 10, 2006
+date: January 10, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Numbers
+categories:
+- Numbers
 permalink: entries/You-need-to-round-a-number-to-an-integer-value.html
 entryid: 24
 ---

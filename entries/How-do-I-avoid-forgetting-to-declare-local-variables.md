@@ -1,9 +1,10 @@
 ---
 title: How do I avoid forgetting to declare local variables?
-published: November 13, 2006
+date: November 13, 2006
 author: Dale Fraser
 authorwebsite: http://dale.fraser.id.au/
-categories: Components
+categories:
+- Components
 permalink: entries/How-do-I-avoid-forgetting-to-declare-local-variables.html
 entryid: 118
 ---

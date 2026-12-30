@@ -1,9 +1,10 @@
 ---
 title: How do I connect to a Progress Database
-published: January 8, 2007
+date: January 8, 2007
 author: Joe Hammond
 authorwebsite: 
-categories: Database / SQL
+categories:
+- Database / SQL
 permalink: entries/How-do-I-connect-to-a-Progress-Database.html
 entryid: 125
 ---

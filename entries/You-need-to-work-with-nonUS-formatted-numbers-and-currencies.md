@@ -1,9 +1,10 @@
 ---
 title: You need to work with non-US formatted numbers and currencies.
-published: January 12, 2006
+date: January 12, 2006
 author: Jeremy Petersen
 authorwebsite: http://www.petersenfam.com/jeremy/
-categories: Numbers
+categories:
+- Numbers
 permalink: entries/You-need-to-work-with-nonUS-formatted-numbers-and-currencies.html
 entryid: 19
 ---

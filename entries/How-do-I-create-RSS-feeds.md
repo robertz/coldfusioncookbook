@@ -1,9 +1,10 @@
 ---
 title: How do I create RSS feeds?
-published: December 20, 2008
+date: December 20, 2008
 author: Raymond Camden
 authorwebsite: http://www.raymondcamden.com
-categories: Strings
+categories:
+- Strings
 permalink: entries/How-do-I-create-RSS-feeds.html
 entryid: 155
 ---

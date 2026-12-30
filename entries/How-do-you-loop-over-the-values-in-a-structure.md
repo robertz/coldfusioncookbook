@@ -1,9 +1,10 @@
 ---
 title: How do you loop over the values in a structure?
-published: January 10, 2006
+date: January 10, 2006
 author: Charlie Griefer
 authorwebsite: http://charlie.griefer.com/
-categories: Data Structures
+categories:
+- Data Structures
 permalink: entries/How-do-you-loop-over-the-values-in-a-structure.html
 entryid: 23
 ---

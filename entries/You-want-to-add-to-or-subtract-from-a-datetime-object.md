@@ -1,9 +1,10 @@
 ---
 title: You want to add to or subtract from a date/time object.
-published: January 6, 2006
+date: January 6, 2006
 author: Rob Brooks-Bilson
 authorwebsite: http://www.brooks-bilson.com/blogs/rob/
-categories: Dates/Times
+categories:
+- Dates/Times
 permalink: entries/You-want-to-add-to-or-subtract-from-a-datetime-object.html
 entryid: 10
 ---
