@@ -1,6 +1,5 @@
 <bx:script>
-	entries = duplicate( collections.taxonomies.categories.byTerm[ slugify( prc.title ) ] ?: [] )
-		.sort( ( a, b ) => compareNoCase( a.title, b.title ) );
+	entries = sortByTitle( collections.taxonomies.categories.byTerm[ slugify( prc.title ) ] ?: [] );
 </bx:script>
 <bx:output>
 <h3>Questions</h3>

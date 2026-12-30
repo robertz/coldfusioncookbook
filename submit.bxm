@@ -1,8 +1,7 @@
----
-title: Submit 
-layout: main 
-headertext: Help the cookbook grow! Please use the form below to submit your question and answer! If you only have a question, that is fine as well.
----
+<!---
+title: Submit
+description: "Help the cookbook grow! Please use the form below to submit your question and answer! If you only have a question, that is fine as well."
+--->
 
 <h3>Submit</h3>
 
@@ -19,18 +18,18 @@ Please follow the following guidelines when submitting your entry:
 </p>
 
 <p>
-To submit new content, file a PR against the repository at <a href="https://github.com/cfjedimaster/coldfusioncookbook">https://github.com/cfjedimaster/coldfusioncookbook</a>. Entries are in Markdown
+To submit new content, file a PR against the repository at <a href="https://github.com/robertz/coldfusioncookbook">https://github.com/robertz/coldfusioncookbook</a>. Entries are in Markdown
 and have the following items in the front matter:
 </p>
 
 <ul>
 <li>title: The title of your entry</li>
-<li>published: The current date in the form, "October 19, 2021"</li>
+<li>date: The current date in the form, "October 19, 2021"</li>
 <li>author: Your name</li> 
 <li>authorwebsite: URL for your homepage/blog/etc</li>
-<li>categories: One or more categories that should, typically, match existing [categories](/categories).</li>
+<li>categories: A YAML list of one or more existing <a href="<bx:output>#relUrl( '/categories/' )#</bx:output>">category</a> titles, one per line, each starting with "- "</li>
 <li>permalink: Of the form: entries/"file safe version of the title".html</li>
-<li>entryid: A unique ID used for Disqus integration. Older entries use an old database PK. New ones should just use the file slug from the permalink</li>
+<li>entryid: A unique ID. Use the file name from the permalink</li>
 </ul>
 
 <p>

@@ -72,6 +72,24 @@ check( ( stringsLinks[ 1 ] ?: "" ) == "How can I pad a variable with spaces or o
 check( linkTexts( "categories/index.html", "/category/" ).len() == 20, "Categories page should link to 20 categories" );
 contains( "category/index.html", "/categories/" );
 
+contains( "index.html", "<b>151</b>" );
+recentLinks = linkTexts( "index.html", "/entries/" );
+check( recentLinks.len() == 10, "Home should list 10 recent entries, lists #recentLinks.len()#" );
+check(
+	recentLinks.toList( "|" ).left( 104 ) == "How do I consume SSL encrypted content with CFHTTP?|How do I create RSS feeds?|How do I parse RSS feeds?",
+	"Home should list the newest entries first, lists #recentLinks.toList( '|' )#"
+);
+
+excludes( "faq/index.html", "http://www.coldfusioncookbook.com/submit" );
+check( linkTexts( "faq/index.html", "/submit/" ).len() == 2, "FAQ should link to the submit page twice" );
+
+contains( "submit/index.html", "https://github.com/robertz/coldfusioncookbook" );
+contains( "submit/index.html", "<li>date:" );
+excludes( "submit/index.html", "Disqus" );
+excludes( "submit/index.html", "published:" );
+
+contains( "404.html", "Page not found" );
+
 for ( failure in failures ) {
 	println( "FAIL: " & failure );
 }

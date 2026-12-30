@@ -1,8 +1,11 @@
----
-layout: main
-headertext: The purpose of this site is simple - help people solve problems in the quickest and most efficient manner possible.
----
-
+<!---
+title: ColdFusion Cookbook
+description: "The purpose of this site is simple - help people solve problems in the quickest and most efficient manner possible."
+--->
+<bx:script>
+	recentEntries = newestEntries( collections.post, 10 );
+</bx:script>
+<bx:output>
 <h3>Welcome to the ColdFusion Cookbook.</h3>
 
 <p>
@@ -13,14 +16,14 @@ people had a hand in helping create this site and the content found within.
 </p>
 
 <p>
-There are currently <b>{{ collections.entries | size }}</b> entries released!
+There are currently <b>#collections.post.len()#</b> entries released!
 </p>
 
 <h3>Recent Entries</h3>
 
-{% assign entries = collections.entries %}
 <p>
-{% for entry in entries limit:10 %}
-	<a href="{{ entry.url }}">{{ entry.data.title }}</a><br/>
-{% endfor %}
+<bx:loop array="#recentEntries#" item="entry">
+	<a href="#entry.permalink#">#htmlEditFormat( entry.title )#</a><br/>
+</bx:loop>
 </p>
+</bx:output>

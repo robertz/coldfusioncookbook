@@ -5,7 +5,7 @@ permalink: /categories/
 redirectFrom: /category/
 --->
 <bx:script>
-	categoryDocs = duplicate( collections.category ).sort( ( a, b ) => compareNoCase( a.title, b.title ) );
+	categoryDocs = sortByTitle( collections.category );
 </bx:script>
 <bx:output>
 <bx:loop array="#categoryDocs#" item="category">
