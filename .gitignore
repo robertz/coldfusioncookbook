@@ -1,3 +1,6 @@
 .vscode/
 _site
 node_modules/
+
+# Local Netlify folder
+.netlify
