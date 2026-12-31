@@ -44,4 +44,4 @@ The search tests run in a browser: serve this folder with any static web server 
 - **Added.** Previous and next links, a 404 page, a sitemap, `llms.txt` and `robots.txt`.
 - **Removed.** Ads, analytics and Disqus comments, because this demo should not report to the original site's accounts. Eleventy also published this readme at `/readme/`; boxlang-ssg skips it.
 
-The entry text is unchanged.
+The entries were first ported with their text unchanged, then rewritten in December 2026 for Adobe ColdFusion 2023, Lucee 6.2 and BoxLang 1.20. Each entry keeps its URL, question and author, and says what its samples were tested on. The format is described in [docs/entry-format.md](docs/entry-format.md).
